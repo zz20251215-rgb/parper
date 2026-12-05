@@ -1,8 +1,35 @@
+import copy
 import json
 import random
 
 import numpy as np
 import torch
+
+
+class ModelEMA:
+    """Exponential moving average of model parameters and floating-point buffers."""
+
+    def __init__(self, model, decay=0.97):
+        if not 0.0 <= decay < 1.0:
+            raise ValueError('EMA decay must be in [0, 1)')
+        self.decay = float(decay)
+        self.updates = 0
+        self.ema = copy.deepcopy(model).eval()
+        for param in self.ema.parameters():
+            param.requires_grad_(False)
+
+    @torch.no_grad()
+    def update(self, model):
+        self.updates += 1
+        decay = min(self.decay, (1.0 + self.updates) / (10.0 + self.updates))
+        one_minus = 1.0 - decay
+        model_state = model.state_dict()
+        for key, ema_val in self.ema.state_dict().items():
+            model_val = model_state[key].detach()
+            if ema_val.dtype.is_floating_point:
+                ema_val.mul_(decay).add_(model_val, alpha=one_minus)
+            else:
+                ema_val.copy_(model_val)
 
 
 def configure_training(seed=42):

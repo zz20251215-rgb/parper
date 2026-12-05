@@ -1,0 +1,2390 @@
+{
+  "summary": {
+    "test": {
+      "grid_top4": {
+        "frames": 13,
+        "selected": 52,
+        "hits": 18,
+        "truth": 24,
+        "fp": 34,
+        "fn": 6,
+        "full_miss": 2,
+        "pos_frames": 13,
+        "neg_passes": 0,
+        "neg_frames": 0
+      },
+      "v8_median_0_6": {
+        "frames": 13,
+        "selected": 44,
+        "hits": 22,
+        "truth": 24,
+        "fp": 22,
+        "fn": 2,
+        "full_miss": 0,
+        "pos_frames": 13,
+        "neg_passes": 0,
+        "neg_frames": 0
+      },
+      "v9_oof_prob_gap": {
+        "frames": 13,
+        "selected": 25,
+        "hits": 13,
+        "truth": 24,
+        "fp": 12,
+        "fn": 11,
+        "full_miss": 5,
+        "pos_frames": 13,
+        "neg_passes": 0,
+        "neg_frames": 0
+      },
+      "v10_oof_prob_gap": {
+        "frames": 13,
+        "selected": 28,
+        "hits": 20,
+        "truth": 24,
+        "fp": 8,
+        "fn": 4,
+        "full_miss": 1,
+        "pos_frames": 13,
+        "neg_passes": 0,
+        "neg_frames": 0
+      },
+      "v10_oof_prob_03_gap": {
+        "frames": 13,
+        "selected": 28,
+        "hits": 20,
+        "truth": 24,
+        "fp": 8,
+        "fn": 4,
+        "full_miss": 1,
+        "pos_frames": 13,
+        "neg_passes": 0,
+        "neg_frames": 0
+      }
+    },
+    "val": {
+      "grid_top4": {
+        "frames": 25,
+        "selected": 100,
+        "hits": 32,
+        "truth": 43,
+        "fp": 68,
+        "fn": 11,
+        "full_miss": 1,
+        "pos_frames": 20,
+        "neg_passes": 0,
+        "neg_frames": 5
+      },
+      "v8_median_0_6": {
+        "frames": 25,
+        "selected": 85,
+        "hits": 35,
+        "truth": 43,
+        "fp": 50,
+        "fn": 8,
+        "full_miss": 0,
+        "pos_frames": 20,
+        "neg_passes": 2,
+        "neg_frames": 5
+      },
+      "v9_oof_prob_gap": {
+        "frames": 25,
+        "selected": 60,
+        "hits": 27,
+        "truth": 43,
+        "fp": 33,
+        "fn": 16,
+        "full_miss": 3,
+        "pos_frames": 20,
+        "neg_passes": 3,
+        "neg_frames": 5
+      },
+      "v10_oof_prob_gap": {
+        "frames": 25,
+        "selected": 76,
+        "hits": 30,
+        "truth": 43,
+        "fp": 46,
+        "fn": 13,
+        "full_miss": 0,
+        "pos_frames": 20,
+        "neg_passes": 0,
+        "neg_frames": 5
+      },
+      "v10_oof_prob_03_gap": {
+        "frames": 25,
+        "selected": 41,
+        "hits": 29,
+        "truth": 43,
+        "fp": 12,
+        "fn": 14,
+        "full_miss": 1,
+        "pos_frames": 20,
+        "neg_passes": 4,
+        "neg_frames": 5
+      }
+    }
+  },
+  "frames": [
+    {
+      "group": "TB_Camera3_000265",
+      "split": "test",
+      "image": "test_TB_Camera3_000265.jpg",
+      "truth_cameras": [
+        "B",
+        "F"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "F",
+            "G",
+            "H",
+            "E"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 1
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "B",
+            "H",
+            "C",
+            "F",
+            "G",
+            "I"
+          ],
+          "hits": 2,
+          "fp_count": 4,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "H",
+            "G"
+          ],
+          "hits": 0,
+          "fp_count": 2,
+          "fn_count": 2
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "F",
+            "H",
+            "G",
+            "B"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "F",
+            "H",
+            "G",
+            "B"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera3_001322",
+      "split": "test",
+      "image": "test_TB_Camera3_001322.jpg",
+      "truth_cameras": [
+        "C"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "I",
+            "N",
+            "M"
+          ],
+          "hits": 0,
+          "fp_count": 4,
+          "fn_count": 1
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "C",
+            "I"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "C",
+            "I"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "C",
+            "I"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera3_001658",
+      "split": "test",
+      "image": "test_TB_Camera3_001658.jpg",
+      "truth_cameras": [
+        "L",
+        "M"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "I",
+            "M",
+            "F"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "N"
+          ],
+          "hits": 2,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "A"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "L"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "M",
+            "L"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera4_000628",
+      "split": "test",
+      "image": "test_TB_Camera4_000628.jpg",
+      "truth_cameras": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "A",
+            "D"
+          ],
+          "hits": 4,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "C",
+            "B",
+            "D",
+            "A"
+          ],
+          "hits": 4,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "A",
+            "D"
+          ],
+          "hits": 4,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "A",
+            "D"
+          ],
+          "hits": 4,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "A",
+            "D"
+          ],
+          "hits": 4,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera4_000850",
+      "split": "test",
+      "image": "test_TB_Camera4_000850.jpg",
+      "truth_cameras": [
+        "E",
+        "I"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "M",
+            "I",
+            "L",
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 1
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "I",
+            "E",
+            "L"
+          ],
+          "hits": 2,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "I",
+            "E"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "E",
+            "I"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "E",
+            "I"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera4_001237",
+      "split": "test",
+      "image": "test_TB_Camera4_001237.jpg",
+      "truth_cameras": [
+        "A",
+        "E",
+        "I"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "I",
+            "E",
+            "M",
+            "L"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "E",
+            "I"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "E",
+            "I"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "E",
+            "I"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "E",
+            "I"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 1
+        }
+      }
+    },
+    {
+      "group": "TB_Camera6_001520",
+      "split": "test",
+      "image": "test_TB_Camera6_001520.jpg",
+      "truth_cameras": [
+        "N"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "N",
+            "M",
+            "L",
+            "I"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "N",
+            "L",
+            "D"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera7_000770",
+      "split": "test",
+      "image": "test_TB_Camera7_000770.jpg",
+      "truth_cameras": [
+        "C",
+        "D"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "C",
+            "G",
+            "D",
+            "H"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "C",
+            "D",
+            "G",
+            "L"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "C"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "C",
+            "D"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "C",
+            "D"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera7_001292",
+      "split": "test",
+      "image": "test_TB_Camera7_001292.jpg",
+      "truth_cameras": [
+        "M"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "N",
+            "G"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "G"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "M",
+            "G"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_000397",
+      "split": "test",
+      "image": "test_TB_Camera9_000397.jpg",
+      "truth_cameras": [
+        "M"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "M",
+            "N",
+            "L",
+            "G"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "M",
+            "N",
+            "F",
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "F",
+            "H"
+          ],
+          "hits": 0,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_000903",
+      "split": "test",
+      "image": "test_TB_Camera9_000903.jpg",
+      "truth_cameras": [
+        "B"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "F",
+            "B",
+            "L",
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "F",
+            "B"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "F",
+            "H"
+          ],
+          "hits": 0,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "B",
+            "F"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "B",
+            "F"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_001643",
+      "split": "test",
+      "image": "test_TB_Camera9_001643.jpg",
+      "truth_cameras": [
+        "M",
+        "N"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "N",
+            "L",
+            "M",
+            "A"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "G",
+            "M",
+            "E",
+            "H",
+            "N",
+            "F"
+          ],
+          "hits": 2,
+          "fp_count": 4,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "F",
+            "G",
+            "H",
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "G",
+            "F"
+          ],
+          "hits": 0,
+          "fp_count": 2,
+          "fn_count": 2
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "G",
+            "F"
+          ],
+          "hits": 0,
+          "fp_count": 2,
+          "fn_count": 2
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_001684",
+      "split": "test",
+      "image": "test_TB_Camera9_001684.jpg",
+      "truth_cameras": [
+        "H",
+        "N"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "I",
+            "L",
+            "G",
+            "C"
+          ],
+          "hits": 0,
+          "fp_count": 4,
+          "fn_count": 2
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "L",
+            "N",
+            "M",
+            "C"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 1
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "L"
+          ],
+          "hits": 0,
+          "fp_count": 1,
+          "fn_count": 2
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "N",
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 1
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "N",
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 1
+        }
+      }
+    },
+    {
+      "group": "TB_Camera3_000211",
+      "split": "val",
+      "image": "val_TB_Camera3_000211.jpg",
+      "truth_cameras": [
+        "I",
+        "L",
+        "M",
+        "N"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "I",
+            "M",
+            "E"
+          ],
+          "hits": 3,
+          "fp_count": 1,
+          "fn_count": 1
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "N",
+            "E",
+            "F",
+            "L",
+            "M"
+          ],
+          "hits": 3,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "L",
+            "N",
+            "F",
+            "G",
+            "M"
+          ],
+          "hits": 3,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "L",
+            "E"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 3
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "L",
+            "E"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 3
+        }
+      }
+    },
+    {
+      "group": "TB_Camera3_000275",
+      "split": "val",
+      "image": "val_TB_Camera3_000275.jpg",
+      "truth_cameras": [],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "F",
+            "I",
+            "M"
+          ],
+          "hits": 0,
+          "fp_count": 4,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "D",
+            "N",
+            "I",
+            "E",
+            "L"
+          ],
+          "hits": 0,
+          "fp_count": 6,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera3_001236",
+      "split": "val",
+      "image": "val_TB_Camera3_001236.jpg",
+      "truth_cameras": [
+        "B",
+        "F",
+        "G"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "F",
+            "B",
+            "I",
+            "G"
+          ],
+          "hits": 3,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "B",
+            "I",
+            "F",
+            "H"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "I",
+            "B",
+            "F"
+          ],
+          "hits": 2,
+          "fp_count": 1,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "B"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 2
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "B"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 2
+        }
+      }
+    },
+    {
+      "group": "TB_Camera3_001738",
+      "split": "val",
+      "image": "val_TB_Camera3_001738.jpg",
+      "truth_cameras": [
+        "G",
+        "I",
+        "L",
+        "M"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "F",
+            "L",
+            "E",
+            "I"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 2
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "I",
+            "L",
+            "E"
+          ],
+          "hits": 2,
+          "fp_count": 1,
+          "fn_count": 2
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "A",
+            "L",
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 3
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "I",
+            "L"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 2
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "I",
+            "L"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 2
+        }
+      }
+    },
+    {
+      "group": "TB_Camera4_000035",
+      "split": "val",
+      "image": "val_TB_Camera4_000035.jpg",
+      "truth_cameras": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "F",
+            "A"
+          ],
+          "hits": 3,
+          "fp_count": 1,
+          "fn_count": 1
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "A",
+            "H",
+            "D",
+            "F"
+          ],
+          "hits": 4,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "A",
+            "F",
+            "H",
+            "G"
+          ],
+          "hits": 3,
+          "fp_count": 3,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "A",
+            "H",
+            "D"
+          ],
+          "hits": 4,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "A",
+            "H",
+            "D"
+          ],
+          "hits": 4,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera4_000337",
+      "split": "val",
+      "image": "val_TB_Camera4_000337.jpg",
+      "truth_cameras": [
+        "A"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "E",
+            "A",
+            "I",
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "A"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "A"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "A"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera4_000662",
+      "split": "val",
+      "image": "val_TB_Camera4_000662.jpg",
+      "truth_cameras": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "B",
+            "C",
+            "D",
+            "F"
+          ],
+          "hits": 3,
+          "fp_count": 1,
+          "fn_count": 1
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "D",
+            "B",
+            "C",
+            "H",
+            "L"
+          ],
+          "hits": 3,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "D",
+            "C",
+            "B"
+          ],
+          "hits": 3,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "C",
+            "D",
+            "B"
+          ],
+          "hits": 3,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "C",
+            "D",
+            "B"
+          ],
+          "hits": 3,
+          "fp_count": 0,
+          "fn_count": 1
+        }
+      }
+    },
+    {
+      "group": "TB_Camera5_000766",
+      "split": "val",
+      "image": "val_TB_Camera5_000766.jpg",
+      "truth_cameras": [
+        "F"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "F",
+            "L",
+            "M",
+            "G"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "F",
+            "G",
+            "E"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "F",
+            "G",
+            "C"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "F"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "F"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera5_000850",
+      "split": "val",
+      "image": "val_TB_Camera5_000850.jpg",
+      "truth_cameras": [
+        "L"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "M",
+            "G",
+            "C"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera5_001143",
+      "split": "val",
+      "image": "val_TB_Camera5_001143.jpg",
+      "truth_cameras": [],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "M",
+            "G",
+            "C"
+          ],
+          "hits": 0,
+          "fp_count": 4,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "I",
+            "F",
+            "A"
+          ],
+          "hits": 0,
+          "fp_count": 5,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "I"
+          ],
+          "hits": 0,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "I"
+          ],
+          "hits": 0,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "I"
+          ],
+          "hits": 0,
+          "fp_count": 3,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera6_000020",
+      "split": "val",
+      "image": "val_TB_Camera6_000020.jpg",
+      "truth_cameras": [
+        "E",
+        "F",
+        "H",
+        "I"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "F",
+            "E",
+            "L",
+            "G"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 2
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "I",
+            "F",
+            "H"
+          ],
+          "hits": 3,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 4
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 3
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 3
+        }
+      }
+    },
+    {
+      "group": "TB_Camera6_001639",
+      "split": "val",
+      "image": "val_TB_Camera6_001639.jpg",
+      "truth_cameras": [],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "N",
+            "H",
+            "I",
+            "C"
+          ],
+          "hits": 0,
+          "fp_count": 4,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "I",
+            "H",
+            "D",
+            "E",
+            "N"
+          ],
+          "hits": 0,
+          "fp_count": 5,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "I",
+            "E",
+            "H",
+            "D",
+            "F",
+            "B"
+          ],
+          "hits": 0,
+          "fp_count": 6,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "I",
+            "H",
+            "N",
+            "E",
+            "F",
+            "D"
+          ],
+          "hits": 0,
+          "fp_count": 6,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera6_001966",
+      "split": "val",
+      "image": "val_TB_Camera6_001966.jpg",
+      "truth_cameras": [
+        "D"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "D",
+            "M",
+            "L",
+            "B"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "D",
+            "M",
+            "A"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "D"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "D"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "D"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera7_000298",
+      "split": "val",
+      "image": "val_TB_Camera7_000298.jpg",
+      "truth_cameras": [
+        "G"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "G",
+            "F",
+            "H",
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "G",
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "G",
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "G",
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "G",
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera7_000673",
+      "split": "val",
+      "image": "val_TB_Camera7_000673.jpg",
+      "truth_cameras": [
+        "A"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "A",
+            "L",
+            "B",
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "A",
+            "C",
+            "G",
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "A"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "A",
+            "G",
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "A",
+            "G",
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera7_001095",
+      "split": "val",
+      "image": "val_TB_Camera7_001095.jpg",
+      "truth_cameras": [
+        "M"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "I",
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "D",
+            "C"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera7_001128",
+      "split": "val",
+      "image": "val_TB_Camera7_001128.jpg",
+      "truth_cameras": [
+        "M"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "I",
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "B",
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "L",
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "M",
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera8_000369",
+      "split": "val",
+      "image": "val_TB_Camera8_000369.jpg",
+      "truth_cameras": [
+        "G"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "M",
+            "G",
+            "L",
+            "F"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "M",
+            "F",
+            "G"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "H",
+            "G",
+            "F"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "G",
+            "F",
+            "H",
+            "B",
+            "C",
+            "I"
+          ],
+          "hits": 1,
+          "fp_count": 5,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "G"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_000074",
+      "split": "val",
+      "image": "val_TB_Camera9_000074.jpg",
+      "truth_cameras": [
+        "N"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "M",
+            "N",
+            "I",
+            "L"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "N",
+            "M",
+            "A",
+            "L",
+            "I",
+            "H"
+          ],
+          "hits": 1,
+          "fp_count": 5,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "N",
+            "A",
+            "L",
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_000356",
+      "split": "val",
+      "image": "val_TB_Camera9_000356.jpg",
+      "truth_cameras": [],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "N",
+            "I",
+            "L",
+            "H"
+          ],
+          "hits": 0,
+          "fp_count": 4,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "D"
+          ],
+          "hits": 0,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "D",
+            "C",
+            "M",
+            "G",
+            "A",
+            "N"
+          ],
+          "hits": 0,
+          "fp_count": 6,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_000398",
+      "split": "val",
+      "image": "val_TB_Camera9_000398.jpg",
+      "truth_cameras": [
+        "C"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "C",
+            "D",
+            "L",
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "C",
+            "L",
+            "M",
+            "G",
+            "D"
+          ],
+          "hits": 1,
+          "fp_count": 4,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "D",
+            "L",
+            "C"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "C",
+            "D"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "C",
+            "D"
+          ],
+          "hits": 1,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_000409",
+      "split": "val",
+      "image": "val_TB_Camera9_000409.jpg",
+      "truth_cameras": [
+        "D",
+        "G",
+        "H",
+        "M"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "H",
+            "N",
+            "D",
+            "G"
+          ],
+          "hits": 3,
+          "fp_count": 1,
+          "fn_count": 1
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "H",
+            "N",
+            "D",
+            "C",
+            "M"
+          ],
+          "hits": 3,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "H",
+            "D",
+            "M",
+            "G",
+            "F"
+          ],
+          "hits": 4,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "M",
+            "H",
+            "D",
+            "G",
+            "N"
+          ],
+          "hits": 4,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "M",
+            "H",
+            "D",
+            "G",
+            "N"
+          ],
+          "hits": 4,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_001327",
+      "split": "val",
+      "image": "val_TB_Camera9_001327.jpg",
+      "truth_cameras": [
+        "I",
+        "L"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "I",
+            "M",
+            "N"
+          ],
+          "hits": 2,
+          "fp_count": 2,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "L",
+            "I",
+            "M",
+            "N",
+            "C"
+          ],
+          "hits": 2,
+          "fp_count": 3,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "L",
+            "M",
+            "N"
+          ],
+          "hits": 1,
+          "fp_count": 2,
+          "fn_count": 1
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "L",
+            "I",
+            "M"
+          ],
+          "hits": 2,
+          "fp_count": 1,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [
+            "L",
+            "I",
+            "M"
+          ],
+          "hits": 2,
+          "fp_count": 1,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_001402",
+      "split": "val",
+      "image": "val_TB_Camera9_001402.jpg",
+      "truth_cameras": [],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "I",
+            "F",
+            "E"
+          ],
+          "hits": 0,
+          "fp_count": 4,
+          "fn_count": 0
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "N",
+            "F",
+            "M",
+            "L",
+            "H",
+            "A"
+          ],
+          "hits": 0,
+          "fp_count": 6,
+          "fn_count": 0
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 0
+        }
+      }
+    },
+    {
+      "group": "TB_Camera9_001644",
+      "split": "val",
+      "image": "val_TB_Camera9_001644.jpg",
+      "truth_cameras": [
+        "A",
+        "B",
+        "C"
+      ],
+      "models": {
+        "grid_top4": {
+          "selected_cameras": [
+            "L",
+            "M",
+            "F",
+            "G"
+          ],
+          "hits": 0,
+          "fp_count": 4,
+          "fn_count": 3
+        },
+        "v8_median_0_6": {
+          "selected_cameras": [
+            "B",
+            "A"
+          ],
+          "hits": 2,
+          "fp_count": 0,
+          "fn_count": 1
+        },
+        "v9_oof_prob_gap": {
+          "selected_cameras": [
+            "F"
+          ],
+          "hits": 0,
+          "fp_count": 1,
+          "fn_count": 3
+        },
+        "v10_oof_prob_gap": {
+          "selected_cameras": [
+            "F",
+            "L",
+            "G",
+            "H",
+            "B",
+            "M"
+          ],
+          "hits": 1,
+          "fp_count": 5,
+          "fn_count": 2
+        },
+        "v10_oof_prob_03_gap": {
+          "selected_cameras": [],
+          "hits": 0,
+          "fp_count": 0,
+          "fn_count": 3
+        }
+      }
+    }
+  ]
+}

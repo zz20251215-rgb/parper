@@ -172,8 +172,9 @@ class CrossCameraEvidenceRanker(nn.Module):
 
     def __init__(self, pretrained=False, embed_dim=96, num_layers=2, num_heads=4,
                  deep=False, context_block=False, backbone='small', freeze_shallow=False,
-                 strip_context=False, distractor_head=False):
+                 strip_context=False, distractor_head=False, dual_head=False):
         super().__init__()
+        self.dual_head = dual_head
         self.encoder = LocalCrackEncoder(
             pretrained=pretrained,
             deep=deep,
@@ -203,6 +204,18 @@ class CrossCameraEvidenceRanker(nn.Module):
         self.norm = nn.LayerNorm(embed_dim)
         self.head = nn.Linear(embed_dim, 1)
         self.evidence_skip = nn.Linear(14, 1)
+        if dual_head:
+            # Independent camera-level crack probability head (no cross-camera mixing or frame mean subtraction).
+            self.prob_head = nn.Sequential(
+                nn.LayerNorm(embed_dim),
+                nn.Linear(embed_dim, max(16, embed_dim // 2)),
+                nn.GELU(),
+                nn.Dropout(0.1),
+                nn.Linear(max(16, embed_dim // 2), 1),
+            )
+            self.prob_evidence_skip = nn.Linear(14, 1)
+            self.register_buffer('prob_scale', torch.tensor(1.0))
+            self.register_buffer('prob_bias', torch.tensor(0.0))
 
     @staticmethod
     def _summarize_evidence(dense):
@@ -236,8 +249,8 @@ class CrossCameraEvidenceRanker(nn.Module):
         attn = F.softmax(p_flat, dim=-1)
         return stats, attn
 
-    def evidence_and_scores(self, frames):
-        """Accept [B, C, 3, H, W] in [0, 1]; return dense [B*C, 2, H/4, W/4] and scores [B, C]."""
+    def _encode_camera_tokens(self, frames):
+        """Extract per-camera dense maps, independent camera embeddings, evidence stats, and optional distractors."""
         batch, cameras = frames.shape[:2]
         enc_out = self.encoder(frames.flatten(0, 1))
         if len(enc_out) == 4:
@@ -256,17 +269,59 @@ class CrossCameraEvidenceRanker(nn.Module):
         if deep_pooled is not None:
             parts.append(deep_pooled)
         cam_in = torch.cat(parts, dim=-1)
-        tokens = self.proj(cam_in).reshape(batch, cameras, -1)
-        frame_mean = tokens.mean(dim=1, keepdim=True)
-        tokens = self.rel_proj(torch.cat([tokens, tokens - frame_mean], dim=-1))
+        tokens_abs = self.proj(cam_in).reshape(batch, cameras, -1)
+        return dense, tokens_abs, stats, distractor
+
+    def _rank_from_tokens(self, tokens_abs, stats):
+        batch, cameras = tokens_abs.shape[:2]
+        frame_mean = tokens_abs.mean(dim=1, keepdim=True)
+        tokens = self.rel_proj(torch.cat([tokens_abs, tokens_abs - frame_mean], dim=-1))
         for block in self.blocks:
             tokens = block(tokens)
         logits = self.head(self.norm(tokens)).squeeze(-1)
         skip = self.evidence_skip(stats).reshape(batch, cameras)
-        scores = (logits + 0.25 * skip).float()
+        return (logits + 0.25 * skip).float()
+
+    def _prob_from_tokens(self, tokens_abs, stats):
+        if not self.dual_head:
+            raise RuntimeError('Independent probability head requires dual_head=True')
+        batch, cameras = tokens_abs.shape[:2]
+        logits = self.prob_head(tokens_abs).squeeze(-1)
+        skip = self.prob_evidence_skip(stats).reshape(batch, cameras)
+        return (logits + 0.25 * skip).float()
+
+    def set_prob_calibration(self, scale, bias):
+        """Store Platt-scaling parameters (sigmoid(scale * logit + bias)) inside model buffers."""
+        if not self.dual_head:
+            raise RuntimeError('Probability calibration requires dual_head=True')
+        if scale <= 0:
+            raise ValueError('Probability scale must be positive')
+        self.prob_scale.fill_(float(scale))
+        self.prob_bias.fill_(float(bias))
+
+    def evidence_and_scores(self, frames):
+        """Accept [B, C, 3, H, W] in [0, 1]; return dense [B*C, 2, H/4, W/4] and scores [B, C]."""
+        dense, tokens_abs, stats, distractor = self._encode_camera_tokens(frames)
+        scores = self._rank_from_tokens(tokens_abs, stats)
         if distractor is not None:
             return dense, scores, distractor
         return dense, scores
+
+    def evidence_scores_and_probs(self, frames):
+        """Return dense maps, intra-frame ranking scores, independent probability logits, and optional distractors."""
+        dense, tokens_abs, stats, distractor = self._encode_camera_tokens(frames)
+        rank_scores = self._rank_from_tokens(tokens_abs, stats)
+        prob_logits = self._prob_from_tokens(tokens_abs, stats)
+        if distractor is not None:
+            return dense, rank_scores, prob_logits, distractor
+        return dense, rank_scores, prob_logits
+
+    def rank_and_prob(self, frames):
+        """Return (rank_scores, calibrated_probabilities) of shape [B, C]."""
+        out = self.evidence_scores_and_probs(frames)
+        rank_scores, prob_logits = out[1], out[2]
+        probs = torch.sigmoid(prob_logits * self.prob_scale + self.prob_bias)
+        return rank_scores, probs
 
     def forward(self, frames):
         return self.evidence_and_scores(frames)[1]
