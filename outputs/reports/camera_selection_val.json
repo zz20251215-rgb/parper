@@ -1,0 +1,3184 @@
+{
+  "split": "val",
+  "policy": {
+    "max_selected_cameras": 5,
+    "allowed_errors": 1
+  },
+  "manifest_sha256": "c5b9eb0645bed7942e1f26c8f7b8f850609c6df303ad102b57ca75ba972e6dee",
+  "frozen_validation": null,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "models": [
+    {
+      "checkpoint": "outputs\\runs\\camera_classifier_mobile_512_s42\\last.pt",
+      "sha256": "ddcc509ba4a40112299676575961ad37d82862a093ed59769a22edb1e680ecf4",
+      "architecture": "mobile",
+      "epoch": 80,
+      "parameters": 1074721,
+      "calibration": {
+        "threshold": 0.18939171731472015,
+        "frames": 20,
+        "passing_frames": 14,
+        "frame_pass_rate": 0.7,
+        "fully_missed_positive_frames": 7,
+        "positive_frames": 16,
+        "true_positives": 16,
+        "false_positives": 15,
+        "false_negatives": 15,
+        "positive_cameras": 31,
+        "positive_camera_recall": 0.5161290322580645,
+        "mean_selected_cameras": 1.55,
+        "empty_frames": 4
+      },
+      "metrics": {
+        "frames": 25,
+        "passing_frames": 16,
+        "frame_pass_rate": 0.64,
+        "fully_missed_positive_frames": 7,
+        "positive_frames": 20,
+        "true_positives": 20,
+        "false_positives": 10,
+        "false_negatives": 23,
+        "positive_cameras": 43,
+        "positive_camera_recall": 0.46511627906976744,
+        "mean_selected_cameras": 1.2,
+        "empty_frames": 9,
+        "water_marked_negative_cameras": 6,
+        "selected_water_marked_negative_cameras": 1,
+        "per_frame": [
+          {
+            "group": "TB_Camera3_000211",
+            "scores": {
+              "A": -13.944354057312012,
+              "B": -18.29201316833496,
+              "C": -15.647745132446289,
+              "D": -12.729268074035645,
+              "E": 9.228621482849121,
+              "F": -5.666640758514404,
+              "G": -7.650749206542969,
+              "H": -12.370033264160156,
+              "I": -3.0961742401123047,
+              "L": 10.361950874328613,
+              "M": 5.1001410484313965,
+              "N": -11.413345336914062
+            },
+            "selected_cameras": [
+              "E",
+              "L",
+              "M"
+            ],
+            "positive_cameras": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "false_positive_cameras": [
+              "E"
+            ],
+            "false_negative_cameras": [
+              "I",
+              "N"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera3_000275",
+            "scores": {
+              "A": -11.722582817077637,
+              "B": -10.613672256469727,
+              "C": -10.68961238861084,
+              "D": -11.271571159362793,
+              "E": -10.694819450378418,
+              "F": -11.75472640991211,
+              "G": -10.83761978149414,
+              "H": -9.354609489440918,
+              "I": -7.194869041442871,
+              "L": -7.04578161239624,
+              "M": -8.363973617553711,
+              "N": -6.993098258972168
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera3_001236",
+            "scores": {
+              "A": -11.62378978729248,
+              "B": -3.296299457550049,
+              "C": -5.999755382537842,
+              "D": -9.976662635803223,
+              "E": -11.874503135681152,
+              "F": -0.8672266006469727,
+              "G": -7.783393383026123,
+              "H": -2.448415517807007,
+              "I": -7.1316914558410645,
+              "L": -11.620875358581543,
+              "M": -9.121216773986816,
+              "N": -6.922313213348389
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "B",
+              "F",
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "B",
+              "F",
+              "G"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera3_001738",
+            "scores": {
+              "A": -4.031309604644775,
+              "B": -5.545725345611572,
+              "C": -10.196527481079102,
+              "D": -10.324170112609863,
+              "E": -9.343029975891113,
+              "F": -6.4253644943237305,
+              "G": -0.11572641879320145,
+              "H": -9.92635726928711,
+              "I": -8.530922889709473,
+              "L": -11.911507606506348,
+              "M": -12.756980895996094,
+              "N": -9.13731861114502
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera4_000035",
+            "scores": {
+              "A": 5.608235836029053,
+              "B": 9.66361141204834,
+              "C": 6.302158355712891,
+              "D": -9.034531593322754,
+              "E": -7.080174446105957,
+              "F": -0.1555287390947342,
+              "G": -0.25571703910827637,
+              "H": 7.66846227645874,
+              "I": -9.596821784973145,
+              "L": -12.278878211975098,
+              "M": -11.281927108764648,
+              "N": -8.797669410705566
+            },
+            "selected_cameras": [
+              "A",
+              "B",
+              "C",
+              "H"
+            ],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "false_positive_cameras": [
+              "H"
+            ],
+            "false_negative_cameras": [
+              "D"
+            ],
+            "errors": 2,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera4_000337",
+            "scores": {
+              "A": -3.021923780441284,
+              "B": -14.572541236877441,
+              "C": -13.8299560546875,
+              "D": -10.854170799255371,
+              "E": -10.642470359802246,
+              "F": -12.394618034362793,
+              "G": -10.617948532104492,
+              "H": 0.16753534972667694,
+              "I": -10.583548545837402,
+              "L": -11.1480131149292,
+              "M": -11.774260520935059,
+              "N": -8.866814613342285
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "A"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera4_000662",
+            "scores": {
+              "A": -9.39332103729248,
+              "B": 6.11747932434082,
+              "C": 7.1968607902526855,
+              "D": 6.640903472900391,
+              "E": -9.900946617126465,
+              "F": -12.275796890258789,
+              "G": -6.570949077606201,
+              "H": -11.539726257324219,
+              "I": -2.1479296684265137,
+              "L": -11.153841018676758,
+              "M": -10.692554473876953,
+              "N": -9.500672340393066
+            },
+            "selected_cameras": [
+              "B",
+              "C",
+              "D"
+            ],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_000766",
+            "scores": {
+              "A": -6.147854328155518,
+              "B": -6.740932941436768,
+              "C": -7.364663600921631,
+              "D": -9.754215240478516,
+              "E": -12.42830753326416,
+              "F": 6.779468536376953,
+              "G": 2.2613580226898193,
+              "H": -15.484183311462402,
+              "I": -13.683175086975098,
+              "L": -9.541415214538574,
+              "M": 2.1451361179351807,
+              "N": -15.158729553222656
+            },
+            "selected_cameras": [
+              "F",
+              "G",
+              "M"
+            ],
+            "positive_cameras": [
+              "F"
+            ],
+            "false_positive_cameras": [
+              "G",
+              "M"
+            ],
+            "false_negative_cameras": [],
+            "errors": 2,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_000850",
+            "scores": {
+              "A": -14.39466381072998,
+              "B": -12.820758819580078,
+              "C": -11.811760902404785,
+              "D": -12.678837776184082,
+              "E": -12.5419921875,
+              "F": -7.8057756423950195,
+              "G": -7.633718967437744,
+              "H": -15.903328895568848,
+              "I": -10.70373821258545,
+              "L": 9.110243797302246,
+              "M": -4.020799160003662,
+              "N": -12.791247367858887
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "L"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_001143",
+            "scores": {
+              "A": -10.045462608337402,
+              "B": -7.440164089202881,
+              "C": -17.8369197845459,
+              "D": -11.386756896972656,
+              "E": -17.331472396850586,
+              "F": -1.89779794216156,
+              "G": 0.6885040402412415,
+              "H": -11.317336082458496,
+              "I": -3.0049595832824707,
+              "L": 8.595532417297363,
+              "M": 7.981583595275879,
+              "N": -7.131221771240234
+            },
+            "selected_cameras": [
+              "G",
+              "L",
+              "M"
+            ],
+            "positive_cameras": [],
+            "false_positive_cameras": [
+              "G",
+              "L",
+              "M"
+            ],
+            "false_negative_cameras": [],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera6_000020",
+            "scores": {
+              "A": -14.273213386535645,
+              "B": -11.178650856018066,
+              "C": -17.62236976623535,
+              "D": -12.815268516540527,
+              "E": -9.6439847946167,
+              "F": -7.645602226257324,
+              "G": -9.101746559143066,
+              "H": -10.90562915802002,
+              "I": -7.7422966957092285,
+              "L": -16.010068893432617,
+              "M": -9.201592445373535,
+              "N": -10.217040061950684
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera6_001639",
+            "scores": {
+              "A": -15.733633041381836,
+              "B": -11.1420316696167,
+              "C": -13.459737777709961,
+              "D": -10.345671653747559,
+              "E": -8.044964790344238,
+              "F": -5.857245922088623,
+              "G": -13.257280349731445,
+              "H": -2.9378089904785156,
+              "I": -8.065299987792969,
+              "L": -12.4054536819458,
+              "M": -8.41562271118164,
+              "N": -9.139758110046387
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera6_001966",
+            "scores": {
+              "A": -11.040234565734863,
+              "B": -12.240301132202148,
+              "C": -11.096176147460938,
+              "D": 2.660822629928589,
+              "E": -5.981895446777344,
+              "F": -5.168055057525635,
+              "G": -12.462376594543457,
+              "H": -12.372937202453613,
+              "I": -3.3487210273742676,
+              "L": -6.823056697845459,
+              "M": -8.957093238830566,
+              "N": -10.892858505249023
+            },
+            "selected_cameras": [
+              "D"
+            ],
+            "positive_cameras": [
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_000298",
+            "scores": {
+              "A": -14.747321128845215,
+              "B": -13.335493087768555,
+              "C": -8.87556266784668,
+              "D": -10.428631782531738,
+              "E": -6.342045307159424,
+              "F": -1.5415621995925903,
+              "G": 13.883769989013672,
+              "H": -4.980216979980469,
+              "I": -10.825963020324707,
+              "L": -14.62829303741455,
+              "M": -14.1499605178833,
+              "N": -3.7706429958343506
+            },
+            "selected_cameras": [
+              "G"
+            ],
+            "positive_cameras": [
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_000673",
+            "scores": {
+              "A": -2.7930920124053955,
+              "B": 2.4275615215301514,
+              "C": -10.787625312805176,
+              "D": -16.130033493041992,
+              "E": -12.345906257629395,
+              "F": -12.327752113342285,
+              "G": -3.3599774837493896,
+              "H": -13.768940925598145,
+              "I": -10.36716365814209,
+              "L": -0.9866983890533447,
+              "M": -6.6426873207092285,
+              "N": -13.413285255432129
+            },
+            "selected_cameras": [
+              "B"
+            ],
+            "positive_cameras": [
+              "A"
+            ],
+            "false_positive_cameras": [
+              "B"
+            ],
+            "false_negative_cameras": [
+              "A"
+            ],
+            "errors": 2,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera7_001095",
+            "scores": {
+              "A": -16.121118545532227,
+              "B": -6.631439208984375,
+              "C": -13.789993286132812,
+              "D": -14.390618324279785,
+              "E": -11.176642417907715,
+              "F": -8.206315040588379,
+              "G": -4.6682939529418945,
+              "H": -12.458433151245117,
+              "I": -9.500614166259766,
+              "L": -7.060579299926758,
+              "M": 9.370487213134766,
+              "N": -12.266072273254395
+            },
+            "selected_cameras": [
+              "M"
+            ],
+            "positive_cameras": [
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_001128",
+            "scores": {
+              "A": -15.808951377868652,
+              "B": -10.561402320861816,
+              "C": -8.710173606872559,
+              "D": -13.974587440490723,
+              "E": -15.073549270629883,
+              "F": -10.346977233886719,
+              "G": -9.863547325134277,
+              "H": -11.125142097473145,
+              "I": -2.611417770385742,
+              "L": 0.14870552718639374,
+              "M": 7.724619388580322,
+              "N": -8.225554466247559
+            },
+            "selected_cameras": [
+              "M"
+            ],
+            "positive_cameras": [
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera8_000369",
+            "scores": {
+              "A": -14.594426155090332,
+              "B": -12.789973258972168,
+              "C": -8.879000663757324,
+              "D": -13.438456535339355,
+              "E": -10.549960136413574,
+              "F": 5.168178081512451,
+              "G": 4.002476215362549,
+              "H": -5.693246364593506,
+              "I": -11.603468894958496,
+              "L": -15.26904010772705,
+              "M": -6.357707500457764,
+              "N": -14.959620475769043
+            },
+            "selected_cameras": [
+              "F",
+              "G"
+            ],
+            "positive_cameras": [
+              "G"
+            ],
+            "false_positive_cameras": [
+              "F"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000074",
+            "scores": {
+              "A": -9.166055679321289,
+              "B": -3.1533093452453613,
+              "C": -11.805840492248535,
+              "D": -13.056565284729004,
+              "E": -7.4380974769592285,
+              "F": -8.381962776184082,
+              "G": -4.3295674324035645,
+              "H": -10.29015064239502,
+              "I": -6.736682415008545,
+              "L": -7.951338291168213,
+              "M": -4.164626598358154,
+              "N": 11.456355094909668
+            },
+            "selected_cameras": [
+              "N"
+            ],
+            "positive_cameras": [
+              "N"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000356",
+            "scores": {
+              "A": -16.53622817993164,
+              "B": -11.337023735046387,
+              "C": -8.046874046325684,
+              "D": -8.783610343933105,
+              "E": -10.949324607849121,
+              "F": -9.153397560119629,
+              "G": -9.800187110900879,
+              "H": -10.306981086730957,
+              "I": -8.806512832641602,
+              "L": -9.964645385742188,
+              "M": -10.064957618713379,
+              "N": -9.776679039001465
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000398",
+            "scores": {
+              "A": -12.499464988708496,
+              "B": -4.814314365386963,
+              "C": -9.186156272888184,
+              "D": -11.11971378326416,
+              "E": -4.869009494781494,
+              "F": -7.682057857513428,
+              "G": -8.020400047302246,
+              "H": -12.099517822265625,
+              "I": -0.9233817458152771,
+              "L": -5.9654083251953125,
+              "M": -1.2358988523483276,
+              "N": -6.955981731414795
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "C"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "C"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera9_000409",
+            "scores": {
+              "A": -12.70763111114502,
+              "B": -1.1364058256149292,
+              "C": -6.730174541473389,
+              "D": 7.660179138183594,
+              "E": -10.353744506835938,
+              "F": -7.562387943267822,
+              "G": -6.44598388671875,
+              "H": 5.6744561195373535,
+              "I": -7.7857489585876465,
+              "L": -7.1035661697387695,
+              "M": 6.653422832489014,
+              "N": -2.9511327743530273
+            },
+            "selected_cameras": [
+              "D",
+              "H",
+              "M"
+            ],
+            "positive_cameras": [
+              "D",
+              "G",
+              "H",
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "G"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001327",
+            "scores": {
+              "A": -9.546142578125,
+              "B": -10.260906219482422,
+              "C": -11.083348274230957,
+              "D": -8.003642082214355,
+              "E": -6.755136013031006,
+              "F": -6.114513397216797,
+              "G": -12.005515098571777,
+              "H": -7.669686794281006,
+              "I": -7.712807655334473,
+              "L": 7.117626667022705,
+              "M": -7.59406042098999,
+              "N": -7.752107620239258
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "I",
+              "L"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "I"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001402",
+            "scores": {
+              "A": -10.282334327697754,
+              "B": -10.17071533203125,
+              "C": -9.151494026184082,
+              "D": -7.391038417816162,
+              "E": -10.75533676147461,
+              "F": -3.0442450046539307,
+              "G": -9.706188201904297,
+              "H": -5.655304431915283,
+              "I": -7.935271263122559,
+              "L": -5.500446796417236,
+              "M": -8.465676307678223,
+              "N": -6.0893144607543945
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001644",
+            "scores": {
+              "A": -9.66011905670166,
+              "B": -2.394559383392334,
+              "C": -11.145636558532715,
+              "D": -14.156782150268555,
+              "E": -10.449992179870605,
+              "F": -3.7825605869293213,
+              "G": -3.022369623184204,
+              "H": -6.6654815673828125,
+              "I": -7.4067769050598145,
+              "L": -8.993762016296387,
+              "M": -2.375624895095825,
+              "N": 3.129127264022827
+            },
+            "selected_cameras": [
+              "N"
+            ],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "false_positive_cameras": [
+              "N"
+            ],
+            "false_negative_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          }
+        ]
+      },
+      "stage1_timing": {
+        "samples": 75,
+        "mean_ms": 5.490853337105364,
+        "p95_ms": 6.397460034349933,
+        "scope": "12 resident GPU images, model forward and runtime camera selection"
+      }
+    },
+    {
+      "checkpoint": "outputs\\runs\\camera_classifier_mobile_shallow_512_s42\\last.pt",
+      "sha256": "b8b54746174845ab798ddc4ea5be92746441706d64c9ae51d88d59781d6618a5",
+      "architecture": "mobile_shallow",
+      "epoch": 80,
+      "parameters": 1080865,
+      "calibration": {
+        "threshold": 6.316199064254761,
+        "frames": 20,
+        "passing_frames": 13,
+        "frame_pass_rate": 0.65,
+        "fully_missed_positive_frames": 11,
+        "positive_frames": 16,
+        "true_positives": 6,
+        "false_positives": 2,
+        "false_negatives": 25,
+        "positive_cameras": 31,
+        "positive_camera_recall": 0.1935483870967742,
+        "mean_selected_cameras": 0.4,
+        "empty_frames": 13
+      },
+      "metrics": {
+        "frames": 25,
+        "passing_frames": 16,
+        "frame_pass_rate": 0.64,
+        "fully_missed_positive_frames": 8,
+        "positive_frames": 20,
+        "true_positives": 12,
+        "false_positives": 4,
+        "false_negatives": 31,
+        "positive_cameras": 43,
+        "positive_camera_recall": 0.27906976744186046,
+        "mean_selected_cameras": 0.64,
+        "empty_frames": 12,
+        "water_marked_negative_cameras": 6,
+        "selected_water_marked_negative_cameras": 0,
+        "per_frame": [
+          {
+            "group": "TB_Camera3_000211",
+            "scores": {
+              "A": -13.371975898742676,
+              "B": -18.09193229675293,
+              "C": -17.000417709350586,
+              "D": -14.02308177947998,
+              "E": 2.568019390106201,
+              "F": -4.767522811889648,
+              "G": -11.357281684875488,
+              "H": -12.640480995178223,
+              "I": -11.071534156799316,
+              "L": 11.476785659790039,
+              "M": -8.330912590026855,
+              "N": -8.189188957214355
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "I",
+              "M",
+              "N"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera3_000275",
+            "scores": {
+              "A": -8.334601402282715,
+              "B": -10.478986740112305,
+              "C": -13.082009315490723,
+              "D": -12.128138542175293,
+              "E": -11.622344017028809,
+              "F": -11.964877128601074,
+              "G": -13.937077522277832,
+              "H": -10.43666934967041,
+              "I": -13.917179107666016,
+              "L": -6.382187843322754,
+              "M": -11.548779487609863,
+              "N": -8.039682388305664
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera3_001236",
+            "scores": {
+              "A": -9.93684196472168,
+              "B": 4.392461776733398,
+              "C": -10.419034004211426,
+              "D": -9.237467765808105,
+              "E": -11.083258628845215,
+              "F": -10.020491600036621,
+              "G": -12.844075202941895,
+              "H": -4.903152942657471,
+              "I": -16.611614227294922,
+              "L": -8.321191787719727,
+              "M": -12.703841209411621,
+              "N": -6.80874490737915
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "B",
+              "F",
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "B",
+              "F",
+              "G"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera3_001738",
+            "scores": {
+              "A": 0.2689582407474518,
+              "B": -5.7912774085998535,
+              "C": -14.486202239990234,
+              "D": -11.264714241027832,
+              "E": -11.546208381652832,
+              "F": -9.838014602661133,
+              "G": 1.3147574663162231,
+              "H": -11.724863052368164,
+              "I": -7.4502434730529785,
+              "L": -9.004582405090332,
+              "M": -11.076778411865234,
+              "N": -10.522648811340332
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera4_000035",
+            "scores": {
+              "A": 1.1553151607513428,
+              "B": 7.113715648651123,
+              "C": 1.6085659265518188,
+              "D": 2.976954936981201,
+              "E": -9.472867965698242,
+              "F": 4.3272175788879395,
+              "G": -8.174996376037598,
+              "H": -2.836050510406494,
+              "I": -4.623282432556152,
+              "L": -8.268319129943848,
+              "M": -7.297442436218262,
+              "N": -3.8469018936157227
+            },
+            "selected_cameras": [
+              "B"
+            ],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A",
+              "C",
+              "D"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera4_000337",
+            "scores": {
+              "A": 5.143437385559082,
+              "B": -9.862494468688965,
+              "C": -7.909856796264648,
+              "D": -11.280311584472656,
+              "E": 7.566760063171387,
+              "F": -10.385260581970215,
+              "G": -10.038134574890137,
+              "H": -8.194828987121582,
+              "I": -9.081928253173828,
+              "L": -11.662550926208496,
+              "M": -11.535597801208496,
+              "N": -12.340737342834473
+            },
+            "selected_cameras": [
+              "E"
+            ],
+            "positive_cameras": [
+              "A"
+            ],
+            "false_positive_cameras": [
+              "E"
+            ],
+            "false_negative_cameras": [
+              "A"
+            ],
+            "errors": 2,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera4_000662",
+            "scores": {
+              "A": -9.679831504821777,
+              "B": -9.88012409210205,
+              "C": 0.4884113371372223,
+              "D": 5.297564506530762,
+              "E": -7.571700096130371,
+              "F": -10.347250938415527,
+              "G": -2.1325254440307617,
+              "H": -11.167014122009277,
+              "I": -1.3124926090240479,
+              "L": -13.73888111114502,
+              "M": -10.235526084899902,
+              "N": -9.357699394226074
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera5_000766",
+            "scores": {
+              "A": -13.893025398254395,
+              "B": -8.33000659942627,
+              "C": -8.436136245727539,
+              "D": -13.030017852783203,
+              "E": -13.080617904663086,
+              "F": 16.355764389038086,
+              "G": 14.844328880310059,
+              "H": -15.029404640197754,
+              "I": -17.233469009399414,
+              "L": -9.44159984588623,
+              "M": -11.19727611541748,
+              "N": -15.138619422912598
+            },
+            "selected_cameras": [
+              "F",
+              "G"
+            ],
+            "positive_cameras": [
+              "F"
+            ],
+            "false_positive_cameras": [
+              "G"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_000850",
+            "scores": {
+              "A": -17.063669204711914,
+              "B": -11.991349220275879,
+              "C": -12.595704078674316,
+              "D": -13.511220932006836,
+              "E": -16.712413787841797,
+              "F": -12.238604545593262,
+              "G": -10.667046546936035,
+              "H": -12.175450325012207,
+              "I": -12.30872917175293,
+              "L": 11.812126159667969,
+              "M": -6.084810256958008,
+              "N": -11.82420825958252
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "L"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_001143",
+            "scores": {
+              "A": -14.025591850280762,
+              "B": -11.979288101196289,
+              "C": -13.643742561340332,
+              "D": -12.121718406677246,
+              "E": -18.68556785583496,
+              "F": -6.973485946655273,
+              "G": -3.0827863216400146,
+              "H": -8.669949531555176,
+              "I": -11.562222480773926,
+              "L": 1.630729079246521,
+              "M": -2.670884132385254,
+              "N": -13.565129280090332
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera6_000020",
+            "scores": {
+              "A": -9.842985153198242,
+              "B": -9.158059120178223,
+              "C": -12.812725067138672,
+              "D": -11.984678268432617,
+              "E": -11.511889457702637,
+              "F": -13.274462699890137,
+              "G": -15.872431755065918,
+              "H": -9.930066108703613,
+              "I": -12.041518211364746,
+              "L": -11.911438941955566,
+              "M": -11.59710693359375,
+              "N": -10.821576118469238
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera6_001639",
+            "scores": {
+              "A": -17.417694091796875,
+              "B": -15.27065372467041,
+              "C": -11.506163597106934,
+              "D": -11.637829780578613,
+              "E": -9.626521110534668,
+              "F": -14.779770851135254,
+              "G": -12.132553100585938,
+              "H": 1.9329530000686646,
+              "I": -1.8946598768234253,
+              "L": -6.922319412231445,
+              "M": -6.667657375335693,
+              "N": 1.6948142051696777
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera6_001966",
+            "scores": {
+              "A": -7.262670993804932,
+              "B": -9.239072799682617,
+              "C": -9.573014259338379,
+              "D": 10.175454139709473,
+              "E": -12.78831958770752,
+              "F": -10.303930282592773,
+              "G": -5.614536285400391,
+              "H": -17.486623764038086,
+              "I": -8.502161026000977,
+              "L": -6.122704029083252,
+              "M": -5.601198196411133,
+              "N": -6.418057441711426
+            },
+            "selected_cameras": [
+              "D"
+            ],
+            "positive_cameras": [
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_000298",
+            "scores": {
+              "A": -17.99216651916504,
+              "B": -12.90961742401123,
+              "C": -12.282837867736816,
+              "D": -13.844735145568848,
+              "E": -6.967522144317627,
+              "F": 0.6362951993942261,
+              "G": 14.60973834991455,
+              "H": -3.316582202911377,
+              "I": -15.658924102783203,
+              "L": -12.763764381408691,
+              "M": -10.394227981567383,
+              "N": -3.856304168701172
+            },
+            "selected_cameras": [
+              "G"
+            ],
+            "positive_cameras": [
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_000673",
+            "scores": {
+              "A": 13.65536117553711,
+              "B": 2.1747379302978516,
+              "C": -5.754221439361572,
+              "D": -13.152363777160645,
+              "E": -17.130109786987305,
+              "F": -16.281734466552734,
+              "G": -10.500126838684082,
+              "H": -19.659284591674805,
+              "I": -13.210484504699707,
+              "L": 7.574280738830566,
+              "M": -5.42141056060791,
+              "N": -15.858182907104492
+            },
+            "selected_cameras": [
+              "A",
+              "L"
+            ],
+            "positive_cameras": [
+              "A"
+            ],
+            "false_positive_cameras": [
+              "L"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_001095",
+            "scores": {
+              "A": -15.211516380310059,
+              "B": -10.285651206970215,
+              "C": -12.591399192810059,
+              "D": -11.859606742858887,
+              "E": -20.104768753051758,
+              "F": -14.564802169799805,
+              "G": -8.8296480178833,
+              "H": -17.440650939941406,
+              "I": -11.560890197753906,
+              "L": -2.136819362640381,
+              "M": 10.13104248046875,
+              "N": -13.850465774536133
+            },
+            "selected_cameras": [
+              "M"
+            ],
+            "positive_cameras": [
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_001128",
+            "scores": {
+              "A": -12.05075740814209,
+              "B": -12.904539108276367,
+              "C": -12.681456565856934,
+              "D": -20.946374893188477,
+              "E": -20.44074821472168,
+              "F": -5.75450325012207,
+              "G": -10.178847312927246,
+              "H": -13.576306343078613,
+              "I": -3.6395814418792725,
+              "L": 3.748746395111084,
+              "M": 6.5475640296936035,
+              "N": -5.25154972076416
+            },
+            "selected_cameras": [
+              "M"
+            ],
+            "positive_cameras": [
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera8_000369",
+            "scores": {
+              "A": -14.845087051391602,
+              "B": -16.733163833618164,
+              "C": -11.9013090133667,
+              "D": -12.133772850036621,
+              "E": -14.98157787322998,
+              "F": 2.3739490509033203,
+              "G": 6.381923675537109,
+              "H": -1.0141996145248413,
+              "I": -13.436408042907715,
+              "L": -14.226405143737793,
+              "M": -7.753467559814453,
+              "N": -11.508776664733887
+            },
+            "selected_cameras": [
+              "G"
+            ],
+            "positive_cameras": [
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000074",
+            "scores": {
+              "A": -10.143340110778809,
+              "B": -10.33220386505127,
+              "C": -6.8340163230896,
+              "D": -11.809409141540527,
+              "E": -14.593839645385742,
+              "F": -7.567411422729492,
+              "G": -2.2961275577545166,
+              "H": -11.699289321899414,
+              "I": 6.921482086181641,
+              "L": -5.909046173095703,
+              "M": -9.374245643615723,
+              "N": 7.586128234863281
+            },
+            "selected_cameras": [
+              "I",
+              "N"
+            ],
+            "positive_cameras": [
+              "N"
+            ],
+            "false_positive_cameras": [
+              "I"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000356",
+            "scores": {
+              "A": -11.679841041564941,
+              "B": -15.126948356628418,
+              "C": -1.7572345733642578,
+              "D": -10.77405071258545,
+              "E": -15.926324844360352,
+              "F": -9.929954528808594,
+              "G": -10.595739364624023,
+              "H": -9.498918533325195,
+              "I": -2.5708365440368652,
+              "L": -9.180903434753418,
+              "M": -11.628437042236328,
+              "N": -11.738923072814941
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000398",
+            "scores": {
+              "A": -10.687447547912598,
+              "B": -9.847752571105957,
+              "C": -9.185413360595703,
+              "D": -9.606352806091309,
+              "E": -8.57478141784668,
+              "F": -6.685705184936523,
+              "G": -11.693745613098145,
+              "H": -10.613249778747559,
+              "I": 1.6190418004989624,
+              "L": -3.7777647972106934,
+              "M": -11.098854064941406,
+              "N": -5.863877773284912
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "C"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "C"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera9_000409",
+            "scores": {
+              "A": -10.368304252624512,
+              "B": -9.961544036865234,
+              "C": -9.896014213562012,
+              "D": 2.1026926040649414,
+              "E": -13.205842971801758,
+              "F": -7.911414623260498,
+              "G": -5.490079879760742,
+              "H": 4.724020004272461,
+              "I": -3.2244794368743896,
+              "L": -9.47843074798584,
+              "M": 4.723614692687988,
+              "N": -8.99788761138916
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "D",
+              "G",
+              "H",
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "D",
+              "G",
+              "H",
+              "M"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera9_001327",
+            "scores": {
+              "A": -16.170122146606445,
+              "B": -9.551493644714355,
+              "C": -5.880304336547852,
+              "D": -9.502148628234863,
+              "E": -7.838492393493652,
+              "F": -9.530720710754395,
+              "G": -13.36389446258545,
+              "H": -9.92908763885498,
+              "I": 5.662572860717773,
+              "L": 12.671991348266602,
+              "M": 1.0681825876235962,
+              "N": -4.58936882019043
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "I",
+              "L"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "I"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001402",
+            "scores": {
+              "A": -16.223527908325195,
+              "B": -8.443804740905762,
+              "C": -11.695879936218262,
+              "D": -7.583592414855957,
+              "E": -8.636296272277832,
+              "F": -10.520547866821289,
+              "G": -11.121764183044434,
+              "H": -3.5755202770233154,
+              "I": -2.209963083267212,
+              "L": -6.641463279724121,
+              "M": 2.377286672592163,
+              "N": -7.805483341217041
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001644",
+            "scores": {
+              "A": -8.09078311920166,
+              "B": -6.852758884429932,
+              "C": -6.058984756469727,
+              "D": -8.212860107421875,
+              "E": -5.294580459594727,
+              "F": 3.1548008918762207,
+              "G": -6.087327003479004,
+              "H": -13.375083923339844,
+              "I": -7.983312606811523,
+              "L": -11.101107597351074,
+              "M": -10.538569450378418,
+              "N": -6.696999549865723
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          }
+        ]
+      },
+      "stage1_timing": {
+        "samples": 75,
+        "mean_ms": 5.550545330625027,
+        "p95_ms": 6.506430031731725,
+        "scope": "12 resident GPU images, model forward and runtime camera selection"
+      }
+    },
+    {
+      "checkpoint": "outputs\\runs\\camera_classifier_mobile_512_s42\\best.pt",
+      "sha256": "c3f312830d11a41e904b155ed11490c71e7bbe710705d7e9ae24ea8a7bd941e3",
+      "architecture": "mobile",
+      "epoch": 31,
+      "parameters": 1074721,
+      "calibration": {
+        "threshold": 2.6404378414154053,
+        "frames": 20,
+        "passing_frames": 12,
+        "frame_pass_rate": 0.6,
+        "fully_missed_positive_frames": 6,
+        "positive_frames": 16,
+        "true_positives": 13,
+        "false_positives": 11,
+        "false_negatives": 18,
+        "positive_cameras": 31,
+        "positive_camera_recall": 0.41935483870967744,
+        "mean_selected_cameras": 1.2,
+        "empty_frames": 8
+      },
+      "metrics": {
+        "frames": 25,
+        "passing_frames": 18,
+        "frame_pass_rate": 0.72,
+        "fully_missed_positive_frames": 8,
+        "positive_frames": 20,
+        "true_positives": 17,
+        "false_positives": 5,
+        "false_negatives": 26,
+        "positive_cameras": 43,
+        "positive_camera_recall": 0.3953488372093023,
+        "mean_selected_cameras": 0.88,
+        "empty_frames": 12,
+        "water_marked_negative_cameras": 6,
+        "selected_water_marked_negative_cameras": 0,
+        "per_frame": [
+          {
+            "group": "TB_Camera3_000211",
+            "scores": {
+              "A": -13.104767799377441,
+              "B": -17.747243881225586,
+              "C": -12.715559005737305,
+              "D": -10.283358573913574,
+              "E": 3.655993700027466,
+              "F": 0.8423761129379272,
+              "G": -7.362893581390381,
+              "H": -9.716647148132324,
+              "I": 2.0975441932678223,
+              "L": 9.770238876342773,
+              "M": 5.468695163726807,
+              "N": -7.317287921905518
+            },
+            "selected_cameras": [
+              "E",
+              "L",
+              "M"
+            ],
+            "positive_cameras": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "false_positive_cameras": [
+              "E"
+            ],
+            "false_negative_cameras": [
+              "I",
+              "N"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera3_000275",
+            "scores": {
+              "A": -11.984084129333496,
+              "B": -9.533870697021484,
+              "C": -8.232239723205566,
+              "D": -1.6481432914733887,
+              "E": -4.218856334686279,
+              "F": -9.405014991760254,
+              "G": -11.38485050201416,
+              "H": -8.23910903930664,
+              "I": -7.208624839782715,
+              "L": -6.62732458114624,
+              "M": -2.1196398735046387,
+              "N": -6.057194709777832
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera3_001236",
+            "scores": {
+              "A": -12.505560874938965,
+              "B": -3.6121437549591064,
+              "C": -6.751801013946533,
+              "D": -7.580304145812988,
+              "E": -7.688281536102295,
+              "F": -6.127709865570068,
+              "G": -7.572316646575928,
+              "H": -3.4122800827026367,
+              "I": -7.810126781463623,
+              "L": -10.962197303771973,
+              "M": -9.045679092407227,
+              "N": -14.690869331359863
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "B",
+              "F",
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "B",
+              "F",
+              "G"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera3_001738",
+            "scores": {
+              "A": -7.297585964202881,
+              "B": -2.5846078395843506,
+              "C": -9.36439037322998,
+              "D": -7.625899791717529,
+              "E": -6.435385227203369,
+              "F": -1.2808442115783691,
+              "G": 3.2468621730804443,
+              "H": -6.766926288604736,
+              "I": 2.101013422012329,
+              "L": -1.3616721630096436,
+              "M": -8.503667831420898,
+              "N": -7.909148693084717
+            },
+            "selected_cameras": [
+              "G"
+            ],
+            "positive_cameras": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "I",
+              "L",
+              "M"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera4_000035",
+            "scores": {
+              "A": 5.233029842376709,
+              "B": 3.4659922122955322,
+              "C": 3.8343865871429443,
+              "D": -5.007288455963135,
+              "E": -7.536357879638672,
+              "F": -4.479564666748047,
+              "G": -2.187426805496216,
+              "H": 1.7519559860229492,
+              "I": -6.074050426483154,
+              "L": -11.00618839263916,
+              "M": -7.751197814941406,
+              "N": -8.589484214782715
+            },
+            "selected_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "D"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera4_000337",
+            "scores": {
+              "A": -1.5448646545410156,
+              "B": -9.99587345123291,
+              "C": -5.311858177185059,
+              "D": -5.409908771514893,
+              "E": -10.553064346313477,
+              "F": -13.431052207946777,
+              "G": -4.414971828460693,
+              "H": 2.2804811000823975,
+              "I": -8.121850967407227,
+              "L": -11.192577362060547,
+              "M": -6.250833034515381,
+              "N": -7.9840874671936035
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "A"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera4_000662",
+            "scores": {
+              "A": -3.3154056072235107,
+              "B": -3.957984685897827,
+              "C": -1.3081141710281372,
+              "D": 3.320200204849243,
+              "E": -13.12402057647705,
+              "F": -9.529996871948242,
+              "G": -5.723372936248779,
+              "H": -10.10598087310791,
+              "I": -0.7283082604408264,
+              "L": -8.122736930847168,
+              "M": -6.945333003997803,
+              "N": -6.128490447998047
+            },
+            "selected_cameras": [
+              "D"
+            ],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_000766",
+            "scores": {
+              "A": -5.047271728515625,
+              "B": -3.167689800262451,
+              "C": -8.773813247680664,
+              "D": -11.219006538391113,
+              "E": -7.007110595703125,
+              "F": 4.72928524017334,
+              "G": -2.9058990478515625,
+              "H": -13.93382740020752,
+              "I": -11.543940544128418,
+              "L": -8.2415189743042,
+              "M": 7.3554368019104,
+              "N": -15.314831733703613
+            },
+            "selected_cameras": [
+              "F",
+              "M"
+            ],
+            "positive_cameras": [
+              "F"
+            ],
+            "false_positive_cameras": [
+              "M"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_000850",
+            "scores": {
+              "A": -9.375710487365723,
+              "B": -12.14988899230957,
+              "C": -12.344267845153809,
+              "D": -11.841288566589355,
+              "E": -8.667460441589355,
+              "F": -10.987441062927246,
+              "G": -10.438042640686035,
+              "H": -12.17506217956543,
+              "I": -6.849062442779541,
+              "L": 4.07422399520874,
+              "M": -10.24666690826416,
+              "N": -10.943148612976074
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "L"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_001143",
+            "scores": {
+              "A": -8.33310604095459,
+              "B": -8.380377769470215,
+              "C": -8.691657066345215,
+              "D": -5.658607006072998,
+              "E": -14.369406700134277,
+              "F": -8.592961311340332,
+              "G": -3.2829113006591797,
+              "H": -11.609759330749512,
+              "I": -3.216632604598999,
+              "L": 3.901506185531616,
+              "M": 4.823115348815918,
+              "N": -9.070761680603027
+            },
+            "selected_cameras": [
+              "L",
+              "M"
+            ],
+            "positive_cameras": [],
+            "false_positive_cameras": [
+              "L",
+              "M"
+            ],
+            "false_negative_cameras": [],
+            "errors": 2,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera6_000020",
+            "scores": {
+              "A": -11.047550201416016,
+              "B": -9.347878456115723,
+              "C": -16.122356414794922,
+              "D": -9.042450904846191,
+              "E": -6.362270832061768,
+              "F": -7.780154705047607,
+              "G": -8.371683120727539,
+              "H": -6.837265968322754,
+              "I": -7.316668510437012,
+              "L": -10.380513191223145,
+              "M": -8.518414497375488,
+              "N": -9.648999214172363
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera6_001639",
+            "scores": {
+              "A": -16.973485946655273,
+              "B": -12.266170501708984,
+              "C": -8.715237617492676,
+              "D": -6.043342113494873,
+              "E": -5.732231616973877,
+              "F": -7.530742168426514,
+              "G": -10.859254837036133,
+              "H": -0.9610745310783386,
+              "I": -4.701774597167969,
+              "L": -9.572197914123535,
+              "M": -6.439087390899658,
+              "N": -5.422686576843262
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera6_001966",
+            "scores": {
+              "A": -8.054136276245117,
+              "B": -6.883523464202881,
+              "C": -9.651070594787598,
+              "D": -0.33650052547454834,
+              "E": -11.702536582946777,
+              "F": -4.3396897315979,
+              "G": -8.398926734924316,
+              "H": -12.006756782531738,
+              "I": -4.11732816696167,
+              "L": 1.5451266765594482,
+              "M": -6.960458755493164,
+              "N": -8.929606437683105
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "D"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera7_000298",
+            "scores": {
+              "A": -13.313124656677246,
+              "B": -11.157824516296387,
+              "C": -6.48765754699707,
+              "D": -10.685105323791504,
+              "E": -3.2304978370666504,
+              "F": -4.142758846282959,
+              "G": 9.956835746765137,
+              "H": 0.6592061519622803,
+              "I": -13.577471733093262,
+              "L": -11.177238464355469,
+              "M": -6.622129440307617,
+              "N": -8.601545333862305
+            },
+            "selected_cameras": [
+              "G"
+            ],
+            "positive_cameras": [
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_000673",
+            "scores": {
+              "A": -6.448124408721924,
+              "B": -3.937929630279541,
+              "C": -7.556427478790283,
+              "D": -11.860472679138184,
+              "E": -12.063161849975586,
+              "F": -12.722338676452637,
+              "G": -3.811723470687866,
+              "H": -11.7694730758667,
+              "I": -8.184370994567871,
+              "L": 0.2998794913291931,
+              "M": -3.6460390090942383,
+              "N": -13.079529762268066
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "A"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera7_001095",
+            "scores": {
+              "A": -13.966166496276855,
+              "B": -8.267194747924805,
+              "C": -9.194294929504395,
+              "D": -10.44239330291748,
+              "E": -15.810317993164062,
+              "F": -10.528069496154785,
+              "G": -0.8153271675109863,
+              "H": -16.752513885498047,
+              "I": -8.835495948791504,
+              "L": -7.9547648429870605,
+              "M": 3.855146646499634,
+              "N": -12.306439399719238
+            },
+            "selected_cameras": [
+              "M"
+            ],
+            "positive_cameras": [
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_001128",
+            "scores": {
+              "A": -12.1138334274292,
+              "B": -11.655808448791504,
+              "C": -7.303461074829102,
+              "D": -6.137679100036621,
+              "E": -16.645706176757812,
+              "F": -8.408211708068848,
+              "G": -6.715687274932861,
+              "H": -12.697272300720215,
+              "I": -2.0520145893096924,
+              "L": 4.816572666168213,
+              "M": 6.705813407897949,
+              "N": -3.5747549533843994
+            },
+            "selected_cameras": [
+              "L",
+              "M"
+            ],
+            "positive_cameras": [
+              "M"
+            ],
+            "false_positive_cameras": [
+              "L"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera8_000369",
+            "scores": {
+              "A": -10.281505584716797,
+              "B": -9.005912780761719,
+              "C": -7.225168704986572,
+              "D": -9.946951866149902,
+              "E": -6.586792469024658,
+              "F": 0.24654316902160645,
+              "G": -0.1681784987449646,
+              "H": -5.076033592224121,
+              "I": -10.96410083770752,
+              "L": -12.707051277160645,
+              "M": -5.32924222946167,
+              "N": -8.642460823059082
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "G"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera9_000074",
+            "scores": {
+              "A": -5.932342052459717,
+              "B": -5.141193866729736,
+              "C": -5.626197338104248,
+              "D": -5.8044633865356445,
+              "E": -7.711238384246826,
+              "F": 1.2285752296447754,
+              "G": 0.27383744716644287,
+              "H": -5.55978536605835,
+              "I": -2.7968251705169678,
+              "L": 0.5336233377456665,
+              "M": 2.195366382598877,
+              "N": 10.19874095916748
+            },
+            "selected_cameras": [
+              "N"
+            ],
+            "positive_cameras": [
+              "N"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000356",
+            "scores": {
+              "A": -11.053473472595215,
+              "B": -9.606568336486816,
+              "C": -0.8783820271492004,
+              "D": 1.1144133806228638,
+              "E": -10.474998474121094,
+              "F": -2.1166768074035645,
+              "G": -5.4474921226501465,
+              "H": -10.330700874328613,
+              "I": -10.88334846496582,
+              "L": -7.803609371185303,
+              "M": -6.173466682434082,
+              "N": -9.802790641784668
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000398",
+            "scores": {
+              "A": -7.871296405792236,
+              "B": 1.609767198562622,
+              "C": -7.207671165466309,
+              "D": -9.40815544128418,
+              "E": -5.496527194976807,
+              "F": -0.8036136627197266,
+              "G": -4.318607807159424,
+              "H": -8.259848594665527,
+              "I": -6.934627056121826,
+              "L": -4.431410312652588,
+              "M": 1.6237058639526367,
+              "N": -7.837756633758545
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "C"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "C"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera9_000409",
+            "scores": {
+              "A": -11.389717102050781,
+              "B": -7.194003582000732,
+              "C": -6.47234582901001,
+              "D": 5.785960674285889,
+              "E": -11.542340278625488,
+              "F": 1.873963475227356,
+              "G": -4.409496784210205,
+              "H": 5.01181173324585,
+              "I": -7.386005878448486,
+              "L": -4.739284992218018,
+              "M": 5.90169620513916,
+              "N": -2.827284097671509
+            },
+            "selected_cameras": [
+              "D",
+              "H",
+              "M"
+            ],
+            "positive_cameras": [
+              "D",
+              "G",
+              "H",
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "G"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001327",
+            "scores": {
+              "A": -7.383490085601807,
+              "B": -5.5303955078125,
+              "C": -7.907805919647217,
+              "D": -6.086552143096924,
+              "E": -5.7817912101745605,
+              "F": -3.6340179443359375,
+              "G": -8.304954528808594,
+              "H": -5.657046794891357,
+              "I": -9.402885437011719,
+              "L": 6.726897239685059,
+              "M": -4.424930572509766,
+              "N": -5.436208248138428
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "I",
+              "L"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "I"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001402",
+            "scores": {
+              "A": -9.116080284118652,
+              "B": -7.600205898284912,
+              "C": -8.726122856140137,
+              "D": -8.507306098937988,
+              "E": -9.466976165771484,
+              "F": -3.8963606357574463,
+              "G": -7.145172595977783,
+              "H": -6.518657684326172,
+              "I": -8.842071533203125,
+              "L": -5.221941947937012,
+              "M": -7.28084135055542,
+              "N": -5.381659030914307
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001644",
+            "scores": {
+              "A": -5.292728900909424,
+              "B": 1.3815057277679443,
+              "C": -7.748224258422852,
+              "D": -8.5446195602417,
+              "E": -7.051819324493408,
+              "F": -5.214610576629639,
+              "G": -1.4911962747573853,
+              "H": -2.168645143508911,
+              "I": -5.351229667663574,
+              "L": -3.8012256622314453,
+              "M": -5.316142559051514,
+              "N": 0.5207895040512085
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          }
+        ]
+      },
+      "stage1_timing": {
+        "samples": 75,
+        "mean_ms": 5.77468266710639,
+        "p95_ms": 6.622420030180365,
+        "scope": "12 resident GPU images, model forward and runtime camera selection"
+      }
+    },
+    {
+      "checkpoint": "outputs\\runs\\camera_classifier_mobile_shallow_512_s42\\best.pt",
+      "sha256": "eebc8284ddf21d05f2775c7109b0bbbfabfaf8b5e2c99637e05ac7bb04b17a55",
+      "architecture": "mobile_shallow",
+      "epoch": 52,
+      "parameters": 1080865,
+      "calibration": {
+        "threshold": 5.025546312332153,
+        "frames": 20,
+        "passing_frames": 14,
+        "frame_pass_rate": 0.7,
+        "fully_missed_positive_frames": 9,
+        "positive_frames": 16,
+        "true_positives": 9,
+        "false_positives": 3,
+        "false_negatives": 22,
+        "positive_cameras": 31,
+        "positive_camera_recall": 0.2903225806451613,
+        "mean_selected_cameras": 0.6,
+        "empty_frames": 12
+      },
+      "metrics": {
+        "frames": 25,
+        "passing_frames": 17,
+        "frame_pass_rate": 0.68,
+        "fully_missed_positive_frames": 6,
+        "positive_frames": 20,
+        "true_positives": 16,
+        "false_positives": 3,
+        "false_negatives": 27,
+        "positive_cameras": 43,
+        "positive_camera_recall": 0.37209302325581395,
+        "mean_selected_cameras": 0.76,
+        "empty_frames": 11,
+        "water_marked_negative_cameras": 6,
+        "selected_water_marked_negative_cameras": 0,
+        "per_frame": [
+          {
+            "group": "TB_Camera3_000211",
+            "scores": {
+              "A": -11.984831809997559,
+              "B": -16.790449142456055,
+              "C": -15.897611618041992,
+              "D": -13.490877151489258,
+              "E": 1.2114924192428589,
+              "F": -2.932384490966797,
+              "G": -11.080118179321289,
+              "H": -11.2627534866333,
+              "I": -9.007508277893066,
+              "L": 10.149367332458496,
+              "M": -8.35073471069336,
+              "N": -6.953376293182373
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "I",
+              "M",
+              "N"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera3_000275",
+            "scores": {
+              "A": -7.549574851989746,
+              "B": -9.895698547363281,
+              "C": -12.92965030670166,
+              "D": -11.766244888305664,
+              "E": -10.929515838623047,
+              "F": -10.904817581176758,
+              "G": -12.475221633911133,
+              "H": -9.797836303710938,
+              "I": -13.240467071533203,
+              "L": -4.646068096160889,
+              "M": -11.033921241760254,
+              "N": -8.061559677124023
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera3_001236",
+            "scores": {
+              "A": -9.999834060668945,
+              "B": 4.712531566619873,
+              "C": -9.607465744018555,
+              "D": -8.733839988708496,
+              "E": -10.265401840209961,
+              "F": -8.067441940307617,
+              "G": -10.306583404541016,
+              "H": -3.8097965717315674,
+              "I": -16.004911422729492,
+              "L": -8.078230857849121,
+              "M": -11.713077545166016,
+              "N": -7.986979007720947
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "B",
+              "F",
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "B",
+              "F",
+              "G"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera3_001738",
+            "scores": {
+              "A": 3.4808812141418457,
+              "B": -4.478679656982422,
+              "C": -12.930601119995117,
+              "D": -9.713716506958008,
+              "E": -11.698257446289062,
+              "F": -8.612174987792969,
+              "G": -1.9440590143203735,
+              "H": -9.792875289916992,
+              "I": -6.058524131774902,
+              "L": -9.919412612915039,
+              "M": -10.680654525756836,
+              "N": -8.601067543029785
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera4_000035",
+            "scores": {
+              "A": 1.0597342252731323,
+              "B": 6.882740020751953,
+              "C": 3.028330087661743,
+              "D": 5.0001726150512695,
+              "E": -8.956457138061523,
+              "F": 3.753856658935547,
+              "G": -7.326679706573486,
+              "H": -2.3502142429351807,
+              "I": -3.7954158782958984,
+              "L": -7.2686686515808105,
+              "M": -6.10116720199585,
+              "N": -4.24924373626709
+            },
+            "selected_cameras": [
+              "B"
+            ],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A",
+              "C",
+              "D"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera4_000337",
+            "scores": {
+              "A": 5.7361626625061035,
+              "B": -9.101534843444824,
+              "C": -8.029184341430664,
+              "D": -11.54475212097168,
+              "E": 7.750595569610596,
+              "F": -10.516563415527344,
+              "G": -9.609320640563965,
+              "H": -8.96425724029541,
+              "I": -7.784207820892334,
+              "L": -10.771894454956055,
+              "M": -9.68994140625,
+              "N": -11.211015701293945
+            },
+            "selected_cameras": [
+              "A",
+              "E"
+            ],
+            "positive_cameras": [
+              "A"
+            ],
+            "false_positive_cameras": [
+              "E"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera4_000662",
+            "scores": {
+              "A": -8.991943359375,
+              "B": -9.04654312133789,
+              "C": -1.7376891374588013,
+              "D": 0.910261332988739,
+              "E": -7.93717622756958,
+              "F": -10.685012817382812,
+              "G": 0.4051707684993744,
+              "H": -10.45227336883545,
+              "I": -1.0133659839630127,
+              "L": -12.688867568969727,
+              "M": -7.330725193023682,
+              "N": -10.599264144897461
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera5_000766",
+            "scores": {
+              "A": -12.622522354125977,
+              "B": -8.410713195800781,
+              "C": -8.805728912353516,
+              "D": -12.001144409179688,
+              "E": -12.824216842651367,
+              "F": 16.136831283569336,
+              "G": 14.439882278442383,
+              "H": -12.689205169677734,
+              "I": -16.950035095214844,
+              "L": -8.528044700622559,
+              "M": -11.016316413879395,
+              "N": -13.790769577026367
+            },
+            "selected_cameras": [
+              "F",
+              "G"
+            ],
+            "positive_cameras": [
+              "F"
+            ],
+            "false_positive_cameras": [
+              "G"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_000850",
+            "scores": {
+              "A": -16.964021682739258,
+              "B": -11.571908950805664,
+              "C": -10.869384765625,
+              "D": -13.141412734985352,
+              "E": -15.64388370513916,
+              "F": -11.952192306518555,
+              "G": -9.819079399108887,
+              "H": -9.84927749633789,
+              "I": -12.487029075622559,
+              "L": 13.321288108825684,
+              "M": -4.75672721862793,
+              "N": -9.913045883178711
+            },
+            "selected_cameras": [
+              "L"
+            ],
+            "positive_cameras": [
+              "L"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera5_001143",
+            "scores": {
+              "A": -13.31592845916748,
+              "B": -12.169479370117188,
+              "C": -12.396039962768555,
+              "D": -12.42286491394043,
+              "E": -17.973590850830078,
+              "F": -7.794362545013428,
+              "G": -3.6209323406219482,
+              "H": -8.365873336791992,
+              "I": -8.16571044921875,
+              "L": 3.8629000186920166,
+              "M": -1.324781060218811,
+              "N": -12.380431175231934
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera6_000020",
+            "scores": {
+              "A": -9.410270690917969,
+              "B": -8.42844295501709,
+              "C": -11.952020645141602,
+              "D": -11.24774169921875,
+              "E": -10.072391510009766,
+              "F": -10.943275451660156,
+              "G": -14.996638298034668,
+              "H": -5.185890197753906,
+              "I": -10.242328643798828,
+              "L": -11.92239761352539,
+              "M": -11.016969680786133,
+              "N": -9.244088172912598
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "errors": 4,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera6_001639",
+            "scores": {
+              "A": -16.60326385498047,
+              "B": -12.304178237915039,
+              "C": -9.423955917358398,
+              "D": -10.64630126953125,
+              "E": -8.214396476745605,
+              "F": -11.256061553955078,
+              "G": -10.659777641296387,
+              "H": 2.6613478660583496,
+              "I": -0.8247097730636597,
+              "L": -6.375011444091797,
+              "M": -2.02902889251709,
+              "N": 4.368199348449707
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera6_001966",
+            "scores": {
+              "A": -6.852601051330566,
+              "B": -8.483806610107422,
+              "C": -10.68033218383789,
+              "D": 9.467803001403809,
+              "E": -11.628912925720215,
+              "F": -10.029165267944336,
+              "G": -3.3871102333068848,
+              "H": -15.291189193725586,
+              "I": -7.327816963195801,
+              "L": -5.1915106773376465,
+              "M": -3.3961730003356934,
+              "N": -7.449718475341797
+            },
+            "selected_cameras": [
+              "D"
+            ],
+            "positive_cameras": [
+              "D"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_000298",
+            "scores": {
+              "A": -16.62946128845215,
+              "B": -12.691082954406738,
+              "C": -11.554658889770508,
+              "D": -11.14463996887207,
+              "E": -7.070798873901367,
+              "F": 0.9450932741165161,
+              "G": 14.650735855102539,
+              "H": -5.939964294433594,
+              "I": -13.689905166625977,
+              "L": -11.428375244140625,
+              "M": -8.577787399291992,
+              "N": -3.202991008758545
+            },
+            "selected_cameras": [
+              "G"
+            ],
+            "positive_cameras": [
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_000673",
+            "scores": {
+              "A": 11.59254264831543,
+              "B": -1.1108940839767456,
+              "C": -6.554176330566406,
+              "D": -13.821748733520508,
+              "E": -14.353806495666504,
+              "F": -13.962908744812012,
+              "G": -8.945101737976074,
+              "H": -17.764909744262695,
+              "I": -11.854530334472656,
+              "L": 9.570382118225098,
+              "M": 2.120105266571045,
+              "N": -14.868127822875977
+            },
+            "selected_cameras": [
+              "A",
+              "L"
+            ],
+            "positive_cameras": [
+              "A"
+            ],
+            "false_positive_cameras": [
+              "L"
+            ],
+            "false_negative_cameras": [],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_001095",
+            "scores": {
+              "A": -16.179349899291992,
+              "B": -11.409265518188477,
+              "C": -12.72117805480957,
+              "D": -11.915156364440918,
+              "E": -19.04741859436035,
+              "F": -13.693819046020508,
+              "G": -6.366044044494629,
+              "H": -17.370935440063477,
+              "I": -9.825403213500977,
+              "L": 0.9017688035964966,
+              "M": 11.019365310668945,
+              "N": -11.508627891540527
+            },
+            "selected_cameras": [
+              "M"
+            ],
+            "positive_cameras": [
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera7_001128",
+            "scores": {
+              "A": -13.561314582824707,
+              "B": -12.719207763671875,
+              "C": -12.827667236328125,
+              "D": -20.001358032226562,
+              "E": -19.483835220336914,
+              "F": -2.6324005126953125,
+              "G": -8.412564277648926,
+              "H": -12.766355514526367,
+              "I": -3.656851053237915,
+              "L": 2.328921318054199,
+              "M": 7.938809871673584,
+              "N": -1.420523762702942
+            },
+            "selected_cameras": [
+              "M"
+            ],
+            "positive_cameras": [
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera8_000369",
+            "scores": {
+              "A": -13.012777328491211,
+              "B": -16.184871673583984,
+              "C": -11.352212905883789,
+              "D": -11.449172973632812,
+              "E": -14.50488567352295,
+              "F": 2.909409999847412,
+              "G": 5.883749961853027,
+              "H": 0.3891962766647339,
+              "I": -13.013179779052734,
+              "L": -13.51373291015625,
+              "M": -7.469877243041992,
+              "N": -10.063192367553711
+            },
+            "selected_cameras": [
+              "G"
+            ],
+            "positive_cameras": [
+              "G"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000074",
+            "scores": {
+              "A": -8.828913688659668,
+              "B": -8.930052757263184,
+              "C": -6.560612201690674,
+              "D": -11.249923706054688,
+              "E": -14.03148365020752,
+              "F": -6.851567268371582,
+              "G": -1.3496352434158325,
+              "H": -10.250502586364746,
+              "I": 3.3923254013061523,
+              "L": -6.363303184509277,
+              "M": -7.1332902908325195,
+              "N": 5.508218288421631
+            },
+            "selected_cameras": [
+              "N"
+            ],
+            "positive_cameras": [
+              "N"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000356",
+            "scores": {
+              "A": -11.886322975158691,
+              "B": -13.987071990966797,
+              "C": 4.808032989501953,
+              "D": -10.592517852783203,
+              "E": -13.96284008026123,
+              "F": -7.77443790435791,
+              "G": -8.476131439208984,
+              "H": -4.670689582824707,
+              "I": -1.1674787998199463,
+              "L": -8.835653305053711,
+              "M": -9.653823852539062,
+              "N": -10.549567222595215
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_000398",
+            "scores": {
+              "A": -11.036012649536133,
+              "B": -10.616975784301758,
+              "C": -8.074666976928711,
+              "D": -10.114639282226562,
+              "E": -8.338730812072754,
+              "F": -5.852531909942627,
+              "G": -9.206101417541504,
+              "H": -8.752143859863281,
+              "I": -0.1595647633075714,
+              "L": -5.141761779785156,
+              "M": -9.339882850646973,
+              "N": -5.350343704223633
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "C"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "C"
+            ],
+            "errors": 1,
+            "passes": true,
+            "fully_missed_positive_frame": true
+          },
+          {
+            "group": "TB_Camera9_000409",
+            "scores": {
+              "A": -9.795614242553711,
+              "B": -9.667800903320312,
+              "C": -9.540498733520508,
+              "D": 1.8960627317428589,
+              "E": -13.59646224975586,
+              "F": -7.232330322265625,
+              "G": -4.439378261566162,
+              "H": 7.587571144104004,
+              "I": -1.2935336828231812,
+              "L": -9.449350357055664,
+              "M": 5.081523895263672,
+              "N": -7.416267395019531
+            },
+            "selected_cameras": [
+              "H",
+              "M"
+            ],
+            "positive_cameras": [
+              "D",
+              "G",
+              "H",
+              "M"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "D",
+              "G"
+            ],
+            "errors": 2,
+            "passes": false,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001327",
+            "scores": {
+              "A": -14.838642120361328,
+              "B": -9.47067642211914,
+              "C": -4.997772216796875,
+              "D": -8.688337326049805,
+              "E": -8.703805923461914,
+              "F": -8.195926666259766,
+              "G": -12.025104522705078,
+              "H": -8.517784118652344,
+              "I": 5.864284038543701,
+              "L": 12.523694038391113,
+              "M": 4.5053019523620605,
+              "N": -3.6879425048828125
+            },
+            "selected_cameras": [
+              "I",
+              "L"
+            ],
+            "positive_cameras": [
+              "I",
+              "L"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001402",
+            "scores": {
+              "A": -14.16827392578125,
+              "B": -3.88339900970459,
+              "C": -10.95134162902832,
+              "D": -8.303942680358887,
+              "E": -8.472844123840332,
+              "F": -8.672484397888184,
+              "G": -9.571014404296875,
+              "H": -1.9981433153152466,
+              "I": -0.007718559354543686,
+              "L": -5.846106052398682,
+              "M": 1.9071835279464722,
+              "N": -6.638768196105957
+            },
+            "selected_cameras": [],
+            "positive_cameras": [],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [],
+            "errors": 0,
+            "passes": true,
+            "fully_missed_positive_frame": false
+          },
+          {
+            "group": "TB_Camera9_001644",
+            "scores": {
+              "A": -7.360733985900879,
+              "B": -6.597026824951172,
+              "C": -6.6534576416015625,
+              "D": -7.815855026245117,
+              "E": -7.542338848114014,
+              "F": 1.3733853101730347,
+              "G": -3.937133312225342,
+              "H": -12.050504684448242,
+              "I": -6.464639186859131,
+              "L": -9.74050521850586,
+              "M": -9.600399017333984,
+              "N": -7.00859260559082
+            },
+            "selected_cameras": [],
+            "positive_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "false_positive_cameras": [],
+            "false_negative_cameras": [
+              "A",
+              "B",
+              "C"
+            ],
+            "errors": 3,
+            "passes": false,
+            "fully_missed_positive_frame": true
+          }
+        ]
+      },
+      "stage1_timing": {
+        "samples": 75,
+        "mean_ms": 5.9418253336722655,
+        "p95_ms": 6.564829993294552,
+        "scope": "12 resident GPU images, model forward and runtime camera selection"
+      }
+    }
+  ]
+}

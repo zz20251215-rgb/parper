@@ -18,6 +18,7 @@ from src.multibox_gate import MobileNetV3SmallMultiBoxGate, decode_candidates, m
 
 def connected_boxes(mask, min_size=32):
     """Return normalized boxes for 8-connected crack components."""
+    image_height, image_width = mask.shape
     ys, xs = np.where(mask)
     points = set(zip(ys.tolist(), xs.tolist()))
     boxes = []
@@ -40,10 +41,10 @@ def connected_boxes(mask, min_size=32):
         height = max(max_y - min_y + 1, min_size)
         center_x = (min_x + max_x + 1) / 2
         center_y = (min_y + max_y + 1) / 2
-        x0 = max(0, center_x - width / 2); x1 = min(2048, center_x + width / 2)
-        y0 = max(0, center_y - height / 2); y1 = min(1536, center_y + height / 2)
-        boxes.append(((x0 + x1) / 4096, (y0 + y1) / 3072,
-                      (x1 - x0) / 2048, (y1 - y0) / 1536))
+        x0 = max(0, center_x - width / 2); x1 = min(image_width, center_x + width / 2)
+        y0 = max(0, center_y - height / 2); y1 = min(image_height, center_y + height / 2)
+        boxes.append(((x0 + x1) / (2 * image_width), (y0 + y1) / (2 * image_height),
+                      (x1 - x0) / image_width, (y1 - y0) / image_height))
     return boxes
 
 

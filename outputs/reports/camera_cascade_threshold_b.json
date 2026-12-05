@@ -1,0 +1,4656 @@
+{
+  "calibration": {
+    "threshold": -0.7281099557876587,
+    "mean_cameras": 3.92,
+    "candidate_coverage": 0.922888106256852,
+    "missed_positive_frames": 1,
+    "positive_frames": 20,
+    "worst_positive_coverage": 0.0,
+    "zero_camera_frames": 0
+  },
+  "sweep": [
+    {
+      "threshold": -9.793256759643555,
+      "mean_cameras": 12.0,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -8.661256790161133,
+      "mean_cameras": 11.96,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -8.500845909118652,
+      "mean_cameras": 11.92,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -8.329095840454102,
+      "mean_cameras": 11.88,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.996945381164551,
+      "mean_cameras": 11.84,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.898492813110352,
+      "mean_cameras": 11.8,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.740625858306885,
+      "mean_cameras": 11.76,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.658344745635986,
+      "mean_cameras": 11.72,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.592497825622559,
+      "mean_cameras": 11.68,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.440843105316162,
+      "mean_cameras": 11.64,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.349053859710693,
+      "mean_cameras": 11.6,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.106683731079102,
+      "mean_cameras": 11.56,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.054839611053467,
+      "mean_cameras": 11.52,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -7.018424034118652,
+      "mean_cameras": 11.48,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.982269763946533,
+      "mean_cameras": 11.44,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.771586894989014,
+      "mean_cameras": 11.4,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.767593860626221,
+      "mean_cameras": 11.36,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.716774940490723,
+      "mean_cameras": 11.32,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.651457786560059,
+      "mean_cameras": 11.28,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.481320381164551,
+      "mean_cameras": 11.24,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.469167709350586,
+      "mean_cameras": 11.2,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.462119102478027,
+      "mean_cameras": 11.16,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.364096641540527,
+      "mean_cameras": 11.12,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.225781440734863,
+      "mean_cameras": 11.08,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.201730251312256,
+      "mean_cameras": 11.04,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.095292091369629,
+      "mean_cameras": 11.0,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.07806396484375,
+      "mean_cameras": 10.96,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.0767822265625,
+      "mean_cameras": 10.92,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -6.055762767791748,
+      "mean_cameras": 10.88,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.943756103515625,
+      "mean_cameras": 10.84,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.8949079513549805,
+      "mean_cameras": 10.8,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.765654563903809,
+      "mean_cameras": 10.76,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.756834506988525,
+      "mean_cameras": 10.72,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.730737209320068,
+      "mean_cameras": 10.68,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.712939739227295,
+      "mean_cameras": 10.64,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.708144187927246,
+      "mean_cameras": 10.6,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.658854007720947,
+      "mean_cameras": 10.56,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.612811088562012,
+      "mean_cameras": 10.52,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.609315395355225,
+      "mean_cameras": 10.48,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.574679851531982,
+      "mean_cameras": 10.44,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.453737258911133,
+      "mean_cameras": 10.4,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.400643348693848,
+      "mean_cameras": 10.36,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.323398113250732,
+      "mean_cameras": 10.32,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.2725629806518555,
+      "mean_cameras": 10.28,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.148080825805664,
+      "mean_cameras": 10.24,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.097301959991455,
+      "mean_cameras": 10.2,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.087646007537842,
+      "mean_cameras": 10.16,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.0816850662231445,
+      "mean_cameras": 10.12,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.0715556144714355,
+      "mean_cameras": 10.08,
+      "candidate_coverage": 0.9980304838412356,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8906838987614432,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -5.0151472091674805,
+      "mean_cameras": 10.04,
+      "candidate_coverage": 0.9947414888765996,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8887430259271415,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.996311187744141,
+      "mean_cameras": 10.0,
+      "candidate_coverage": 0.9947414888765996,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8887430259271415,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.9758710861206055,
+      "mean_cameras": 9.96,
+      "candidate_coverage": 0.9947414888765996,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8887430259271415,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.917964935302734,
+      "mean_cameras": 9.92,
+      "candidate_coverage": 0.9947414888765996,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8887430259271415,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.864713191986084,
+      "mean_cameras": 9.88,
+      "candidate_coverage": 0.9947414888765996,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8887430259271415,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.853257179260254,
+      "mean_cameras": 9.84,
+      "candidate_coverage": 0.9947414888765996,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.8887430259271415,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.835683822631836,
+      "mean_cameras": 9.8,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.803622245788574,
+      "mean_cameras": 9.76,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.791812896728516,
+      "mean_cameras": 9.72,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.776505947113037,
+      "mean_cameras": 9.68,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.7661333084106445,
+      "mean_cameras": 9.64,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.748693466186523,
+      "mean_cameras": 9.6,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.727999687194824,
+      "mean_cameras": 9.56,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.722623348236084,
+      "mean_cameras": 9.52,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.705854415893555,
+      "mean_cameras": 9.48,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.611393928527832,
+      "mean_cameras": 9.44,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.594624996185303,
+      "mean_cameras": 9.4,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.5745344161987305,
+      "mean_cameras": 9.36,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.548742294311523,
+      "mean_cameras": 9.32,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.4821271896362305,
+      "mean_cameras": 9.28,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.428055763244629,
+      "mean_cameras": 9.24,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.401710510253906,
+      "mean_cameras": 9.2,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.397465229034424,
+      "mean_cameras": 9.16,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.36569356918335,
+      "mean_cameras": 9.12,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.298103332519531,
+      "mean_cameras": 9.08,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.295845985412598,
+      "mean_cameras": 9.04,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.287328720092773,
+      "mean_cameras": 9.0,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.274601936340332,
+      "mean_cameras": 8.96,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.272818565368652,
+      "mean_cameras": 8.92,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.199394226074219,
+      "mean_cameras": 8.88,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.193575382232666,
+      "mean_cameras": 8.84,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.127041816711426,
+      "mean_cameras": 8.8,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.0250020027160645,
+      "mean_cameras": 8.76,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.0177531242370605,
+      "mean_cameras": 8.72,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -4.005094051361084,
+      "mean_cameras": 8.68,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.992786407470703,
+      "mean_cameras": 8.64,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.9886016845703125,
+      "mean_cameras": 8.6,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.9527759552001953,
+      "mean_cameras": 8.56,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.9392096996307373,
+      "mean_cameras": 8.52,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.8688666820526123,
+      "mean_cameras": 8.48,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.819873094558716,
+      "mean_cameras": 8.44,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.772688388824463,
+      "mean_cameras": 8.4,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.724590301513672,
+      "mean_cameras": 8.36,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.712398052215576,
+      "mean_cameras": 8.32,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.658512592315674,
+      "mean_cameras": 8.28,
+      "candidate_coverage": 0.9900359946056602,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.6584157943725586,
+      "mean_cameras": 8.24,
+      "candidate_coverage": 0.9831669431750929,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.6319241523742676,
+      "mean_cameras": 8.2,
+      "candidate_coverage": 0.9831669431750929,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.6226725578308105,
+      "mean_cameras": 8.16,
+      "candidate_coverage": 0.9831669431750929,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.6071536540985107,
+      "mean_cameras": 8.12,
+      "candidate_coverage": 0.9831669431750929,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.7295700689202494,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.591238021850586,
+      "mean_cameras": 8.08,
+      "candidate_coverage": 0.9755993441414171,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.4976415634155273,
+      "mean_cameras": 8.04,
+      "candidate_coverage": 0.9755993441414171,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.496736526489258,
+      "mean_cameras": 8.0,
+      "candidate_coverage": 0.9755993441414171,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.4496121406555176,
+      "mean_cameras": 7.96,
+      "candidate_coverage": 0.9755993441414171,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.4371769428253174,
+      "mean_cameras": 7.92,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.3855814933776855,
+      "mean_cameras": 7.88,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.382248640060425,
+      "mean_cameras": 7.84,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.3624796867370605,
+      "mean_cameras": 7.8,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.3525023460388184,
+      "mean_cameras": 7.76,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.329230308532715,
+      "mean_cameras": 7.72,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.3095059394836426,
+      "mean_cameras": 7.68,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.308900833129883,
+      "mean_cameras": 7.64,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.288562297821045,
+      "mean_cameras": 7.6,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.268425941467285,
+      "mean_cameras": 7.56,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.2099523544311523,
+      "mean_cameras": 7.52,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.184898853302002,
+      "mean_cameras": 7.48,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.1100924015045166,
+      "mean_cameras": 7.44,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.074580669403076,
+      "mean_cameras": 7.4,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -3.0171265602111816,
+      "mean_cameras": 7.36,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.9858036041259766,
+      "mean_cameras": 7.32,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.9304773807525635,
+      "mean_cameras": 7.28,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.913161277770996,
+      "mean_cameras": 7.24,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.9130828380584717,
+      "mean_cameras": 7.2,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.9002747535705566,
+      "mean_cameras": 7.16,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.871474266052246,
+      "mean_cameras": 7.12,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.8487749099731445,
+      "mean_cameras": 7.08,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.8285083770751953,
+      "mean_cameras": 7.04,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.808896064758301,
+      "mean_cameras": 7.0,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.8064465522766113,
+      "mean_cameras": 6.96,
+      "candidate_coverage": 0.9704766617186211,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.763624668121338,
+      "mean_cameras": 6.92,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.6263599395751953,
+      "mean_cameras": 6.88,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.5976133346557617,
+      "mean_cameras": 6.84,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.5961217880249023,
+      "mean_cameras": 6.8,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.5783193111419678,
+      "mean_cameras": 6.76,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.575291156768799,
+      "mean_cameras": 6.72,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.55110502243042,
+      "mean_cameras": 6.68,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.5489237308502197,
+      "mean_cameras": 6.64,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.531726121902466,
+      "mean_cameras": 6.6,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.4953184127807617,
+      "mean_cameras": 6.56,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.4421215057373047,
+      "mean_cameras": 6.52,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.396806240081787,
+      "mean_cameras": 6.48,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.3620190620422363,
+      "mean_cameras": 6.44,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.3357629776000977,
+      "mean_cameras": 6.4,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.317516326904297,
+      "mean_cameras": 6.36,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.3135318756103516,
+      "mean_cameras": 6.32,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.3095247745513916,
+      "mean_cameras": 6.28,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.3006436824798584,
+      "mean_cameras": 6.24,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.284060001373291,
+      "mean_cameras": 6.2,
+      "candidate_coverage": 0.9578057843622357,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.2766919136047363,
+      "mean_cameras": 6.16,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.274214744567871,
+      "mean_cameras": 6.12,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.272679090499878,
+      "mean_cameras": 6.08,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.2457327842712402,
+      "mean_cameras": 6.04,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.173367500305176,
+      "mean_cameras": 6.0,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.1236534118652344,
+      "mean_cameras": 5.96,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.1164298057556152,
+      "mean_cameras": 5.92,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.087818145751953,
+      "mean_cameras": 5.88,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.0701711177825928,
+      "mean_cameras": 5.84,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.0387351512908936,
+      "mean_cameras": 5.8,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.034299850463867,
+      "mean_cameras": 5.76,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.033740758895874,
+      "mean_cameras": 5.72,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.0329670906066895,
+      "mean_cameras": 5.68,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -2.013777017593384,
+      "mean_cameras": 5.64,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.997081995010376,
+      "mean_cameras": 5.6,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.986656904220581,
+      "mean_cameras": 5.56,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.986112356185913,
+      "mean_cameras": 5.52,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.9654536247253418,
+      "mean_cameras": 5.48,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.9316930770874023,
+      "mean_cameras": 5.44,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.8838469982147217,
+      "mean_cameras": 5.4,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.863883137702942,
+      "mean_cameras": 5.36,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.843518614768982,
+      "mean_cameras": 5.32,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.8376166820526123,
+      "mean_cameras": 5.28,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.8192057609558105,
+      "mean_cameras": 5.24,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.771633505821228,
+      "mean_cameras": 5.2,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.7310738563537598,
+      "mean_cameras": 5.16,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.6681756973266602,
+      "mean_cameras": 5.12,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.596990704536438,
+      "mean_cameras": 5.08,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.5465428829193115,
+      "mean_cameras": 5.04,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.4908350706100464,
+      "mean_cameras": 5.0,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.4577178955078125,
+      "mean_cameras": 4.96,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.4508976936340332,
+      "mean_cameras": 4.92,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.420342206954956,
+      "mean_cameras": 4.88,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.4106987714767456,
+      "mean_cameras": 4.84,
+      "candidate_coverage": 0.9513539210835249,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.300951755825402,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.3663526773452759,
+      "mean_cameras": 4.8,
+      "candidate_coverage": 0.9417585935908257,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.3432135581970215,
+      "mean_cameras": 4.76,
+      "candidate_coverage": 0.9417585935908257,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.3216404914855957,
+      "mean_cameras": 4.72,
+      "candidate_coverage": 0.9417585935908257,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.2806832790374756,
+      "mean_cameras": 4.68,
+      "candidate_coverage": 0.9417585935908257,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.2060656547546387,
+      "mean_cameras": 4.64,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.1723196506500244,
+      "mean_cameras": 4.6,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.1603922843933105,
+      "mean_cameras": 4.56,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.149025559425354,
+      "mean_cameras": 4.52,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.1446571350097656,
+      "mean_cameras": 4.48,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.12921142578125,
+      "mean_cameras": 4.44,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.101077675819397,
+      "mean_cameras": 4.4,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.057974934577942,
+      "mean_cameras": 4.36,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.0443791151046753,
+      "mean_cameras": 4.32,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -1.034401774406433,
+      "mean_cameras": 4.28,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.9994890689849854,
+      "mean_cameras": 4.24,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.9905667304992676,
+      "mean_cameras": 4.2,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.947885274887085,
+      "mean_cameras": 4.16,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.8799271583557129,
+      "mean_cameras": 4.12,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.8644912242889404,
+      "mean_cameras": 4.08,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.8437938690185547,
+      "mean_cameras": 4.04,
+      "candidate_coverage": 0.9328715157512782,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.8344922065734863,
+      "mean_cameras": 4.0,
+      "candidate_coverage": 0.922888106256852,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.8201130628585815,
+      "mean_cameras": 3.96,
+      "candidate_coverage": 0.922888106256852,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.7281099557876587,
+      "mean_cameras": 3.92,
+      "candidate_coverage": 0.922888106256852,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.603400468826294,
+      "mean_cameras": 3.88,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.591617226600647,
+      "mean_cameras": 3.84,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.5046913623809814,
+      "mean_cameras": 3.8,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.4654960036277771,
+      "mean_cameras": 3.76,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.4604257643222809,
+      "mean_cameras": 3.72,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.4319678544998169,
+      "mean_cameras": 3.68,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.3183702528476715,
+      "mean_cameras": 3.64,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.27136293053627014,
+      "mean_cameras": 3.6,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.26991939544677734,
+      "mean_cameras": 3.56,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0
+    },
+    {
+      "threshold": -0.16993093490600586,
+      "mean_cameras": 3.52,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": -0.1538916528224945,
+      "mean_cameras": 3.48,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": -0.1342398077249527,
+      "mean_cameras": 3.44,
+      "candidate_coverage": 0.9139913263672614,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": -0.12531539797782898,
+      "mean_cameras": 3.4,
+      "candidate_coverage": 0.9134383095148004,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": -0.0997556746006012,
+      "mean_cameras": 3.36,
+      "candidate_coverage": 0.9134383095148004,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": -0.005939081311225891,
+      "mean_cameras": 3.32,
+      "candidate_coverage": 0.9134383095148004,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": 0.023659691214561462,
+      "mean_cameras": 3.28,
+      "candidate_coverage": 0.9134383095148004,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": 0.1280500590801239,
+      "mean_cameras": 3.24,
+      "candidate_coverage": 0.9134383095148004,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": 0.20314455032348633,
+      "mean_cameras": 3.2,
+      "candidate_coverage": 0.9134383095148004,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1
+    },
+    {
+      "threshold": 0.22824671864509583,
+      "mean_cameras": 3.16,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 2
+    },
+    {
+      "threshold": 0.24986442923545837,
+      "mean_cameras": 3.12,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 2
+    },
+    {
+      "threshold": 0.27984127402305603,
+      "mean_cameras": 3.08,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 2
+    },
+    {
+      "threshold": 0.2996690273284912,
+      "mean_cameras": 3.04,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 2
+    },
+    {
+      "threshold": 0.34479963779449463,
+      "mean_cameras": 3.0,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 2
+    },
+    {
+      "threshold": 0.3465791642665863,
+      "mean_cameras": 2.96,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 2
+    },
+    {
+      "threshold": 0.5148956775665283,
+      "mean_cameras": 2.92,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 2
+    },
+    {
+      "threshold": 0.625937819480896,
+      "mean_cameras": 2.88,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 3
+    },
+    {
+      "threshold": 0.638054370880127,
+      "mean_cameras": 2.84,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 3
+    },
+    {
+      "threshold": 0.7046241760253906,
+      "mean_cameras": 2.8,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 3
+    },
+    {
+      "threshold": 0.7237303256988525,
+      "mean_cameras": 2.76,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 3
+    },
+    {
+      "threshold": 0.728043794631958,
+      "mean_cameras": 2.72,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 4
+    },
+    {
+      "threshold": 0.7531954050064087,
+      "mean_cameras": 2.68,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 4
+    },
+    {
+      "threshold": 0.75352942943573,
+      "mean_cameras": 2.64,
+      "candidate_coverage": 0.8997099087037091,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 4
+    },
+    {
+      "threshold": 0.8593647480010986,
+      "mean_cameras": 2.6,
+      "candidate_coverage": 0.8987300016493485,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 4
+    },
+    {
+      "threshold": 0.8979461193084717,
+      "mean_cameras": 2.56,
+      "candidate_coverage": 0.8987300016493485,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 4
+    },
+    {
+      "threshold": 0.9585258960723877,
+      "mean_cameras": 2.52,
+      "candidate_coverage": 0.8987300016493485,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 4
+    },
+    {
+      "threshold": 1.1269316673278809,
+      "mean_cameras": 2.48,
+      "candidate_coverage": 0.8987300016493485,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 4
+    },
+    {
+      "threshold": 1.135114312171936,
+      "mean_cameras": 2.44,
+      "candidate_coverage": 0.8987300016493485,
+      "missed_positive_frames": 3,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 4
+    },
+    {
+      "threshold": 1.1469240188598633,
+      "mean_cameras": 2.4,
+      "candidate_coverage": 0.8944805037304382,
+      "missed_positive_frames": 4,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 5
+    },
+    {
+      "threshold": 1.1601831912994385,
+      "mean_cameras": 2.36,
+      "candidate_coverage": 0.8944805037304382,
+      "missed_positive_frames": 4,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 5
+    },
+    {
+      "threshold": 1.1888937950134277,
+      "mean_cameras": 2.32,
+      "candidate_coverage": 0.8944805037304382,
+      "missed_positive_frames": 4,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 5
+    },
+    {
+      "threshold": 1.2274181842803955,
+      "mean_cameras": 2.28,
+      "candidate_coverage": 0.8871457538977986,
+      "missed_positive_frames": 5,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 5
+    },
+    {
+      "threshold": 1.241316556930542,
+      "mean_cameras": 2.24,
+      "candidate_coverage": 0.8871457538977986,
+      "missed_positive_frames": 5,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 5
+    },
+    {
+      "threshold": 1.356459140777588,
+      "mean_cameras": 2.2,
+      "candidate_coverage": 0.8871457538977986,
+      "missed_positive_frames": 5,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 5
+    },
+    {
+      "threshold": 1.3692868947982788,
+      "mean_cameras": 2.16,
+      "candidate_coverage": 0.8772011526035451,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 6
+    },
+    {
+      "threshold": 1.4659183025360107,
+      "mean_cameras": 2.12,
+      "candidate_coverage": 0.8772011526035451,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 6
+    },
+    {
+      "threshold": 1.6323288679122925,
+      "mean_cameras": 2.08,
+      "candidate_coverage": 0.8726314870332101,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 6
+    },
+    {
+      "threshold": 1.6708147525787354,
+      "mean_cameras": 2.04,
+      "candidate_coverage": 0.8726314870332101,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 7
+    },
+    {
+      "threshold": 1.6848399639129639,
+      "mean_cameras": 2.0,
+      "candidate_coverage": 0.8726314870332101,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 8
+    },
+    {
+      "threshold": 1.760829210281372,
+      "mean_cameras": 1.96,
+      "candidate_coverage": 0.8675864210107596,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 8
+    },
+    {
+      "threshold": 1.8119664192199707,
+      "mean_cameras": 1.92,
+      "candidate_coverage": 0.8675864210107596,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 8
+    },
+    {
+      "threshold": 1.865251898765564,
+      "mean_cameras": 1.88,
+      "candidate_coverage": 0.8675864210107596,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 8
+    },
+    {
+      "threshold": 1.9943759441375732,
+      "mean_cameras": 1.84,
+      "candidate_coverage": 0.8675864210107596,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 8
+    },
+    {
+      "threshold": 2.1387200355529785,
+      "mean_cameras": 1.8,
+      "candidate_coverage": 0.8482599373247567,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 8
+    },
+    {
+      "threshold": 2.185649871826172,
+      "mean_cameras": 1.76,
+      "candidate_coverage": 0.8482599373247567,
+      "missed_positive_frames": 6,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 8
+    },
+    {
+      "threshold": 2.1968960762023926,
+      "mean_cameras": 1.72,
+      "candidate_coverage": 0.8413229715438872,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.217822790145874,
+      "mean_cameras": 1.68,
+      "candidate_coverage": 0.8413229715438872,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.3735008239746094,
+      "mean_cameras": 1.64,
+      "candidate_coverage": 0.8413229715438872,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.410374641418457,
+      "mean_cameras": 1.6,
+      "candidate_coverage": 0.8413229715438872,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.519044876098633,
+      "mean_cameras": 1.56,
+      "candidate_coverage": 0.8376070863773515,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.5454788208007812,
+      "mean_cameras": 1.52,
+      "candidate_coverage": 0.8376070863773515,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.6206696033477783,
+      "mean_cameras": 1.48,
+      "candidate_coverage": 0.8376070863773515,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.6690080165863037,
+      "mean_cameras": 1.44,
+      "candidate_coverage": 0.8376070863773515,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.689929962158203,
+      "mean_cameras": 1.4,
+      "candidate_coverage": 0.8376070863773515,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.8509023189544678,
+      "mean_cameras": 1.36,
+      "candidate_coverage": 0.823199542063238,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.9353580474853516,
+      "mean_cameras": 1.32,
+      "candidate_coverage": 0.823199542063238,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 2.981971263885498,
+      "mean_cameras": 1.28,
+      "candidate_coverage": 0.823199542063238,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 3.249091386795044,
+      "mean_cameras": 1.24,
+      "candidate_coverage": 0.823199542063238,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 3.264451265335083,
+      "mean_cameras": 1.2,
+      "candidate_coverage": 0.823199542063238,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 3.672074794769287,
+      "mean_cameras": 1.16,
+      "candidate_coverage": 0.823199542063238,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 3.6803059577941895,
+      "mean_cameras": 1.12,
+      "candidate_coverage": 0.823199542063238,
+      "missed_positive_frames": 7,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 3.7657155990600586,
+      "mean_cameras": 1.08,
+      "candidate_coverage": 0.8109749590088385,
+      "missed_positive_frames": 8,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 9
+    },
+    {
+      "threshold": 3.876477003097534,
+      "mean_cameras": 1.04,
+      "candidate_coverage": 0.8056291294350496,
+      "missed_positive_frames": 9,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 10
+    },
+    {
+      "threshold": 3.9399514198303223,
+      "mean_cameras": 1.0,
+      "candidate_coverage": 0.6686264807753879,
+      "missed_positive_frames": 9,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 10
+    },
+    {
+      "threshold": 4.08506965637207,
+      "mean_cameras": 0.96,
+      "candidate_coverage": 0.6538793647097632,
+      "missed_positive_frames": 10,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 10
+    },
+    {
+      "threshold": 4.32181453704834,
+      "mean_cameras": 0.92,
+      "candidate_coverage": 0.6538793647097632,
+      "missed_positive_frames": 10,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 11
+    },
+    {
+      "threshold": 4.353360176086426,
+      "mean_cameras": 0.88,
+      "candidate_coverage": 0.6538793647097632,
+      "missed_positive_frames": 10,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 11
+    },
+    {
+      "threshold": 4.475030422210693,
+      "mean_cameras": 0.84,
+      "candidate_coverage": 0.6372500509357627,
+      "missed_positive_frames": 10,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 11
+    },
+    {
+      "threshold": 4.619126796722412,
+      "mean_cameras": 0.8,
+      "candidate_coverage": 0.6372500509357627,
+      "missed_positive_frames": 10,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 12
+    },
+    {
+      "threshold": 4.634066104888916,
+      "mean_cameras": 0.76,
+      "candidate_coverage": 0.6228231025215628,
+      "missed_positive_frames": 11,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 13
+    },
+    {
+      "threshold": 4.774586200714111,
+      "mean_cameras": 0.72,
+      "candidate_coverage": 0.6228231025215628,
+      "missed_positive_frames": 11,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 13
+    },
+    {
+      "threshold": 4.862987995147705,
+      "mean_cameras": 0.68,
+      "candidate_coverage": 0.6228231025215628,
+      "missed_positive_frames": 11,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 14
+    },
+    {
+      "threshold": 4.937718868255615,
+      "mean_cameras": 0.64,
+      "candidate_coverage": 0.6228231025215628,
+      "missed_positive_frames": 11,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 14
+    },
+    {
+      "threshold": 4.988027095794678,
+      "mean_cameras": 0.6,
+      "candidate_coverage": 0.6033995983351282,
+      "missed_positive_frames": 12,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 15
+    },
+    {
+      "threshold": 5.080025672912598,
+      "mean_cameras": 0.56,
+      "candidate_coverage": 0.41675155960454446,
+      "missed_positive_frames": 12,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 15
+    },
+    {
+      "threshold": 5.661399841308594,
+      "mean_cameras": 0.52,
+      "candidate_coverage": 0.41675155960454446,
+      "missed_positive_frames": 12,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 16
+    },
+    {
+      "threshold": 5.674796104431152,
+      "mean_cameras": 0.48,
+      "candidate_coverage": 0.4118520243327415,
+      "missed_positive_frames": 13,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 17
+    },
+    {
+      "threshold": 6.2394490242004395,
+      "mean_cameras": 0.44,
+      "candidate_coverage": 0.36946376769411376,
+      "missed_positive_frames": 13,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 17
+    },
+    {
+      "threshold": 6.392601013183594,
+      "mean_cameras": 0.4,
+      "candidate_coverage": 0.34316151002706874,
+      "missed_positive_frames": 14,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 18
+    },
+    {
+      "threshold": 6.567980766296387,
+      "mean_cameras": 0.36,
+      "candidate_coverage": 0.3244753616439154,
+      "missed_positive_frames": 15,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 19
+    },
+    {
+      "threshold": 6.685714244842529,
+      "mean_cameras": 0.32,
+      "candidate_coverage": 0.3244753616439154,
+      "missed_positive_frames": 15,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 20
+    },
+    {
+      "threshold": 6.705443382263184,
+      "mean_cameras": 0.28,
+      "candidate_coverage": 0.3192071484704718,
+      "missed_positive_frames": 15,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 20
+    },
+    {
+      "threshold": 7.164604663848877,
+      "mean_cameras": 0.24,
+      "candidate_coverage": 0.30994169067924054,
+      "missed_positive_frames": 16,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 21
+    },
+    {
+      "threshold": 7.78226375579834,
+      "mean_cameras": 0.2,
+      "candidate_coverage": 0.30994169067924054,
+      "missed_positive_frames": 16,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 21
+    },
+    {
+      "threshold": 8.142580032348633,
+      "mean_cameras": 0.16,
+      "candidate_coverage": 0.24149372762464708,
+      "missed_positive_frames": 16,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 21
+    },
+    {
+      "threshold": 8.346515655517578,
+      "mean_cameras": 0.12,
+      "candidate_coverage": 0.1440463369910062,
+      "missed_positive_frames": 17,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 22
+    },
+    {
+      "threshold": 8.428823471069336,
+      "mean_cameras": 0.08,
+      "candidate_coverage": 0.10294845300812061,
+      "missed_positive_frames": 18,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 23
+    },
+    {
+      "threshold": 10.367396354675293,
+      "mean_cameras": 0.04,
+      "candidate_coverage": 0.010012515644555695,
+      "missed_positive_frames": 19,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 24
+    },
+    {
+      "threshold": 10.36739730834961,
+      "mean_cameras": 0.0,
+      "candidate_coverage": 0.0,
+      "missed_positive_frames": 20,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 25
+    }
+  ],
+  "val": {
+    "top6": {
+      "mean_cameras": 6.0,
+      "candidate_coverage": 0.9587468832164237,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.4535438854204921,
+      "zero_camera_frames": 0,
+      "recall": 0.5556170018724956,
+      "dice": 0.503253643597506,
+      "negative_fp_frames": 5,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "L",
+            "I",
+            "M",
+            "E",
+            "A",
+            "F"
+          ],
+          "covered": 4526,
+          "crack_pixels": 5054,
+          "tp": 2329,
+          "fp": 1723
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [
+            "L",
+            "F",
+            "I",
+            "M",
+            "G",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 445
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "F",
+            "B",
+            "I",
+            "G",
+            "H",
+            "L"
+          ],
+          "covered": 2507,
+          "crack_pixels": 2507,
+          "tp": 1371,
+          "fp": 2617
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "F",
+            "L",
+            "E",
+            "I",
+            "B",
+            "G"
+          ],
+          "covered": 2708,
+          "crack_pixels": 3047,
+          "tp": 968,
+          "fp": 1224
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "B",
+            "C",
+            "F",
+            "A",
+            "M",
+            "L"
+          ],
+          "covered": 43403,
+          "crack_pixels": 44432,
+          "tp": 27439,
+          "fp": 9343
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "E",
+            "A",
+            "I",
+            "L",
+            "F",
+            "N"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 1585
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "B",
+            "C",
+            "D",
+            "F",
+            "L",
+            "A"
+          ],
+          "covered": 22995,
+          "crack_pixels": 22995,
+          "tp": 12265,
+          "fp": 1171
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "F",
+            "L",
+            "M",
+            "G",
+            "B",
+            "E"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1403
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "L",
+            "M",
+            "G",
+            "C",
+            "F",
+            "I"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 529
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [
+            "L",
+            "M",
+            "G",
+            "C",
+            "F",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 1087
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "F",
+            "E",
+            "L",
+            "G",
+            "B",
+            "A"
+          ],
+          "covered": 1235,
+          "crack_pixels": 2723,
+          "tp": 468,
+          "fp": 1603
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "N",
+            "H",
+            "I",
+            "C",
+            "A",
+            "B"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 2307
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "D",
+            "M",
+            "L",
+            "B",
+            "C",
+            "N"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 1415
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "G",
+            "F",
+            "H",
+            "M",
+            "N",
+            "C"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 2085
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "L",
+            "B",
+            "M",
+            "I",
+            "F"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 904
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "M",
+            "L",
+            "I",
+            "N",
+            "G",
+            "F"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 249
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "M",
+            "L",
+            "I",
+            "N",
+            "G",
+            "B"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 1203
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "M",
+            "G",
+            "L",
+            "F",
+            "N",
+            "I"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 1421
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "M",
+            "N",
+            "I",
+            "L",
+            "E",
+            "A"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 3477
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [
+            "N",
+            "I",
+            "L",
+            "H",
+            "E",
+            "F"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 247
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "C",
+            "D",
+            "L",
+            "N",
+            "M",
+            "B"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 22973
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "H",
+            "N",
+            "D",
+            "G",
+            "M",
+            "C"
+          ],
+          "covered": 2311,
+          "crack_pixels": 2311,
+          "tp": 1134,
+          "fp": 2599
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "L",
+            "I",
+            "M",
+            "N",
+            "D",
+            "C"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 3933
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [
+            "L",
+            "I",
+            "F",
+            "E",
+            "A",
+            "B"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 316
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [
+            "L",
+            "M",
+            "F",
+            "G",
+            "B",
+            "I"
+          ],
+          "covered": 989,
+          "crack_pixels": 1857,
+          "tp": 302,
+          "fp": 1393
+        }
+      ]
+    },
+    "dynamic": {
+      "mean_cameras": 3.92,
+      "candidate_coverage": 0.922888106256852,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0,
+      "recall": 0.5432080798672759,
+      "dice": 0.5170283498014591,
+      "negative_fp_frames": 5,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "E",
+            "I",
+            "L",
+            "M"
+          ],
+          "covered": 4526,
+          "crack_pixels": 5054,
+          "tp": 2329,
+          "fp": 1689
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 37
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "B",
+            "C",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M"
+          ],
+          "covered": 2507,
+          "crack_pixels": 2507,
+          "tp": 1371,
+          "fp": 2764
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "F",
+            "L"
+          ],
+          "covered": 917,
+          "crack_pixels": 3047,
+          "tp": 537,
+          "fp": 658
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "F",
+            "G",
+            "I",
+            "L",
+            "M"
+          ],
+          "covered": 43403,
+          "crack_pixels": 44432,
+          "tp": 27439,
+          "fp": 10660
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "A",
+            "E",
+            "I"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 1374
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F",
+            "L"
+          ],
+          "covered": 22995,
+          "crack_pixels": 22995,
+          "tp": 12265,
+          "fp": 1171
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "B",
+            "E",
+            "F",
+            "G",
+            "L",
+            "M"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1403
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "L"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 314
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [
+            "C",
+            "F",
+            "G",
+            "L",
+            "M"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 1087
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "E",
+            "F"
+          ],
+          "covered": 1235,
+          "crack_pixels": 2723,
+          "tp": 468,
+          "fp": 1209
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 80
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "D"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 604
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "F",
+            "G",
+            "H",
+            "M",
+            "N"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 1695
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "B",
+            "I",
+            "L",
+            "M"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 899
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "I",
+            "L",
+            "M"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 225
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "I",
+            "L",
+            "M"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 675
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "G",
+            "L",
+            "M"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 508
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 2549
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [
+            "H",
+            "I",
+            "L",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 204
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "B",
+            "C",
+            "D",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 22973
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "D",
+            "G",
+            "H",
+            "N"
+          ],
+          "covered": 1395,
+          "crack_pixels": 2311,
+          "tp": 588,
+          "fp": 1247
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 2822
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [
+            "F",
+            "I",
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 140
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [
+            "F",
+            "G",
+            "L",
+            "M"
+          ],
+          "covered": 0,
+          "crack_pixels": 1857,
+          "tp": 0,
+          "fp": 533
+        }
+      ]
+    },
+    "full": {
+      "mean_cameras": 12.0,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0,
+      "recall": 0.572071678745719,
+      "dice": 0.4662180860737074,
+      "negative_fp_frames": 5,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 5054,
+          "crack_pixels": 5054,
+          "tp": 2533,
+          "fp": 2228
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 1019
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2507,
+          "crack_pixels": 2507,
+          "tp": 1371,
+          "fp": 3057
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 3047,
+          "crack_pixels": 3047,
+          "tp": 1030,
+          "fp": 1453
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 44432,
+          "crack_pixels": 44432,
+          "tp": 27590,
+          "fp": 16182
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 2204
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 22995,
+          "crack_pixels": 22995,
+          "tp": 12265,
+          "fp": 2783
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1871
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 928
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 1620
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2723,
+          "crack_pixels": 2723,
+          "tp": 1334,
+          "fp": 2604
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 3093
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 2111
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 2793
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 1963
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 1157
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 1478
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 1960
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 3947
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 638
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 24593
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2311,
+          "crack_pixels": 2311,
+          "tp": 1134,
+          "fp": 2962
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 4310
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 800
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1857,
+          "crack_pixels": 1857,
+          "tp": 715,
+          "fp": 3157
+        }
+      ]
+    }
+  },
+  "test": {
+    "top6": {
+      "mean_cameras": 6.0,
+      "candidate_coverage": 0.9678749956304401,
+      "missed_positive_frames": 1,
+      "positive_frames": 13,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0,
+      "recall": 0.4825392386478834,
+      "dice": 0.44872086597536,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "F",
+            "G",
+            "H",
+            "E",
+            "N",
+            "B"
+          ],
+          "covered": 1358,
+          "crack_pixels": 1358,
+          "tp": 533,
+          "fp": 2779
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "L",
+            "I",
+            "N",
+            "M",
+            "F",
+            "E"
+          ],
+          "covered": 0,
+          "crack_pixels": 351,
+          "tp": 0,
+          "fp": 368
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "L",
+            "I",
+            "M",
+            "F",
+            "N",
+            "G"
+          ],
+          "covered": 4177,
+          "crack_pixels": 4177,
+          "tp": 2008,
+          "fp": 491
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "B",
+            "C",
+            "A",
+            "D",
+            "E",
+            "F"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 3965
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "M",
+            "I",
+            "L",
+            "N",
+            "E",
+            "G"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 2714
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "I",
+            "E",
+            "M",
+            "L",
+            "A",
+            "F"
+          ],
+          "covered": 3200,
+          "crack_pixels": 3200,
+          "tp": 1700,
+          "fp": 1386
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "N",
+            "M",
+            "L",
+            "I",
+            "H",
+            "E"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 1064
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "C",
+            "G",
+            "D",
+            "H",
+            "N",
+            "B"
+          ],
+          "covered": 2540,
+          "crack_pixels": 2540,
+          "tp": 1023,
+          "fp": 2417
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "M",
+            "L",
+            "N",
+            "G",
+            "I",
+            "F"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 550
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [
+            "M",
+            "N",
+            "L",
+            "G",
+            "H",
+            "I"
+          ],
+          "covered": 977,
+          "crack_pixels": 977,
+          "tp": 296,
+          "fp": 288
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "F",
+            "B",
+            "L",
+            "N",
+            "M",
+            "G"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 417
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "N",
+            "L",
+            "M",
+            "A",
+            "I",
+            "H"
+          ],
+          "covered": 616,
+          "crack_pixels": 616,
+          "tp": 214,
+          "fp": 1510
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [
+            "I",
+            "L",
+            "G",
+            "C",
+            "M",
+            "H"
+          ],
+          "covered": 68,
+          "crack_pixels": 636,
+          "tp": 0,
+          "fp": 1166
+        }
+      ]
+    },
+    "dynamic": {
+      "mean_cameras": 3.4615384615384617,
+      "candidate_coverage": 0.8308805537106303,
+      "missed_positive_frames": 2,
+      "positive_frames": 13,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1,
+      "recall": 0.4384241619184116,
+      "dice": 0.43745313126733054,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
+          "covered": 633,
+          "crack_pixels": 1358,
+          "tp": 251,
+          "fp": 2739
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 351,
+          "tp": 0,
+          "fp": 257
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "L"
+          ],
+          "covered": 1621,
+          "crack_pixels": 4177,
+          "tp": 1053,
+          "fp": 167
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 3901
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "E",
+            "G",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 2714
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "A",
+            "E",
+            "I",
+            "L",
+            "M"
+          ],
+          "covered": 3200,
+          "crack_pixels": 3200,
+          "tp": 1700,
+          "fp": 1385
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "M",
+            "N"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 951
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "C",
+            "G"
+          ],
+          "covered": 1970,
+          "crack_pixels": 2540,
+          "tp": 998,
+          "fp": 1725
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "L",
+            "M"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 258
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 977,
+          "crack_pixels": 977,
+          "tp": 296,
+          "fp": 168
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "B",
+            "F",
+            "G",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 417
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "A",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 616,
+          "crack_pixels": 616,
+          "tp": 214,
+          "fp": 1510
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 636,
+          "tp": 0,
+          "fp": 0
+        }
+      ]
+    },
+    "full": {
+      "mean_cameras": 12.0,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 13,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0,
+      "recall": 0.49379522494494354,
+      "dice": 0.4179660916649407,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1358,
+          "crack_pixels": 1358,
+          "tp": 533,
+          "fp": 2858
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 351,
+          "crack_pixels": 351,
+          "tp": 312,
+          "fp": 966
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 4177,
+          "crack_pixels": 4177,
+          "tp": 2008,
+          "fp": 820
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 4240
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 3973
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 3200,
+          "crack_pixels": 3200,
+          "tp": 1700,
+          "fp": 2145
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 1123
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2540,
+          "crack_pixels": 2540,
+          "tp": 1023,
+          "fp": 2515
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 729
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 977,
+          "crack_pixels": 977,
+          "tp": 296,
+          "fp": 1072
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 805
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 616,
+          "crack_pixels": 616,
+          "tp": 214,
+          "fp": 2422
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 636,
+          "crack_pixels": 636,
+          "tp": 10,
+          "fp": 1193
+        }
+      ]
+    }
+  }
+}

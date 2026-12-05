@@ -1,0 +1,75 @@
+{
+  "checkpoint_sha256": "decd805f4b7422dd51111c585c73fe657af79e11a447294d9f22868a39703854",
+  "risk_fit_groups": [
+    "TB_Camera7_000697",
+    "TB_Camera7_000429",
+    "TB_Camera7_001121",
+    "TB_Camera4_001549",
+    "TB_Camera8_001423",
+    "TB_Camera6_000019",
+    "TB_Camera7_000462",
+    "TB_Camera6_001313",
+    "TB_Camera8_000050",
+    "TB_Camera6_001965",
+    "TB_Camera7_000769",
+    "TB_Camera7_001132"
+  ],
+  "calibration_groups": [
+    "TB_Camera7_001458",
+    "TB_Camera5_001185",
+    "TB_Camera3_001534",
+    "TB_Camera7_000012",
+    "TB_Camera3_000248",
+    "TB_Camera5_000886",
+    "TB_Camera6_000999",
+    "TB_Camera3_001782",
+    "TB_Camera4_000682",
+    "TB_Camera4_001513",
+    "TB_Camera9_000431",
+    "TB_Camera5_001822"
+  ],
+  "target": "residual >5% of original crack pixels or a wholly missed 8-connected region of >=16 pixels",
+  "split_scope": "Both subsets were held out from dense fine-tuning.",
+  "initialization": "imagenet",
+  "selection": "Dynamic: <=4 mean windows including fallback, then fewest complete misses, unsafe stops, highest coverage, lowest cost. Scalar: closest calibration mean cost, then same quality tie breaks.",
+  "calibration": {
+    "dynamic": {
+      "threshold": -0.8166090185231242,
+      "mean_windows": 3.5833333333333335,
+      "unsafe_frames": 2,
+      "complete_misses": 0,
+      "pixel_coverage": 0.9514188187428887,
+      "fallbacks": 0
+    },
+    "threshold": {
+      "threshold": 920.4840087890625,
+      "mean_windows": 3.5833333333333335,
+      "unsafe_frames": 2,
+      "complete_misses": 0,
+      "pixel_coverage": 0.9444195428059167,
+      "fallbacks": 0
+    }
+  },
+  "dynamic": {
+    "mode": "dynamic",
+    "threshold": -0.8166090185231242,
+    "max_windows": 6,
+    "weights": [
+      0.33240042343995135,
+      0.16676572386469277,
+      -1.229195337786115,
+      -0.3195684501639189,
+      -0.6774443818276309,
+      -0.023600590148426193,
+      0.7778392407836775,
+      -2.562551379780594
+    ],
+    "next_window_features": true,
+    "fallback_to_grid": true
+  },
+  "threshold": {
+    "mode": "threshold",
+    "threshold": 920.4840087890625,
+    "max_windows": 6
+  }
+}

@@ -1,0 +1,1985 @@
+{
+  "gate_calibration": {
+    "threshold": -0.5941551923751831,
+    "positive_frames": 16,
+    "negative_frame_max_scores": [
+      -0.7355898022651672,
+      7.14401388168335,
+      6.128849983215332,
+      1.9704484939575195
+    ]
+  },
+  "splits": {
+    "val": {
+      "baseline": {
+        "summary": {
+          "passing": 8,
+          "frames": 25,
+          "hits": 33,
+          "positives": 43,
+          "full_miss": 0,
+          "positive_frames": 20,
+          "false_positive": 40,
+          "negative_passing": 0,
+          "negative_frames": 5,
+          "selected_000275": [
+            "I",
+            "M"
+          ]
+        },
+        "frames": [
+          {
+            "group": "TB_Camera3_000211",
+            "selected": [
+              "E",
+              "L",
+              "N"
+            ],
+            "truth": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "max_score": 7.053885459899902,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_000275",
+            "selected": [
+              "I",
+              "M"
+            ],
+            "truth": [],
+            "max_score": -4.341359615325928,
+            "hits": 0,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001236",
+            "selected": [
+              "B",
+              "F",
+              "I"
+            ],
+            "truth": [
+              "B",
+              "F",
+              "G"
+            ],
+            "max_score": 6.752974510192871,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001738",
+            "selected": [
+              "A",
+              "L"
+            ],
+            "truth": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "max_score": 7.420258522033691,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000035",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "F",
+              "G"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 7.331228733062744,
+            "hits": 4,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000337",
+            "selected": [
+              "A",
+              "G",
+              "M"
+            ],
+            "truth": [
+              "A"
+            ],
+            "max_score": 7.091524600982666,
+            "hits": 1,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000662",
+            "selected": [
+              "B",
+              "C",
+              "D"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 6.598333358764648,
+            "hits": 3,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_000766",
+            "selected": [
+              "F",
+              "G"
+            ],
+            "truth": [
+              "F"
+            ],
+            "max_score": 7.0966572761535645,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_000850",
+            "selected": [
+              "B",
+              "L"
+            ],
+            "truth": [
+              "L"
+            ],
+            "max_score": 7.002969264984131,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_001143",
+            "selected": [
+              "I",
+              "L",
+              "M"
+            ],
+            "truth": [],
+            "max_score": 7.103075981140137,
+            "hits": 0,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_000020",
+            "selected": [
+              "F",
+              "H"
+            ],
+            "truth": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "max_score": 5.866790771484375,
+            "hits": 2,
+            "false_positive": 0,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001639",
+            "selected": [
+              "E",
+              "I"
+            ],
+            "truth": [],
+            "max_score": -0.0843435525894165,
+            "hits": 0,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001966",
+            "selected": [
+              "D",
+              "M"
+            ],
+            "truth": [
+              "D"
+            ],
+            "max_score": 7.062251091003418,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000298",
+            "selected": [
+              "C",
+              "G",
+              "H"
+            ],
+            "truth": [
+              "G"
+            ],
+            "max_score": 7.058690071105957,
+            "hits": 1,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000673",
+            "selected": [
+              "A",
+              "C"
+            ],
+            "truth": [
+              "A"
+            ],
+            "max_score": 6.703662395477295,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001095",
+            "selected": [
+              "L",
+              "M"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.106930732727051,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001128",
+            "selected": [
+              "B",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.174059867858887,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera8_000369",
+            "selected": [
+              "F",
+              "G"
+            ],
+            "truth": [
+              "G"
+            ],
+            "max_score": 4.912734508514404,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000074",
+            "selected": [
+              "A",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "N"
+            ],
+            "max_score": 7.161044120788574,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000356",
+            "selected": [
+              "C",
+              "M"
+            ],
+            "truth": [],
+            "max_score": 4.659319877624512,
+            "hits": 0,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000398",
+            "selected": [
+              "B",
+              "C",
+              "L",
+              "M"
+            ],
+            "truth": [
+              "C"
+            ],
+            "max_score": 6.532360076904297,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000409",
+            "selected": [
+              "C",
+              "D",
+              "H",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "D",
+              "G",
+              "H",
+              "M"
+            ],
+            "max_score": 6.848785877227783,
+            "hits": 3,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001327",
+            "selected": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "I",
+              "L"
+            ],
+            "max_score": 7.149099826812744,
+            "hits": 2,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001402",
+            "selected": [
+              "F",
+              "L"
+            ],
+            "truth": [],
+            "max_score": -3.5742032527923584,
+            "hits": 0,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001644",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "G"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C"
+            ],
+            "max_score": 2.6783111095428467,
+            "hits": 3,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          }
+        ]
+      },
+      "no_floor": {
+        "summary": {
+          "passing": 10,
+          "frames": 25,
+          "hits": 33,
+          "positives": 43,
+          "full_miss": 0,
+          "positive_frames": 20,
+          "false_positive": 35,
+          "negative_passing": 2,
+          "negative_frames": 5,
+          "selected_000275": []
+        },
+        "frames": [
+          {
+            "group": "TB_Camera3_000211",
+            "selected": [
+              "E",
+              "L",
+              "N"
+            ],
+            "truth": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "max_score": 7.053885459899902,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_000275",
+            "selected": [],
+            "truth": [],
+            "max_score": -4.341359615325928,
+            "hits": 0,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001236",
+            "selected": [
+              "B",
+              "F",
+              "I"
+            ],
+            "truth": [
+              "B",
+              "F",
+              "G"
+            ],
+            "max_score": 6.752974510192871,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001738",
+            "selected": [
+              "A",
+              "L"
+            ],
+            "truth": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "max_score": 7.420258522033691,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000035",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "F",
+              "G"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 7.331228733062744,
+            "hits": 4,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000337",
+            "selected": [
+              "A",
+              "G",
+              "M"
+            ],
+            "truth": [
+              "A"
+            ],
+            "max_score": 7.091524600982666,
+            "hits": 1,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000662",
+            "selected": [
+              "B",
+              "C",
+              "D"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 6.598333358764648,
+            "hits": 3,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_000766",
+            "selected": [
+              "F",
+              "G"
+            ],
+            "truth": [
+              "F"
+            ],
+            "max_score": 7.0966572761535645,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_000850",
+            "selected": [
+              "B",
+              "L"
+            ],
+            "truth": [
+              "L"
+            ],
+            "max_score": 7.002969264984131,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_001143",
+            "selected": [
+              "I",
+              "L",
+              "M"
+            ],
+            "truth": [],
+            "max_score": 7.103075981140137,
+            "hits": 0,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_000020",
+            "selected": [
+              "F",
+              "H"
+            ],
+            "truth": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "max_score": 5.866790771484375,
+            "hits": 2,
+            "false_positive": 0,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001639",
+            "selected": [
+              "E",
+              "I"
+            ],
+            "truth": [],
+            "max_score": -0.0843435525894165,
+            "hits": 0,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001966",
+            "selected": [
+              "D",
+              "M"
+            ],
+            "truth": [
+              "D"
+            ],
+            "max_score": 7.062251091003418,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000298",
+            "selected": [
+              "C",
+              "G",
+              "H"
+            ],
+            "truth": [
+              "G"
+            ],
+            "max_score": 7.058690071105957,
+            "hits": 1,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000673",
+            "selected": [
+              "A"
+            ],
+            "truth": [
+              "A"
+            ],
+            "max_score": 6.703662395477295,
+            "hits": 1,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001095",
+            "selected": [
+              "M"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.106930732727051,
+            "hits": 1,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001128",
+            "selected": [
+              "B",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.174059867858887,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera8_000369",
+            "selected": [
+              "F",
+              "G"
+            ],
+            "truth": [
+              "G"
+            ],
+            "max_score": 4.912734508514404,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000074",
+            "selected": [
+              "A",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "N"
+            ],
+            "max_score": 7.161044120788574,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000356",
+            "selected": [
+              "C",
+              "M"
+            ],
+            "truth": [],
+            "max_score": 4.659319877624512,
+            "hits": 0,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000398",
+            "selected": [
+              "B",
+              "C",
+              "L",
+              "M"
+            ],
+            "truth": [
+              "C"
+            ],
+            "max_score": 6.532360076904297,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000409",
+            "selected": [
+              "C",
+              "D",
+              "H",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "D",
+              "G",
+              "H",
+              "M"
+            ],
+            "max_score": 6.848785877227783,
+            "hits": 3,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001327",
+            "selected": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "I",
+              "L"
+            ],
+            "max_score": 7.149099826812744,
+            "hits": 2,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001402",
+            "selected": [
+              "F"
+            ],
+            "truth": [],
+            "max_score": -3.5742032527923584,
+            "hits": 0,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001644",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "G"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C"
+            ],
+            "max_score": 2.6783111095428467,
+            "hits": 3,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          }
+        ]
+      },
+      "frame_gate": {
+        "summary": {
+          "passing": 10,
+          "frames": 25,
+          "hits": 33,
+          "positives": 43,
+          "full_miss": 0,
+          "positive_frames": 20,
+          "false_positive": 36,
+          "negative_passing": 2,
+          "negative_frames": 5,
+          "selected_000275": []
+        },
+        "frames": [
+          {
+            "group": "TB_Camera3_000211",
+            "selected": [
+              "E",
+              "L",
+              "N"
+            ],
+            "truth": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "max_score": 7.053885459899902,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_000275",
+            "selected": [],
+            "truth": [],
+            "max_score": -4.341359615325928,
+            "hits": 0,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001236",
+            "selected": [
+              "B",
+              "F",
+              "I"
+            ],
+            "truth": [
+              "B",
+              "F",
+              "G"
+            ],
+            "max_score": 6.752974510192871,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001738",
+            "selected": [
+              "A",
+              "L"
+            ],
+            "truth": [
+              "G",
+              "I",
+              "L",
+              "M"
+            ],
+            "max_score": 7.420258522033691,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000035",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "F",
+              "G"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 7.331228733062744,
+            "hits": 4,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000337",
+            "selected": [
+              "A",
+              "G",
+              "M"
+            ],
+            "truth": [
+              "A"
+            ],
+            "max_score": 7.091524600982666,
+            "hits": 1,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000662",
+            "selected": [
+              "B",
+              "C",
+              "D"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 6.598333358764648,
+            "hits": 3,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_000766",
+            "selected": [
+              "F",
+              "G"
+            ],
+            "truth": [
+              "F"
+            ],
+            "max_score": 7.0966572761535645,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_000850",
+            "selected": [
+              "B",
+              "L"
+            ],
+            "truth": [
+              "L"
+            ],
+            "max_score": 7.002969264984131,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera5_001143",
+            "selected": [
+              "I",
+              "L",
+              "M"
+            ],
+            "truth": [],
+            "max_score": 7.103075981140137,
+            "hits": 0,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_000020",
+            "selected": [
+              "F",
+              "H"
+            ],
+            "truth": [
+              "E",
+              "F",
+              "H",
+              "I"
+            ],
+            "max_score": 5.866790771484375,
+            "hits": 2,
+            "false_positive": 0,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001639",
+            "selected": [
+              "E",
+              "I"
+            ],
+            "truth": [],
+            "max_score": -0.0843435525894165,
+            "hits": 0,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001966",
+            "selected": [
+              "D",
+              "M"
+            ],
+            "truth": [
+              "D"
+            ],
+            "max_score": 7.062251091003418,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000298",
+            "selected": [
+              "C",
+              "G",
+              "H"
+            ],
+            "truth": [
+              "G"
+            ],
+            "max_score": 7.058690071105957,
+            "hits": 1,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000673",
+            "selected": [
+              "A",
+              "C"
+            ],
+            "truth": [
+              "A"
+            ],
+            "max_score": 6.703662395477295,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001095",
+            "selected": [
+              "L",
+              "M"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.106930732727051,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001128",
+            "selected": [
+              "B",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.174059867858887,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera8_000369",
+            "selected": [
+              "F",
+              "G"
+            ],
+            "truth": [
+              "G"
+            ],
+            "max_score": 4.912734508514404,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000074",
+            "selected": [
+              "A",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "N"
+            ],
+            "max_score": 7.161044120788574,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000356",
+            "selected": [
+              "C",
+              "M"
+            ],
+            "truth": [],
+            "max_score": 4.659319877624512,
+            "hits": 0,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000398",
+            "selected": [
+              "B",
+              "C",
+              "L",
+              "M"
+            ],
+            "truth": [
+              "C"
+            ],
+            "max_score": 6.532360076904297,
+            "hits": 1,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000409",
+            "selected": [
+              "C",
+              "D",
+              "H",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "D",
+              "G",
+              "H",
+              "M"
+            ],
+            "max_score": 6.848785877227783,
+            "hits": 3,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001327",
+            "selected": [
+              "I",
+              "L",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "I",
+              "L"
+            ],
+            "max_score": 7.149099826812744,
+            "hits": 2,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001402",
+            "selected": [],
+            "truth": [],
+            "max_score": -3.5742032527923584,
+            "hits": 0,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001644",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "G"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C"
+            ],
+            "max_score": 2.6783111095428467,
+            "hits": 3,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          }
+        ]
+      }
+    },
+    "test": {
+      "baseline": {
+        "summary": {
+          "passing": 9,
+          "frames": 13,
+          "hits": 22,
+          "positives": 24,
+          "full_miss": 0,
+          "positive_frames": 13,
+          "false_positive": 14,
+          "negative_passing": 0,
+          "negative_frames": 0,
+          "selected_000275": null
+        },
+        "frames": [
+          {
+            "group": "TB_Camera3_000265",
+            "selected": [
+              "B",
+              "F",
+              "G",
+              "H"
+            ],
+            "truth": [
+              "B",
+              "F"
+            ],
+            "max_score": 5.943642616271973,
+            "hits": 2,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001322",
+            "selected": [
+              "C",
+              "I"
+            ],
+            "truth": [
+              "C"
+            ],
+            "max_score": 6.123349666595459,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001658",
+            "selected": [
+              "C",
+              "L",
+              "M"
+            ],
+            "truth": [
+              "L",
+              "M"
+            ],
+            "max_score": 6.826531410217285,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000628",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 7.530960559844971,
+            "hits": 4,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000850",
+            "selected": [
+              "E",
+              "I",
+              "N"
+            ],
+            "truth": [
+              "E",
+              "I"
+            ],
+            "max_score": 6.82177209854126,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_001237",
+            "selected": [
+              "E",
+              "H",
+              "I"
+            ],
+            "truth": [
+              "A",
+              "E",
+              "I"
+            ],
+            "max_score": 6.978354454040527,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001520",
+            "selected": [
+              "D",
+              "N"
+            ],
+            "truth": [
+              "N"
+            ],
+            "max_score": 6.305539608001709,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000770",
+            "selected": [
+              "C",
+              "D"
+            ],
+            "truth": [
+              "C",
+              "D"
+            ],
+            "max_score": 7.237021446228027,
+            "hits": 2,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001292",
+            "selected": [
+              "M",
+              "N"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.00827693939209,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000397",
+            "selected": [
+              "F",
+              "M"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 6.094080924987793,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000903",
+            "selected": [
+              "B",
+              "F"
+            ],
+            "truth": [
+              "B"
+            ],
+            "max_score": 6.864750862121582,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001643",
+            "selected": [
+              "F",
+              "G",
+              "H",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "M",
+              "N"
+            ],
+            "max_score": 4.58076286315918,
+            "hits": 2,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001684",
+            "selected": [
+              "L",
+              "N"
+            ],
+            "truth": [
+              "H",
+              "N"
+            ],
+            "max_score": -0.496840238571167,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          }
+        ]
+      },
+      "no_floor": {
+        "summary": {
+          "passing": 9,
+          "frames": 13,
+          "hits": 22,
+          "positives": 24,
+          "full_miss": 0,
+          "positive_frames": 13,
+          "false_positive": 13,
+          "negative_passing": 0,
+          "negative_frames": 0,
+          "selected_000275": null
+        },
+        "frames": [
+          {
+            "group": "TB_Camera3_000265",
+            "selected": [
+              "B",
+              "F",
+              "G",
+              "H"
+            ],
+            "truth": [
+              "B",
+              "F"
+            ],
+            "max_score": 5.943642616271973,
+            "hits": 2,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001322",
+            "selected": [
+              "C",
+              "I"
+            ],
+            "truth": [
+              "C"
+            ],
+            "max_score": 6.123349666595459,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001658",
+            "selected": [
+              "C",
+              "L",
+              "M"
+            ],
+            "truth": [
+              "L",
+              "M"
+            ],
+            "max_score": 6.826531410217285,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000628",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 7.530960559844971,
+            "hits": 4,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000850",
+            "selected": [
+              "E",
+              "I",
+              "N"
+            ],
+            "truth": [
+              "E",
+              "I"
+            ],
+            "max_score": 6.82177209854126,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_001237",
+            "selected": [
+              "E",
+              "H",
+              "I"
+            ],
+            "truth": [
+              "A",
+              "E",
+              "I"
+            ],
+            "max_score": 6.978354454040527,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001520",
+            "selected": [
+              "D",
+              "N"
+            ],
+            "truth": [
+              "N"
+            ],
+            "max_score": 6.305539608001709,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000770",
+            "selected": [
+              "C",
+              "D"
+            ],
+            "truth": [
+              "C",
+              "D"
+            ],
+            "max_score": 7.237021446228027,
+            "hits": 2,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001292",
+            "selected": [
+              "M"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.00827693939209,
+            "hits": 1,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000397",
+            "selected": [
+              "F",
+              "M"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 6.094080924987793,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000903",
+            "selected": [
+              "B",
+              "F"
+            ],
+            "truth": [
+              "B"
+            ],
+            "max_score": 6.864750862121582,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001643",
+            "selected": [
+              "F",
+              "G",
+              "H",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "M",
+              "N"
+            ],
+            "max_score": 4.58076286315918,
+            "hits": 2,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001684",
+            "selected": [
+              "L",
+              "N"
+            ],
+            "truth": [
+              "H",
+              "N"
+            ],
+            "max_score": -0.496840238571167,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          }
+        ]
+      },
+      "frame_gate": {
+        "summary": {
+          "passing": 9,
+          "frames": 13,
+          "hits": 22,
+          "positives": 24,
+          "full_miss": 0,
+          "positive_frames": 13,
+          "false_positive": 14,
+          "negative_passing": 0,
+          "negative_frames": 0,
+          "selected_000275": null
+        },
+        "frames": [
+          {
+            "group": "TB_Camera3_000265",
+            "selected": [
+              "B",
+              "F",
+              "G",
+              "H"
+            ],
+            "truth": [
+              "B",
+              "F"
+            ],
+            "max_score": 5.943642616271973,
+            "hits": 2,
+            "false_positive": 2,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001322",
+            "selected": [
+              "C",
+              "I"
+            ],
+            "truth": [
+              "C"
+            ],
+            "max_score": 6.123349666595459,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera3_001658",
+            "selected": [
+              "C",
+              "L",
+              "M"
+            ],
+            "truth": [
+              "L",
+              "M"
+            ],
+            "max_score": 6.826531410217285,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000628",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "truth": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "max_score": 7.530960559844971,
+            "hits": 4,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_000850",
+            "selected": [
+              "E",
+              "I",
+              "N"
+            ],
+            "truth": [
+              "E",
+              "I"
+            ],
+            "max_score": 6.82177209854126,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera4_001237",
+            "selected": [
+              "E",
+              "H",
+              "I"
+            ],
+            "truth": [
+              "A",
+              "E",
+              "I"
+            ],
+            "max_score": 6.978354454040527,
+            "hits": 2,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera6_001520",
+            "selected": [
+              "D",
+              "N"
+            ],
+            "truth": [
+              "N"
+            ],
+            "max_score": 6.305539608001709,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_000770",
+            "selected": [
+              "C",
+              "D"
+            ],
+            "truth": [
+              "C",
+              "D"
+            ],
+            "max_score": 7.237021446228027,
+            "hits": 2,
+            "false_positive": 0,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera7_001292",
+            "selected": [
+              "M",
+              "N"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 7.00827693939209,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000397",
+            "selected": [
+              "F",
+              "M"
+            ],
+            "truth": [
+              "M"
+            ],
+            "max_score": 6.094080924987793,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_000903",
+            "selected": [
+              "B",
+              "F"
+            ],
+            "truth": [
+              "B"
+            ],
+            "max_score": 6.864750862121582,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": true,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001643",
+            "selected": [
+              "F",
+              "G",
+              "H",
+              "M",
+              "N"
+            ],
+            "truth": [
+              "M",
+              "N"
+            ],
+            "max_score": 4.58076286315918,
+            "hits": 2,
+            "false_positive": 3,
+            "passing": false,
+            "full_miss": false
+          },
+          {
+            "group": "TB_Camera9_001684",
+            "selected": [
+              "L",
+              "N"
+            ],
+            "truth": [
+              "H",
+              "N"
+            ],
+            "max_score": -0.496840238571167,
+            "hits": 1,
+            "false_positive": 1,
+            "passing": false,
+            "full_miss": false
+          }
+        ]
+      }
+    }
+  }
+}

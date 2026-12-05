@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -62,17 +64,15 @@ class TorchScriptSegmenterTests(unittest.TestCase):
         self.assertEqual(eager_selected, scripted_selected)
 
     def test_benchmark_parser_exposes_torchscript_format(self):
-        import subprocess
         result = subprocess.run(
-            ['.venv/bin/python', 'scripts/benchmark_roi_cascade.py', '--help'],
+            [sys.executable, 'scripts/benchmark_roi_cascade.py', '--help'],
             check=True, capture_output=True, text=True)
         self.assertIn('--segmenter-format', result.stdout)
         self.assertIn('torchscript', result.stdout)
 
     def test_benchmark_parser_exposes_segmenter_precision(self):
-        import subprocess
         result = subprocess.run(
-            ['.venv/bin/python', 'scripts/benchmark_roi_cascade.py', '--help'],
+            [sys.executable, 'scripts/benchmark_roi_cascade.py', '--help'],
             check=True, capture_output=True, text=True)
         self.assertIn('--segmenter-precision', result.stdout)
         self.assertIn('fp16', result.stdout)

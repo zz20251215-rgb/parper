@@ -1,0 +1,71 @@
+{
+  "checkpoint_sha256": "663e7666d81c8fd86867054d4e485f9675d77aaa25f38a9785238b348d5a4b35",
+  "risk_fit_groups": [
+    "TB_Camera7_000697",
+    "TB_Camera7_000429",
+    "TB_Camera7_001121",
+    "TB_Camera4_001549",
+    "TB_Camera8_001423",
+    "TB_Camera6_000019",
+    "TB_Camera7_000462",
+    "TB_Camera6_001313",
+    "TB_Camera8_000050",
+    "TB_Camera6_001965",
+    "TB_Camera7_000769",
+    "TB_Camera7_001132"
+  ],
+  "calibration_groups": [
+    "TB_Camera7_001458",
+    "TB_Camera5_001185",
+    "TB_Camera3_001534",
+    "TB_Camera7_000012",
+    "TB_Camera3_000248",
+    "TB_Camera5_000886",
+    "TB_Camera6_000999",
+    "TB_Camera3_001782",
+    "TB_Camera4_000682",
+    "TB_Camera4_001513",
+    "TB_Camera9_000431",
+    "TB_Camera5_001822"
+  ],
+  "target": "residual >5% of original crack pixels or a wholly missed 8-connected region of >=16 pixels",
+  "split_scope": "Both subsets were held out from dense fine-tuning.",
+  "initialization": "imagenet",
+  "selection": "Dynamic: <=4 mean windows including fallback, then fewest complete misses, unsafe stops, highest coverage, lowest cost. Scalar: closest calibration mean cost, then same quality tie breaks.",
+  "calibration": {
+    "dynamic": {
+      "threshold": -0.6162713351315302,
+      "mean_windows": 3.5833333333333335,
+      "unsafe_frames": 3,
+      "complete_misses": 0,
+      "pixel_coverage": 0.8162259076647244,
+      "fallbacks": 0
+    },
+    "threshold": {
+      "threshold": 423.99822998046875,
+      "mean_windows": 3.5833333333333335,
+      "unsafe_frames": 3,
+      "complete_misses": 0,
+      "pixel_coverage": 0.8821156432093231,
+      "fallbacks": 0
+    }
+  },
+  "dynamic": {
+    "mode": "dynamic",
+    "threshold": -0.6162713351315302,
+    "max_windows": 6,
+    "weights": [
+      0.010982811130806425,
+      -0.5201824029061474,
+      1.093380997668274,
+      0.22384994787330786,
+      -0.2730005528283892,
+      3.203383265402209
+    ]
+  },
+  "threshold": {
+    "mode": "threshold",
+    "threshold": 423.99822998046875,
+    "max_windows": 6
+  }
+}

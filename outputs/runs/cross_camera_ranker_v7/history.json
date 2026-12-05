@@ -1,0 +1,1077 @@
+[
+  {
+    "epoch": 1,
+    "loss": 5.361956023318427,
+    "pairwise_win_rate": 0.6382428940568475,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.16279069767441862,
+        "pixel_coverage": 0.261712799914622,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 13
+      },
+      "2": {
+        "positive_camera_recall": 0.20930232558139536,
+        "pixel_coverage": 0.27491729002338194,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 11
+      },
+      "3": {
+        "positive_camera_recall": 0.37209302325581395,
+        "pixel_coverage": 0.45643294428112663,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 4
+      },
+      "4": {
+        "positive_camera_recall": 0.4883720930232558,
+        "pixel_coverage": 0.5256667733892172,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 3
+      },
+      "6": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.634533476923674,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 1
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "loss": 4.585178392274039,
+    "pairwise_win_rate": 0.7467700258397932,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.20930232558139536,
+        "pixel_coverage": 0.3046346693056243,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 11
+      },
+      "2": {
+        "positive_camera_recall": 0.3488372093023256,
+        "pixel_coverage": 0.5296640180070049,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 9
+      },
+      "3": {
+        "positive_camera_recall": 0.4883720930232558,
+        "pixel_coverage": 0.6426831989599402,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 4
+      },
+      "4": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.8984874503982692,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 1
+      },
+      "6": {
+        "positive_camera_recall": 0.7906976744186046,
+        "pixel_coverage": 0.9325513480998535,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 1
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "loss": 3.3674473898751396,
+    "pairwise_win_rate": 0.7648578811369509,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.3023255813953488,
+        "pixel_coverage": 0.3293263866655024,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 7
+      },
+      "2": {
+        "positive_camera_recall": 0.3953488372093023,
+        "pixel_coverage": 0.5265108517429733,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 6
+      },
+      "3": {
+        "positive_camera_recall": 0.5581395348837209,
+        "pixel_coverage": 0.8747853421427948,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 3
+      },
+      "4": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.9006898157580697,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 3
+      },
+      "6": {
+        "positive_camera_recall": 0.7906976744186046,
+        "pixel_coverage": 0.9465514063121537,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 1
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "loss": 2.2794267330850873,
+    "pairwise_win_rate": 0.8165374677002584,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.32558139534883723,
+        "pixel_coverage": 0.35664735958708077,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 6
+      },
+      "2": {
+        "positive_camera_recall": 0.5116279069767442,
+        "pixel_coverage": 0.6559556034190024,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 2
+      },
+      "3": {
+        "positive_camera_recall": 0.6046511627906976,
+        "pixel_coverage": 0.6903493708220547,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 1
+      },
+      "4": {
+        "positive_camera_recall": 0.6976744186046512,
+        "pixel_coverage": 0.7786477282649824,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 1
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9781218771526423,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 5,
+    "loss": 1.8232937748943057,
+    "pairwise_win_rate": 0.8475452196382429,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.37209302325581395,
+        "pixel_coverage": 0.36057668985456626,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 4
+      },
+      "2": {
+        "positive_camera_recall": 0.5116279069767442,
+        "pixel_coverage": 0.6875648824596637,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 2
+      },
+      "3": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.7614556955884778,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 1
+      },
+      "4": {
+        "positive_camera_recall": 0.7674418604651163,
+        "pixel_coverage": 0.9346566929592223,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.966120441249236,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 6,
+    "loss": 1.2116652765444347,
+    "pairwise_win_rate": 0.8397932816537468,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.3488372093023256,
+        "pixel_coverage": 0.39234120169591835,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 5
+      },
+      "2": {
+        "positive_camera_recall": 0.5116279069767442,
+        "pixel_coverage": 0.6875648824596637,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 2
+      },
+      "3": {
+        "positive_camera_recall": 0.627906976744186,
+        "pixel_coverage": 0.7514722860940517,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 1
+      },
+      "4": {
+        "positive_camera_recall": 0.6976744186046512,
+        "pixel_coverage": 0.9042310640238282,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 1
+      },
+      "6": {
+        "positive_camera_recall": 0.8837209302325582,
+        "pixel_coverage": 0.9736492320827391,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 7,
+    "loss": 0.9067364283970424,
+    "pairwise_win_rate": 0.8604651162790697,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.37209302325581395,
+        "pixel_coverage": 0.31743167331257094,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 4
+      },
+      "2": {
+        "positive_camera_recall": 0.5348837209302325,
+        "pixel_coverage": 0.6017599518778318,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 1
+      },
+      "3": {
+        "positive_camera_recall": 0.627906976744186,
+        "pixel_coverage": 0.7186890589981663,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 1
+      },
+      "4": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9264681627227833,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.952246509687497,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 8,
+    "loss": 0.7255944175379617,
+    "pairwise_win_rate": 0.8449612403100775,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.3488372093023256,
+        "pixel_coverage": 0.3085348934229803,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 5
+      },
+      "2": {
+        "positive_camera_recall": 0.5348837209302325,
+        "pixel_coverage": 0.5806482909838849,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 1
+      },
+      "3": {
+        "positive_camera_recall": 0.627906976744186,
+        "pixel_coverage": 0.8080352378457568,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 1
+      },
+      "4": {
+        "positive_camera_recall": 0.6744186046511628,
+        "pixel_coverage": 0.9109545847037479,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 1
+      },
+      "6": {
+        "positive_camera_recall": 0.8372093023255814,
+        "pixel_coverage": 0.9788883391060531,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 9,
+    "loss": 0.41452953815460203,
+    "pairwise_win_rate": 0.8578811369509044,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.37209302325581395,
+        "pixel_coverage": 0.3506611947104423,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 4
+      },
+      "2": {
+        "positive_camera_recall": 0.5581395348837209,
+        "pixel_coverage": 0.6494649319401189,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 2
+      },
+      "3": {
+        "positive_camera_recall": 0.627906976744186,
+        "pixel_coverage": 0.8844485839857962,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 2
+      },
+      "4": {
+        "positive_camera_recall": 0.7209302325581395,
+        "pixel_coverage": 0.9123904881101377,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 1
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9693124157134403,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 10,
+    "loss": 0.37153458818793295,
+    "pairwise_win_rate": 0.9147286821705426,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.3953488372093023,
+        "pixel_coverage": 0.38657818397027294,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 3
+      },
+      "2": {
+        "positive_camera_recall": 0.5813953488372093,
+        "pixel_coverage": 0.7040680695831029,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7209302325581395,
+        "pixel_coverage": 0.9127106557615624,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.813953488372093,
+        "pixel_coverage": 0.9430780723966974,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.9069767441860465,
+        "pixel_coverage": 0.9864559381397289,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 11,
+    "loss": 0.4367740088275501,
+    "pairwise_win_rate": 0.8682170542635659,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.37209302325581395,
+        "pixel_coverage": 0.35656974318673534,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 4
+      },
+      "2": {
+        "positive_camera_recall": 0.6046511627906976,
+        "pixel_coverage": 0.6856826847512879,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7209302325581395,
+        "pixel_coverage": 0.9171930028815088,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9260800807210564,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 12,
+    "loss": 0.3587517023086548,
+    "pairwise_win_rate": 0.8888888888888888,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.37209302325581395,
+        "pixel_coverage": 0.35656974318673534,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 4
+      },
+      "2": {
+        "positive_camera_recall": 0.6046511627906976,
+        "pixel_coverage": 0.6889037653656217,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9240620543120761,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7674418604651163,
+        "pixel_coverage": 0.9329491321516237,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8837209302325582,
+        "pixel_coverage": 0.9855633495357569,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 13,
+    "loss": 0.22164979710110597,
+    "pairwise_win_rate": 0.8733850129198967,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4418604651162791,
+        "pixel_coverage": 0.35498830902969797,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 1
+      },
+      "2": {
+        "positive_camera_recall": 0.627906976744186,
+        "pixel_coverage": 0.6727692561438232,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7209302325581395,
+        "pixel_coverage": 0.9134092033646709,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9260800807210564,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 14,
+    "loss": 0.19581871969359263,
+    "pairwise_win_rate": 0.8811369509043928,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4418604651162791,
+        "pixel_coverage": 0.3761678842739471,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 1
+      },
+      "2": {
+        "positive_camera_recall": 0.627906976744186,
+        "pixel_coverage": 0.6939488313880723,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9260800807210564,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9260800807210564,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8372093023255814,
+        "pixel_coverage": 0.9496075520757536,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 15,
+    "loss": 0.17066657521895,
+    "pairwise_win_rate": 0.8552971576227391,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.3953488372093023,
+        "pixel_coverage": 0.3442869478320769,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 3
+      },
+      "2": {
+        "positive_camera_recall": 0.5581395348837209,
+        "pixel_coverage": 0.6524725674535029,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 2
+      },
+      "3": {
+        "positive_camera_recall": 0.6976744186046512,
+        "pixel_coverage": 0.9075976753888096,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9264681627227833,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.813953488372093,
+        "pixel_coverage": 0.9476380359169893,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 16,
+    "loss": 0.13611657153815032,
+    "pairwise_win_rate": 0.8914728682170543,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4418604651162791,
+        "pixel_coverage": 0.35498830902969797,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 1
+      },
+      "2": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.6745835395018968,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9260800807210564,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7674418604651163,
+        "pixel_coverage": 0.9360634902154825,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 17,
+    "loss": 0.13637759459338017,
+    "pairwise_win_rate": 0.8863049095607235,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4186046511627907,
+        "pixel_coverage": 0.3538822753247761,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 2
+      },
+      "2": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.6797547321749086,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9260800807210564,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7906976744186046,
+        "pixel_coverage": 0.934918648310388,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8372093023255814,
+        "pixel_coverage": 0.9496075520757536,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 18,
+    "loss": 0.11858252709997552,
+    "pairwise_win_rate": 0.8863049095607235,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.3953488372093023,
+        "pixel_coverage": 0.34184203122119705,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 3
+      },
+      "2": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.6797547321749086,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7209302325581395,
+        "pixel_coverage": 0.9134092033646709,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9260800807210564,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 19,
+    "loss": 0.11575440615415573,
+    "pairwise_win_rate": 0.8785529715762274,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4186046511627907,
+        "pixel_coverage": 0.3964160627140515,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 2
+      },
+      "2": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.6797547321749086,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7209302325581395,
+        "pixel_coverage": 0.9134092033646709,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7674418604651163,
+        "pixel_coverage": 0.9360634902154825,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 20,
+    "loss": 0.12495941274932452,
+    "pairwise_win_rate": 0.8940568475452196,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4418604651162791,
+        "pixel_coverage": 0.37460585421699605,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 1
+      },
+      "2": {
+        "positive_camera_recall": 0.627906976744186,
+        "pixel_coverage": 0.6939488313880723,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9202782547952383,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7906976744186046,
+        "pixel_coverage": 0.934918648310388,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 21,
+    "loss": 0.11174834320055586,
+    "pairwise_win_rate": 0.8888888888888888,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4418604651162791,
+        "pixel_coverage": 0.37460585421699605,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 1
+      },
+      "2": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.6745835395018968,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9202782547952383,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7906976744186046,
+        "pixel_coverage": 0.934918648310388,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 22,
+    "loss": 0.10728801757629429,
+    "pairwise_win_rate": 0.8863049095607235,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4418604651162791,
+        "pixel_coverage": 0.37460585421699605,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 1
+      },
+      "2": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.6745835395018968,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9202782547952383,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7674418604651163,
+        "pixel_coverage": 0.9329491321516237,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 23,
+    "loss": 0.10572849864672337,
+    "pairwise_win_rate": 0.8863049095607235,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4418604651162791,
+        "pixel_coverage": 0.3698615517458839,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 1
+      },
+      "2": {
+        "positive_camera_recall": 0.627906976744186,
+        "pixel_coverage": 0.6694608570791009,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9202782547952383,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7674418604651163,
+        "pixel_coverage": 0.9329491321516237,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 24,
+    "loss": 0.10277491259787763,
+    "pairwise_win_rate": 0.8888888888888888,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.4186046511627907,
+        "pixel_coverage": 0.3703563562980858,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 2
+      },
+      "2": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.6745835395018968,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7441860465116279,
+        "pixel_coverage": 0.9202782547952383,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7674418604651163,
+        "pixel_coverage": 0.9329491321516237,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  },
+  {
+    "epoch": 25,
+    "loss": 0.10269624024097408,
+    "pairwise_win_rate": 0.8914728682170543,
+    "pair_count": 387,
+    "budgets": {
+      "1": {
+        "positive_camera_recall": 0.46511627906976744,
+        "pixel_coverage": 0.37875833163547457,
+        "oracle_pixel_coverage": 0.5301685246092499,
+        "random_expected_coverage": 0.08333333333333333,
+        "missed_positive_frames": 0
+      },
+      "2": {
+        "positive_camera_recall": 0.6511627906976745,
+        "pixel_coverage": 0.6990715138108682,
+        "oracle_pixel_coverage": 0.7940351796334566,
+        "random_expected_coverage": 0.16666666666666666,
+        "missed_positive_frames": 0
+      },
+      "3": {
+        "positive_camera_recall": 0.7209302325581395,
+        "pixel_coverage": 0.9134092033646709,
+        "oracle_pixel_coverage": 0.9608231219256629,
+        "random_expected_coverage": 0.25,
+        "missed_positive_frames": 0
+      },
+      "4": {
+        "positive_camera_recall": 0.7674418604651163,
+        "pixel_coverage": 0.9329491321516237,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.3333333333333333,
+        "missed_positive_frames": 0
+      },
+      "6": {
+        "positive_camera_recall": 0.8604651162790697,
+        "pixel_coverage": 0.9662368658497541,
+        "oracle_pixel_coverage": 1.0,
+        "random_expected_coverage": 0.5,
+        "missed_positive_frames": 0
+      }
+    }
+  }
+]

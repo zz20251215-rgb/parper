@@ -25,7 +25,7 @@ E F G H
 I L M N
 ```
 
-二级使用 **512×512 训练**；系统接收 **2048×1536** 画面，按原始像素切为 12 块，一级评分选 top-6，二级分割选中块，按固定坐标重建完整掩膜。全覆盖对照使用同一二级模型处理全部 12 块。整图无候选跳过继续关闭。
+系统每帧接收 **12 张同步的 512×512 相机原图**。一级对每路相机输出分数，二级只对选中的原图做语义分割，结果以相机 ID 返回。按固定坐标拼成 2048×1536 是展示和历史评估的表示方式。默认对照为 top‑6，全覆盖对照处理 12 路。动态门控实验按分数选择数量，允许验证零路时跳过二级。[12 路相机级联](src/camera_cascade.py) · [Tunnel B 对照入口](scripts/benchmark_camera_cascade.py)
 
 按源图组固定划分为训练/验证/测试开发 90/25/13 组；完整画面阳性/阴性分别为 82/8、20/5、13/0。标签值 40 为裂纹，其余 0/160/200 为背景。测试集已经反复参与开发，不能作为独立盲测。原始数据与原始标注保持不变。
 
@@ -102,7 +102,7 @@ uv pip install --python .venv/bin/python -r requirements.lock.txt --extra-index-
 
 PlotNeuralNet 是架构图后端。先根据模型代码和推理入口整理结构说明，包括输入输出尺寸、各层通道、跳连和推理分支，再写独立的 Python 绘图脚本。脚本生成 TikZ，由 Tectonic 编译成 PDF，再渲染 PNG 供版式检查。发现交叠、裁切或连线错误时，只改绘图脚本并重新预览。检查通过后再导出正式产物。
 
-级联审计 v2 对应 `MobileNetV3SmallGridRanker` 和基础 `MobileNetV3LargeUNet`。帧输入为 2048×1536，切成 3×4 个 512×512 图块。Ranked 路径选 Top‑6，Full 路径使用全部 12 块。两路共用二级分割器，阈值化后按原坐标回填。结构以 `src/dynamic_roi.py`、`src/mobilenet_unet.py` 和 `scripts/benchmark_roi_cascade.py` 为准。
+历史级联审计 v2 读取离线拼接的 2048×1536 一帧并还原为 12 张 512×512 图。Ranked 路径选 Top‑6，Full 路径使用全部 12 张。两路共用基础 `MobileNetV3LargeUNet`，阈值化后按原坐标回填。架构图描述的是该离线评估入口。[历史评估脚本](scripts/benchmark_roi_cascade.py)
 
 ```bash
 # 首次使用时准备 PlotNeuralNet 和 Tectonic
