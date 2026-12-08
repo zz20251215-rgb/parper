@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.camera_cascade import segment_cameras, select_cameras
 from src.camera_ranker import CrossCameraEvidenceRanker
+from src.crack_segmenter import CrackHybridUNet
 from src.dynamic_roi import MobileNetV3SmallGridRanker
 from src.experiment import configure_training, write_json
 from src.mobilenet_unet import MobileNetV3LargeRefineUNet
@@ -251,6 +252,9 @@ def _build_ranker_from_checkpoint(state, device):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkpoint', type=Path, required=True)
+    parser.add_argument('--segmenter-arch', choices=['refine_unet', 'crack_hybrid'], default=None)
+    parser.add_argument('--segmenter-checkpoint', type=Path,
+                        default=ROOT / 'outputs/runs/tack_mobilenetv3_large_refine_v1/best.pt')
     parser.add_argument('--oof-report', type=Path, default=None)
     parser.add_argument('--prob-threshold', type=float, default=None)
     parser.add_argument('--gap-threshold', type=float, default=None)
@@ -268,9 +272,13 @@ def main():
     ranker = _build_ranker_from_checkpoint(state, device)
     ranker.load_state_dict(state['model'])
 
-    segmenter = MobileNetV3LargeRefineUNet(False).to(device).eval()
-    seg_path = ROOT / 'outputs/runs/tack_mobilenetv3_large_refine_v1/best.pt'
-    segmenter.load_state_dict(torch.load(seg_path, map_location='cpu', weights_only=True)['model'])
+    seg_state = torch.load(args.segmenter_checkpoint, map_location='cpu', weights_only=True)
+    seg_arch = args.segmenter_arch or seg_state.get('architecture') or 'refine_unet'
+    if seg_arch == 'crack_hybrid':
+        segmenter = CrackHybridUNet(False).to(device).eval()
+    else:
+        segmenter = MobileNetV3LargeRefineUNet(False).to(device).eval()
+    segmenter.load_state_dict(seg_state['model'])
 
     operating_point = None
     gap_operating_point = None
@@ -304,6 +312,8 @@ def main():
     test = [record for record in records if record['split'] == 'test']
     report = dict(
         checkpoint=str(args.checkpoint),
+        segmenter_arch=seg_arch,
+        segmenter_checkpoint=str(args.segmenter_checkpoint),
         operating_point=operating_point,
         gap_operating_point=gap_operating_point,
         legacy_threshold=legacy_threshold,

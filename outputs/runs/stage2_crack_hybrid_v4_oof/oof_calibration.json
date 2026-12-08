@@ -1,0 +1,616 @@
+{
+  "platt": {
+    "scale": 0.26506220732542496,
+    "bias": -0.21965983975146744,
+    "before": {
+      "nll": 0.6915295288150634,
+      "brier": 0.109073851757983,
+      "ece": 0.10539595669223176,
+      "pos_prob_mean": 0.5149541276056031,
+      "neg_prob_mean": 0.040810694370460705
+    },
+    "after": {
+      "nll": 0.3172931459920895,
+      "brier": 0.0926488872681294,
+      "ece": 0.03011329812855257,
+      "pos_prob_mean": 0.4941822615924629,
+      "neg_prob_mean": 0.11215905179415121
+    }
+  },
+  "baseline_05": {
+    "pixel_threshold": 0.5,
+    "tile_threshold": 0.0,
+    "dice": 0.37784020196991785,
+    "precision": 0.4256678600936381,
+    "recall": 0.3396746622553074,
+    "negative_fp_tiles": 112,
+    "negative_image_fp_rate": 0.12669683257918551
+  },
+  "best": {
+    "pixel_threshold": 0.4,
+    "tile_threshold": 0.1,
+    "dice": 0.3791891128030764,
+    "precision": 0.40847214469902804,
+    "recall": 0.35382377738618975,
+    "negative_fp_tiles": 97,
+    "negative_image_fp_rate": 0.10972850678733032
+  },
+  "trials": [
+    {
+      "pixel_threshold": 0.25,
+      "tile_threshold": 0.0,
+      "dice": 0.3757997566238608,
+      "precision": 0.37341212857616257,
+      "recall": 0.37821811454350024,
+      "negative_fp_tiles": 137,
+      "negative_image_fp_rate": 0.15497737556561086
+    },
+    {
+      "pixel_threshold": 0.25,
+      "tile_threshold": 0.05,
+      "dice": 0.3758079629012022,
+      "precision": 0.3734283335897709,
+      "recall": 0.37821811454350024,
+      "negative_fp_tiles": 137,
+      "negative_image_fp_rate": 0.15497737556561086
+    },
+    {
+      "pixel_threshold": 0.25,
+      "tile_threshold": 0.1,
+      "dice": 0.3765764904185246,
+      "precision": 0.3755439253227787,
+      "recall": 0.3776147492837535,
+      "negative_fp_tiles": 106,
+      "negative_image_fp_rate": 0.11990950226244344
+    },
+    {
+      "pixel_threshold": 0.25,
+      "tile_threshold": 0.15,
+      "dice": 0.3753792577907442,
+      "precision": 0.37778946942409647,
+      "recall": 0.3729996044161542,
+      "negative_fp_tiles": 76,
+      "negative_image_fp_rate": 0.08597285067873303
+    },
+    {
+      "pixel_threshold": 0.25,
+      "tile_threshold": 0.2,
+      "dice": 0.3751658307717198,
+      "precision": 0.379809759353362,
+      "recall": 0.37063409293423316,
+      "negative_fp_tiles": 68,
+      "negative_image_fp_rate": 0.07692307692307693
+    },
+    {
+      "pixel_threshold": 0.25,
+      "tile_threshold": 0.25,
+      "dice": 0.3736124364840507,
+      "precision": 0.38146690816730167,
+      "recall": 0.3660748892165442,
+      "negative_fp_tiles": 60,
+      "negative_image_fp_rate": 0.06787330316742081
+    },
+    {
+      "pixel_threshold": 0.25,
+      "tile_threshold": 0.3,
+      "dice": 0.3735738189260676,
+      "precision": 0.3861950405890207,
+      "recall": 0.3617514374877629,
+      "negative_fp_tiles": 51,
+      "negative_image_fp_rate": 0.057692307692307696
+    },
+    {
+      "pixel_threshold": 0.25,
+      "tile_threshold": 0.4,
+      "dice": 0.3651607925712958,
+      "precision": 0.3912781350482315,
+      "recall": 0.3423118878939356,
+      "negative_fp_tiles": 38,
+      "negative_image_fp_rate": 0.042986425339366516
+    },
+    {
+      "pixel_threshold": 0.3,
+      "tile_threshold": 0.0,
+      "dice": 0.37776530955757087,
+      "precision": 0.3859475053361793,
+      "recall": 0.36992284117108803,
+      "negative_fp_tiles": 126,
+      "negative_image_fp_rate": 0.1425339366515837
+    },
+    {
+      "pixel_threshold": 0.3,
+      "tile_threshold": 0.05,
+      "dice": 0.37777224632033396,
+      "precision": 0.3859619866340369,
+      "recall": 0.36992284117108803,
+      "negative_fp_tiles": 126,
+      "negative_image_fp_rate": 0.1425339366515837
+    },
+    {
+      "pixel_threshold": 0.3,
+      "tile_threshold": 0.1,
+      "dice": 0.37845305563571835,
+      "precision": 0.3879308174517258,
+      "recall": 0.36942736241473967,
+      "negative_fp_tiles": 101,
+      "negative_image_fp_rate": 0.11425339366515837
+    },
+    {
+      "pixel_threshold": 0.3,
+      "tile_threshold": 0.15,
+      "dice": 0.3770663310050246,
+      "precision": 0.38986652556837575,
+      "recall": 0.3650799359074254,
+      "negative_fp_tiles": 76,
+      "negative_image_fp_rate": 0.08597285067873303
+    },
+    {
+      "pixel_threshold": 0.3,
+      "tile_threshold": 0.2,
+      "dice": 0.3767832730697502,
+      "precision": 0.39180105787234776,
+      "recall": 0.36287425628239095,
+      "negative_fp_tiles": 68,
+      "negative_image_fp_rate": 0.07692307692307693
+    },
+    {
+      "pixel_threshold": 0.3,
+      "tile_threshold": 0.25,
+      "dice": 0.37517190641602816,
+      "precision": 0.3933127369136046,
+      "recall": 0.35863072048205286,
+      "negative_fp_tiles": 60,
+      "negative_image_fp_rate": 0.06787330316742081
+    },
+    {
+      "pixel_threshold": 0.3,
+      "tile_threshold": 0.3,
+      "dice": 0.37500422668560224,
+      "precision": 0.39800198276519483,
+      "recall": 0.35451904596364625,
+      "negative_fp_tiles": 51,
+      "negative_image_fp_rate": 0.057692307692307696
+    },
+    {
+      "pixel_threshold": 0.3,
+      "tile_threshold": 0.4,
+      "dice": 0.36627986794364725,
+      "precision": 0.40282411135396295,
+      "recall": 0.3358147229114971,
+      "negative_fp_tiles": 38,
+      "negative_image_fp_rate": 0.042986425339366516
+    },
+    {
+      "pixel_threshold": 0.35,
+      "tile_threshold": 0.0,
+      "dice": 0.37840876791118394,
+      "precision": 0.39669338194374454,
+      "recall": 0.3617354543020742,
+      "negative_fp_tiles": 122,
+      "negative_image_fp_rate": 0.13800904977375567
+    },
+    {
+      "pixel_threshold": 0.35,
+      "tile_threshold": 0.05,
+      "dice": 0.3784143040765782,
+      "precision": 0.39670555034574634,
+      "recall": 0.3617354543020742,
+      "negative_fp_tiles": 122,
+      "negative_image_fp_rate": 0.13800904977375567
+    },
+    {
+      "pixel_threshold": 0.35,
+      "tile_threshold": 0.1,
+      "dice": 0.37903622992494973,
+      "precision": 0.39856490541422046,
+      "recall": 0.36133187886343565,
+      "negative_fp_tiles": 98,
+      "negative_image_fp_rate": 0.11085972850678733
+    },
+    {
+      "pixel_threshold": 0.35,
+      "tile_threshold": 0.15,
+      "dice": 0.37761974941619125,
+      "precision": 0.4003698214917327,
+      "recall": 0.357316103459161,
+      "negative_fp_tiles": 75,
+      "negative_image_fp_rate": 0.08484162895927602
+    },
+    {
+      "pixel_threshold": 0.35,
+      "tile_threshold": 0.2,
+      "dice": 0.37728466732018656,
+      "precision": 0.4022331709126774,
+      "recall": 0.35525027670890225,
+      "negative_fp_tiles": 67,
+      "negative_image_fp_rate": 0.0757918552036199
+    },
+    {
+      "pixel_threshold": 0.35,
+      "tile_threshold": 0.25,
+      "dice": 0.37566596456449014,
+      "precision": 0.4036079043400427,
+      "recall": 0.35134238780802596,
+      "negative_fp_tiles": 60,
+      "negative_image_fp_rate": 0.06787330316742081
+    },
+    {
+      "pixel_threshold": 0.35,
+      "tile_threshold": 0.3,
+      "dice": 0.37540798176386275,
+      "precision": 0.40825285338015804,
+      "recall": 0.3474544778892605,
+      "negative_fp_tiles": 51,
+      "negative_image_fp_rate": 0.057692307692307696
+    },
+    {
+      "pixel_threshold": 0.35,
+      "tile_threshold": 0.4,
+      "dice": 0.36637373481443947,
+      "precision": 0.4127890379674565,
+      "recall": 0.3293415327075916,
+      "negative_fp_tiles": 38,
+      "negative_image_fp_rate": 0.042986425339366516
+    },
+    {
+      "pixel_threshold": 0.4,
+      "tile_threshold": 0.0,
+      "dice": 0.37859219184840764,
+      "precision": 0.4066669725612554,
+      "recall": 0.3541434410999628,
+      "negative_fp_tiles": 119,
+      "negative_image_fp_rate": 0.1346153846153846
+    },
+    {
+      "pixel_threshold": 0.4,
+      "tile_threshold": 0.05,
+      "dice": 0.37859623492624916,
+      "precision": 0.4066763025672792,
+      "recall": 0.3541434410999628,
+      "negative_fp_tiles": 119,
+      "negative_image_fp_rate": 0.1346153846153846
+    },
+    {
+      "pixel_threshold": 0.4,
+      "tile_threshold": 0.1,
+      "dice": 0.3791891128030764,
+      "precision": 0.40847214469902804,
+      "recall": 0.35382377738618975,
+      "negative_fp_tiles": 97,
+      "negative_image_fp_rate": 0.10972850678733032
+    },
+    {
+      "pixel_threshold": 0.4,
+      "tile_threshold": 0.15,
+      "dice": 0.3778367506203287,
+      "precision": 0.41025917117656974,
+      "recall": 0.3501636278634876,
+      "negative_fp_tiles": 74,
+      "negative_image_fp_rate": 0.083710407239819
+    },
+    {
+      "pixel_threshold": 0.4,
+      "tile_threshold": 0.2,
+      "dice": 0.37747306053151314,
+      "precision": 0.4120503231479862,
+      "recall": 0.3482496413772711,
+      "negative_fp_tiles": 66,
+      "negative_image_fp_rate": 0.0746606334841629
+    },
+    {
+      "pixel_threshold": 0.4,
+      "tile_threshold": 0.25,
+      "dice": 0.37580134141611354,
+      "precision": 0.4132707100237234,
+      "recall": 0.34456152127961387,
+      "negative_fp_tiles": 60,
+      "negative_image_fp_rate": 0.06787330316742081
+    },
+    {
+      "pixel_threshold": 0.4,
+      "tile_threshold": 0.3,
+      "dice": 0.3754657066086876,
+      "precision": 0.4178659247430861,
+      "recall": 0.34087739697837877,
+      "negative_fp_tiles": 51,
+      "negative_image_fp_rate": 0.057692307692307696
+    },
+    {
+      "pixel_threshold": 0.4,
+      "tile_threshold": 0.4,
+      "dice": 0.36616385015509856,
+      "precision": 0.4220766349875335,
+      "recall": 0.3233318548886571,
+      "negative_fp_tiles": 38,
+      "negative_image_fp_rate": 0.042986425339366516
+    },
+    {
+      "pixel_threshold": 0.45,
+      "tile_threshold": 0.0,
+      "dice": 0.3785070358681058,
+      "precision": 0.4163833327738588,
+      "recall": 0.3469470117436457,
+      "negative_fp_tiles": 114,
+      "negative_image_fp_rate": 0.12895927601809956
+    },
+    {
+      "pixel_threshold": 0.45,
+      "tile_threshold": 0.05,
+      "dice": 0.3785111609526861,
+      "precision": 0.41639331683643127,
+      "recall": 0.3469470117436457,
+      "negative_fp_tiles": 114,
+      "negative_image_fp_rate": 0.12895927601809956
+    },
+    {
+      "pixel_threshold": 0.45,
+      "tile_threshold": 0.1,
+      "dice": 0.3790498741786663,
+      "precision": 0.41807650978899336,
+      "recall": 0.34668728497620505,
+      "negative_fp_tiles": 94,
+      "negative_image_fp_rate": 0.10633484162895927
+    },
+    {
+      "pixel_threshold": 0.45,
+      "tile_threshold": 0.15,
+      "dice": 0.3778340964191748,
+      "precision": 0.4198976002501368,
+      "recall": 0.34343071089214144,
+      "negative_fp_tiles": 72,
+      "negative_image_fp_rate": 0.08144796380090498
+    },
+    {
+      "pixel_threshold": 0.45,
+      "tile_threshold": 0.2,
+      "dice": 0.3774421186696951,
+      "precision": 0.4216376691521679,
+      "recall": 0.3416326025021677,
+      "negative_fp_tiles": 64,
+      "negative_image_fp_rate": 0.07239819004524888
+    },
+    {
+      "pixel_threshold": 0.45,
+      "tile_threshold": 0.25,
+      "dice": 0.3757450634344511,
+      "precision": 0.42272304971978303,
+      "recall": 0.33816425120772947,
+      "negative_fp_tiles": 58,
+      "negative_image_fp_rate": 0.06561085972850679
+    },
+    {
+      "pixel_threshold": 0.45,
+      "tile_threshold": 0.3,
+      "dice": 0.3753585257421483,
+      "precision": 0.42730690937661026,
+      "recall": 0.33467192513475824,
+      "negative_fp_tiles": 49,
+      "negative_image_fp_rate": 0.05542986425339366
+    },
+    {
+      "pixel_threshold": 0.45,
+      "tile_threshold": 0.4,
+      "dice": 0.3658422106159262,
+      "precision": 0.4312214224888402,
+      "recall": 0.3176778029512952,
+      "negative_fp_tiles": 36,
+      "negative_image_fp_rate": 0.04072398190045249
+    },
+    {
+      "pixel_threshold": 0.5,
+      "tile_threshold": 0.0,
+      "dice": 0.37784020196991785,
+      "precision": 0.4256678600936381,
+      "recall": 0.3396746622553074,
+      "negative_fp_tiles": 112,
+      "negative_image_fp_rate": 0.12669683257918551
+    },
+    {
+      "pixel_threshold": 0.5,
+      "tile_threshold": 0.05,
+      "dice": 0.37784272110053,
+      "precision": 0.4256742546394127,
+      "recall": 0.3396746622553074,
+      "negative_fp_tiles": 112,
+      "negative_image_fp_rate": 0.12669683257918551
+    },
+    {
+      "pixel_threshold": 0.5,
+      "tile_threshold": 0.1,
+      "dice": 0.37833432787965693,
+      "precision": 0.4272402226770529,
+      "recall": 0.3394748724341992,
+      "negative_fp_tiles": 92,
+      "negative_image_fp_rate": 0.10407239819004525
+    },
+    {
+      "pixel_threshold": 0.5,
+      "tile_threshold": 0.15,
+      "dice": 0.377170804678525,
+      "precision": 0.4290277551353114,
+      "recall": 0.3364980040996871,
+      "negative_fp_tiles": 71,
+      "negative_image_fp_rate": 0.08031674208144797
+    },
+    {
+      "pixel_threshold": 0.5,
+      "tile_threshold": 0.2,
+      "dice": 0.37675829153749485,
+      "precision": 0.4306941888794087,
+      "recall": 0.3348277611952226,
+      "negative_fp_tiles": 63,
+      "negative_image_fp_rate": 0.07126696832579185
+    },
+    {
+      "pixel_threshold": 0.5,
+      "tile_threshold": 0.25,
+      "dice": 0.37506299335377746,
+      "precision": 0.4316597657144046,
+      "recall": 0.3315871702968477,
+      "negative_fp_tiles": 58,
+      "negative_image_fp_rate": 0.06561085972850679
+    },
+    {
+      "pixel_threshold": 0.5,
+      "tile_threshold": 0.3,
+      "dice": 0.3746280737354507,
+      "precision": 0.4362243272518743,
+      "recall": 0.32827465506287384,
+      "negative_fp_tiles": 49,
+      "negative_image_fp_rate": 0.05542986425339366
+    },
+    {
+      "pixel_threshold": 0.5,
+      "tile_threshold": 0.4,
+      "dice": 0.3648411360485208,
+      "precision": 0.4397227075466381,
+      "recall": 0.3117520368572262,
+      "negative_fp_tiles": 36,
+      "negative_image_fp_rate": 0.04072398190045249
+    },
+    {
+      "pixel_threshold": 0.55,
+      "tile_threshold": 0.0,
+      "dice": 0.3768311544793509,
+      "precision": 0.4348664610881723,
+      "recall": 0.3324622497133016,
+      "negative_fp_tiles": 109,
+      "negative_image_fp_rate": 0.12330316742081449
+    },
+    {
+      "pixel_threshold": 0.55,
+      "tile_threshold": 0.05,
+      "dice": 0.37683371453157904,
+      "precision": 0.43487327977755363,
+      "recall": 0.3324622497133016,
+      "negative_fp_tiles": 109,
+      "negative_image_fp_rate": 0.12330316742081449
+    },
+    {
+      "pixel_threshold": 0.55,
+      "tile_threshold": 0.1,
+      "dice": 0.37728625344752503,
+      "precision": 0.43629382111176973,
+      "recall": 0.3323383800242145,
+      "negative_fp_tiles": 91,
+      "negative_image_fp_rate": 0.10294117647058823
+    },
+    {
+      "pixel_threshold": 0.55,
+      "tile_threshold": 0.15,
+      "dice": 0.37610723381358113,
+      "precision": 0.43794934423618115,
+      "recall": 0.32956929310365496,
+      "negative_fp_tiles": 70,
+      "negative_image_fp_rate": 0.07918552036199095
+    },
+    {
+      "pixel_threshold": 0.55,
+      "tile_threshold": 0.2,
+      "dice": 0.3757204932418363,
+      "precision": 0.4395922126319847,
+      "recall": 0.32805488625965484,
+      "negative_fp_tiles": 63,
+      "negative_image_fp_rate": 0.07126696832579185
+    },
+    {
+      "pixel_threshold": 0.55,
+      "tile_threshold": 0.25,
+      "dice": 0.37403028589034354,
+      "precision": 0.4404713553089749,
+      "recall": 0.3250060935895438,
+      "negative_fp_tiles": 58,
+      "negative_image_fp_rate": 0.06561085972850679
+    },
+    {
+      "pixel_threshold": 0.55,
+      "tile_threshold": 0.3,
+      "dice": 0.3735713871659614,
+      "precision": 0.4450312686451727,
+      "recall": 0.3218853765838338,
+      "negative_fp_tiles": 49,
+      "negative_image_fp_rate": 0.05542986425339366
+    },
+    {
+      "pixel_threshold": 0.55,
+      "tile_threshold": 0.4,
+      "dice": 0.36367004286545473,
+      "precision": 0.44823266324009786,
+      "recall": 0.3059501404522442,
+      "negative_fp_tiles": 36,
+      "negative_image_fp_rate": 0.04072398190045249
+    },
+    {
+      "pixel_threshold": 0.6,
+      "tile_threshold": 0.0,
+      "dice": 0.37564250813016575,
+      "precision": 0.4446775956284153,
+      "recall": 0.3251619296500082,
+      "negative_fp_tiles": 106,
+      "negative_image_fp_rate": 0.11990950226244344
+    },
+    {
+      "pixel_threshold": 0.6,
+      "tile_threshold": 0.05,
+      "dice": 0.3756442421542673,
+      "precision": 0.44468245554596225,
+      "recall": 0.3251619296500082,
+      "negative_fp_tiles": 106,
+      "negative_image_fp_rate": 0.11990950226244344
+    },
+    {
+      "pixel_threshold": 0.6,
+      "tile_threshold": 0.1,
+      "dice": 0.37604380213232624,
+      "precision": 0.445984321035031,
+      "recall": 0.32506603053587624,
+      "negative_fp_tiles": 89,
+      "negative_image_fp_rate": 0.10067873303167421
+    },
+    {
+      "pixel_threshold": 0.6,
+      "tile_threshold": 0.15,
+      "dice": 0.3748838851112845,
+      "precision": 0.44755330061825943,
+      "recall": 0.3225167124185357,
+      "negative_fp_tiles": 70,
+      "negative_image_fp_rate": 0.07918552036199095
+    },
+    {
+      "pixel_threshold": 0.6,
+      "tile_threshold": 0.2,
+      "dice": 0.3744868048856641,
+      "precision": 0.4491618737808184,
+      "recall": 0.3211022004850897,
+      "negative_fp_tiles": 63,
+      "negative_image_fp_rate": 0.07126696832579185
+    },
+    {
+      "pixel_threshold": 0.6,
+      "tile_threshold": 0.25,
+      "dice": 0.37283351977271556,
+      "precision": 0.44993024293533207,
+      "recall": 0.31829315560030846,
+      "negative_fp_tiles": 58,
+      "negative_image_fp_rate": 0.06561085972850679
+    },
+    {
+      "pixel_threshold": 0.6,
+      "tile_threshold": 0.3,
+      "dice": 0.37234351226071266,
+      "precision": 0.4544779213599613,
+      "recall": 0.31535224943359585,
+      "negative_fp_tiles": 49,
+      "negative_image_fp_rate": 0.05542986425339366
+    },
+    {
+      "pixel_threshold": 0.6,
+      "tile_threshold": 0.4,
+      "dice": 0.36234507123827175,
+      "precision": 0.4574368910742684,
+      "recall": 0.29998441639395357,
+      "negative_fp_tiles": 36,
+      "negative_image_fp_rate": 0.04072398190045249
+    }
+  ]
+}

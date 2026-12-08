@@ -1,0 +1,1391 @@
+{
+  "protocol": "paired-cascade-latency-v1",
+  "timing_scope": "Local PNG read/decode, CPU tensor construction, H2D/preprocess, Stage-1, routing, selected Stage-2, mask transfer to CPU, and Python orchestration",
+  "excluded": "Network acquisition, annotation I/O, scoring, model loading, and process startup",
+  "timing_method": "CUDA-synchronized wall clock with alternating mode order per frame and repeat",
+  "ranker_checkpoint": "outputs\\runs\\cross_camera_ranker_v10_oof\\last_ema.pt",
+  "segmenter_checkpoint": "outputs\\runs\\stage2_crack_hybrid_v4_oof\\last_ema.pt",
+  "segmenter_arch": "crack_hybrid",
+  "operating_point": {
+    "prob_threshold": 0.3,
+    "gap_threshold": 5.0,
+    "gap_mode": "first",
+    "max_cameras": 6
+  },
+  "batch_size": 6,
+  "warmup": 1,
+  "repeats": 1,
+  "stage_labels": {
+    "decode": "Local PNG read/decode and CPU tensor construction",
+    "h2d_preprocess": "CPU to GPU transfer, float conversion, and normalization",
+    "stage1": "12-camera Stage-1 inference",
+    "route": "Ranking/probability transfer to CPU and camera selection",
+    "stage2": "Selected-camera Stage-2 inference",
+    "mask_to_cpu": "Predicted mask transfer to CPU",
+    "other": "Remaining Python orchestration overhead"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "cpu_threads": 16,
+    "cudnn_benchmark": false,
+    "tf32_matmul": true,
+    "tf32_cudnn": true
+  },
+  "splits": {
+    "val": {
+      "frames": 25,
+      "modes": {
+        "cascade": {
+          "detections": 25,
+          "mean_selected_cameras": 1.64,
+          "stages": {
+            "decode": {
+              "mean_ms": 62.539987998316064,
+              "p50_ms": 63.51959999301471,
+              "p95_ms": 69.09453999833202,
+              "min_ms": 50.07719999412075,
+              "max_ms": 77.34099999652244
+            },
+            "h2d_preprocess": {
+              "mean_ms": 1.8775959953200072,
+              "p50_ms": 1.9250999903306365,
+              "p95_ms": 2.380519994767382,
+              "min_ms": 1.4680000022053719,
+              "max_ms": 2.522900002077222
+            },
+            "stage1": {
+              "mean_ms": 17.188031998230144,
+              "p50_ms": 17.218799999682233,
+              "p95_ms": 20.698799996171147,
+              "min_ms": 14.95379998232238,
+              "max_ms": 20.866300008492544
+            },
+            "route": {
+              "mean_ms": 0.4711079993285239,
+              "p50_ms": 0.45300001511350274,
+              "p95_ms": 0.5636199843138456,
+              "min_ms": 0.3960999893024564,
+              "max_ms": 0.7214999932330102
+            },
+            "stage2": {
+              "mean_ms": 12.531788002233952,
+              "p50_ms": 14.710500021465123,
+              "p95_ms": 21.664340008283027,
+              "min_ms": 0.001100008375942707,
+              "max_ms": 22.445400012657046
+            },
+            "mask_to_cpu": {
+              "mean_ms": 0.11928800027817488,
+              "p50_ms": 0.11169997742399573,
+              "p95_ms": 0.26382000651210546,
+              "min_ms": 0.0,
+              "max_ms": 0.302100001135841
+            },
+            "other": {
+              "mean_ms": 0.005776006728410721,
+              "p50_ms": 0.005700014298781753,
+              "p95_ms": 0.0071800255682319385,
+              "min_ms": 0.0046000059228390455,
+              "max_ms": 0.008200004231184721
+            },
+            "total": {
+              "mean_ms": 94.73357600043528,
+              "p50_ms": 96.70769999502227,
+              "p95_ms": 105.85951999528332,
+              "min_ms": 78.11689999653026,
+              "max_ms": 106.91859998041764
+            }
+          },
+          "mean_total_fps": 10.555919476695415,
+          "per_repeat_mean_total_ms": [
+            94.73357600043528
+          ],
+          "timing_samples": [
+            {
+              "group": "TB_Camera3_000211",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                4,
+                9
+              ],
+              "stages": {
+                "decode": 64.68599999789149,
+                "h2d_preprocess": 1.8668999837245792,
+                "stage1": 15.288499998860061,
+                "route": 0.4287000047042966,
+                "stage2": 14.717200014274567,
+                "mask_to_cpu": 0.13880000915378332,
+                "other": 0.005799985956400633
+              },
+              "total_ms": 97.13189999456517
+            },
+            {
+              "group": "TB_Camera3_000275",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [],
+              "stages": {
+                "decode": 63.97709998418577,
+                "h2d_preprocess": 2.0637999987229705,
+                "stage1": 15.265399997588247,
+                "route": 0.4710000066552311,
+                "stage2": 0.001500011421740055,
+                "mask_to_cpu": 0.0,
+                "other": 0.0046000059228390455
+              },
+              "total_ms": 81.7834000044968
+            },
+            {
+              "group": "TB_Camera3_001236",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                1
+              ],
+              "stages": {
+                "decode": 63.688900001579896,
+                "h2d_preprocess": 2.522900002077222,
+                "stage1": 16.631799982860684,
+                "route": 0.4552000027615577,
+                "stage2": 19.91850000922568,
+                "mask_to_cpu": 0.10689999908208847,
+                "other": 0.006400019628927112
+              },
+              "total_ms": 103.33060001721606
+            },
+            {
+              "group": "TB_Camera3_001738",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                8,
+                9
+              ],
+              "stages": {
+                "decode": 61.53589999303222,
+                "h2d_preprocess": 1.9968999840784818,
+                "stage1": 15.018100006273016,
+                "route": 0.4302999877836555,
+                "stage2": 14.974999998230487,
+                "mask_to_cpu": 0.13699999544769526,
+                "other": 0.005500041879713535
+              },
+              "total_ms": 94.09870000672527
+            },
+            {
+              "group": "TB_Camera4_000035",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                7
+              ],
+              "stages": {
+                "decode": 60.35799998790026,
+                "h2d_preprocess": 1.5225000097416341,
+                "stage1": 15.05899999756366,
+                "route": 0.42479997500777245,
+                "stage2": 22.100800008047372,
+                "mask_to_cpu": 0.2564000023994595,
+                "other": 0.0047000066842883825
+              },
+              "total_ms": 99.72619998734444
+            },
+            {
+              "group": "TB_Camera4_000337",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                0
+              ],
+              "stages": {
+                "decode": 63.97430002107285,
+                "h2d_preprocess": 1.7356999742332846,
+                "stage1": 15.14210001914762,
+                "route": 0.4618000239133835,
+                "stage2": 12.131900002714247,
+                "mask_to_cpu": 0.09830002090893686,
+                "other": 0.005699926987290382
+              },
+              "total_ms": 93.54979998897761
+            },
+            {
+              "group": "TB_Camera4_000662",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                1,
+                2,
+                3
+              ],
+              "stages": {
+                "decode": 52.13450000155717,
+                "h2d_preprocess": 1.9250999903306365,
+                "stage1": 14.95379998232238,
+                "route": 0.4972000024281442,
+                "stage2": 17.084799997974187,
+                "mask_to_cpu": 0.26030000299215317,
+                "other": 0.007300026481971145
+              },
+              "total_ms": 86.86300000408664
+            },
+            {
+              "group": "TB_Camera5_000766",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                5
+              ],
+              "stages": {
+                "decode": 67.02270000823773,
+                "h2d_preprocess": 2.0065999997314066,
+                "stage1": 15.386799990665168,
+                "route": 0.47900000936351717,
+                "stage2": 12.181199999758974,
+                "mask_to_cpu": 0.09560000034980476,
+                "other": 0.0046000059228390455
+              },
+              "total_ms": 97.17650001402944
+            },
+            {
+              "group": "TB_Camera5_000850",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                9
+              ],
+              "stages": {
+                "decode": 63.35499999113381,
+                "h2d_preprocess": 2.0226000051479787,
+                "stage1": 20.866300008492544,
+                "route": 0.4507999983616173,
+                "stage2": 16.750099981436506,
+                "mask_to_cpu": 0.09010001667775214,
+                "other": 0.006699992809444666
+              },
+              "total_ms": 103.54159999405965
+            },
+            {
+              "group": "TB_Camera5_001143",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                8,
+                9,
+                10
+              ],
+              "stages": {
+                "decode": 64.75940000382252,
+                "h2d_preprocess": 1.966199983144179,
+                "stage1": 15.114700014237314,
+                "route": 0.40929997339844704,
+                "stage2": 15.545300004305318,
+                "mask_to_cpu": 0.26470000739209354,
+                "other": 0.005500012775883079
+              },
+              "total_ms": 98.06509999907576
+            },
+            {
+              "group": "TB_Camera6_000020",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                7
+              ],
+              "stages": {
+                "decode": 50.07719999412075,
+                "h2d_preprocess": 2.136199997039512,
+                "stage1": 20.12189998640679,
+                "route": 0.529499986441806,
+                "stage2": 14.061699999729171,
+                "mask_to_cpu": 0.1128000149037689,
+                "other": 0.005700014298781753
+              },
+              "total_ms": 87.04499999294057
+            },
+            {
+              "group": "TB_Camera6_001639",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [],
+              "stages": {
+                "decode": 66.6200999985449,
+                "h2d_preprocess": 2.4415999941993505,
+                "stage1": 15.628399996785447,
+                "route": 0.3960999893024564,
+                "stage2": 0.001100008375942707,
+                "mask_to_cpu": 0.0,
+                "other": 0.004600035026669502
+              },
+              "total_ms": 85.09190002223477
+            },
+            {
+              "group": "TB_Camera6_001966",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                3
+              ],
+              "stages": {
+                "decode": 64.44069999270141,
+                "h2d_preprocess": 1.813899987610057,
+                "stage1": 20.729899988509715,
+                "route": 0.4554000042844564,
+                "stage2": 12.699200015049428,
+                "mask_to_cpu": 0.09009998757392168,
+                "other": 0.005500012775883079
+              },
+              "total_ms": 100.23469998850487
+            },
+            {
+              "group": "TB_Camera7_000298",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                6,
+                7
+              ],
+              "stages": {
+                "decode": 62.37379999947734,
+                "h2d_preprocess": 2.0443999965209514,
+                "stage1": 20.574400026816875,
+                "route": 0.40630000876262784,
+                "stage2": 15.287699992768466,
+                "mask_to_cpu": 0.14910000027157366,
+                "other": 0.00589998671784997
+              },
+              "total_ms": 100.84160001133569
+            },
+            {
+              "group": "TB_Camera7_000673",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                0,
+                6,
+                10
+              ],
+              "stages": {
+                "decode": 64.35319999582134,
+                "h2d_preprocess": 1.4680000022053719,
+                "stage1": 17.783099989173934,
+                "route": 0.44239999260753393,
+                "stage2": 17.282700020587072,
+                "mask_to_cpu": 0.16599998343735933,
+                "other": 0.00580001506023109
+              },
+              "total_ms": 101.50119999889284
+            },
+            {
+              "group": "TB_Camera7_001095",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                10
+              ],
+              "stages": {
+                "decode": 63.51959999301471,
+                "h2d_preprocess": 1.606599980732426,
+                "stage1": 17.5335000094492,
+                "route": 0.450999999884516,
+                "stage2": 12.416999990819022,
+                "mask_to_cpu": 0.09220000356435776,
+                "other": 0.005400012014433742
+              },
+              "total_ms": 95.62529998947866
+            },
+            {
+              "group": "TB_Camera7_001128",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                9,
+                10
+              ],
+              "stages": {
+                "decode": 59.32450000545941,
+                "h2d_preprocess": 1.4875000051688403,
+                "stage1": 17.018599988659844,
+                "route": 0.4492000152822584,
+                "stage2": 14.471300004515797,
+                "mask_to_cpu": 0.11169997742399573,
+                "other": 0.0050000089686363935
+              },
+              "total_ms": 92.86780000547878
+            },
+            {
+              "group": "TB_Camera8_000369",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                6
+              ],
+              "stages": {
+                "decode": 52.230200002668425,
+                "h2d_preprocess": 1.568300009239465,
+                "stage1": 17.574500001501292,
+                "route": 0.5496999947354198,
+                "stage2": 12.39209997584112,
+                "mask_to_cpu": 0.08600001456215978,
+                "other": 0.006700021913275123
+              },
+              "total_ms": 84.40750002046116
+            },
+            {
+              "group": "TB_Camera9_000074",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                11
+              ],
+              "stages": {
+                "decode": 69.61249999585561,
+                "h2d_preprocess": 2.0389000128488988,
+                "stage1": 19.84599998104386,
+                "route": 0.5670999817084521,
+                "stage2": 14.710500021465123,
+                "mask_to_cpu": 0.13539998326450586,
+                "other": 0.008200004231184721
+              },
+              "total_ms": 106.91859998041764
+            },
+            {
+              "group": "TB_Camera9_000356",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [],
+              "stages": {
+                "decode": 77.34099999652244,
+                "h2d_preprocess": 1.7207999771926552,
+                "stage1": 17.072799993911758,
+                "route": 0.5238000012468547,
+                "stage2": 0.0020999868866056204,
+                "mask_to_cpu": 0.0,
+                "other": 0.006200047209858894
+              },
+              "total_ms": 96.66670000297017
+            },
+            {
+              "group": "TB_Camera9_000398",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                2,
+                3
+              ],
+              "stages": {
+                "decode": 62.84480000613257,
+                "h2d_preprocess": 1.5937999996822327,
+                "stage1": 17.271999997319654,
+                "route": 0.4230999911669642,
+                "stage2": 15.099700016435236,
+                "mask_to_cpu": 0.12469998910091817,
+                "other": 0.0048000074457377195
+              },
+              "total_ms": 97.36290000728332
+            },
+            {
+              "group": "TB_Camera9_000409",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                3,
+                6,
+                7,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 63.73910000547767,
+                "h2d_preprocess": 2.0284999918658286,
+                "stage1": 17.464799981098622,
+                "route": 0.45300001511350274,
+                "stage2": 22.445400012657046,
+                "mask_to_cpu": 0.302100001135841,
+                "other": 0.006099988240748644
+              },
+              "total_ms": 106.43899999558926
+            },
+            {
+              "group": "TB_Camera9_001327",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [
+                8,
+                9,
+                10
+              ],
+              "stages": {
+                "decode": 59.81089998385869,
+                "h2d_preprocess": 2.032299991697073,
+                "stage1": 17.218799999682233,
+                "route": 0.46320000546984375,
+                "stage2": 17.012500000419095,
+                "mask_to_cpu": 0.16399999731220305,
+                "other": 0.006000016583129764
+              },
+              "total_ms": 96.70769999502227
+            },
+            {
+              "group": "TB_Camera9_001402",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [],
+              "stages": {
+                "decode": 63.39159997878596,
+                "h2d_preprocess": 1.6103000089060515,
+                "stage1": 17.51239999430254,
+                "route": 0.7214999932330102,
+                "stage2": 0.0034999975468963385,
+                "mask_to_cpu": 0.0,
+                "other": 0.006500020390376449
+              },
+              "total_ms": 83.24579999316484
+            },
+            {
+              "group": "TB_Camera9_001644",
+              "repeat": 1,
+              "mode": "cascade",
+              "selected_cameras": [],
+              "stages": {
+                "decode": 58.328700019046664,
+                "h2d_preprocess": 1.7195999971590936,
+                "stage1": 17.623200023081154,
+                "route": 0.43830001959577203,
+                "stage2": 0.0018999853637069464,
+                "mask_to_cpu": 0.0,
+                "other": 0.005199952283874154
+              },
+              "total_ms": 78.11689999653026
+            }
+          ]
+        },
+        "full": {
+          "detections": 25,
+          "mean_selected_cameras": 12.0,
+          "stages": {
+            "decode": {
+              "mean_ms": 62.66035999520682,
+              "p50_ms": 63.62449997686781,
+              "p95_ms": 72.01746000209822,
+              "min_ms": 51.154799992218614,
+              "max_ms": 74.3889000150375
+            },
+            "h2d_preprocess": {
+              "mean_ms": 2.046316001797095,
+              "p50_ms": 1.9697999814525247,
+              "p95_ms": 2.4655599903780963,
+              "min_ms": 1.5221000066958368,
+              "max_ms": 4.870900011155754
+            },
+            "stage1": {
+              "mean_ms": 0.0,
+              "p50_ms": 0.0,
+              "p95_ms": 0.0,
+              "min_ms": 0.0,
+              "max_ms": 0.0
+            },
+            "route": {
+              "mean_ms": 0.0,
+              "p50_ms": 0.0,
+              "p95_ms": 0.0,
+              "min_ms": 0.0,
+              "max_ms": 0.0
+            },
+            "stage2": {
+              "mean_ms": 59.26949199172668,
+              "p50_ms": 60.7705999573227,
+              "p95_ms": 64.43878001882695,
+              "min_ms": 48.65399998379871,
+              "max_ms": 64.67349999002181
+            },
+            "mask_to_cpu": {
+              "mean_ms": 0.6473440083209425,
+              "p50_ms": 0.660700025036931,
+              "p95_ms": 0.7304200087673962,
+              "min_ms": 0.5298999894876033,
+              "max_ms": 0.7679999689571559
+            },
+            "other": {
+              "mean_ms": 0.008776000468060374,
+              "p50_ms": 0.008399976650252938,
+              "p95_ms": 0.011879985686391592,
+              "min_ms": 0.006699963705614209,
+              "max_ms": 0.012499978765845299
+            },
+            "total": {
+              "mean_ms": 124.6322879975196,
+              "p50_ms": 124.6642000041902,
+              "p95_ms": 133.3309400069993,
+              "min_ms": 114.63019999791868,
+              "max_ms": 139.65789999929257
+            }
+          },
+          "mean_total_fps": 8.023603001012882,
+          "per_repeat_mean_total_ms": [
+            124.6322879975196
+          ],
+          "timing_samples": [
+            {
+              "group": "TB_Camera3_000211",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 64.06289999722503,
+                "h2d_preprocess": 1.9273999787401408,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 49.72959999577142,
+                "mask_to_cpu": 0.6713000184390694,
+                "other": 0.008400005754083395
+              },
+              "total_ms": 116.39959999592975
+            },
+            {
+              "group": "TB_Camera3_000275",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 63.459500001044944,
+                "h2d_preprocess": 1.9159000075887889,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 49.67319994466379,
+                "mask_to_cpu": 0.6891000375617296,
+                "other": 0.008400005754083395
+              },
+              "total_ms": 115.74609999661334
+            },
+            {
+              "group": "TB_Camera3_001236",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 65.01809999463148,
+                "h2d_preprocess": 2.040299994405359,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 49.81049997149967,
+                "mask_to_cpu": 0.6950000242795795,
+                "other": 0.007800001185387373
+              },
+              "total_ms": 117.57169998600148
+            },
+            {
+              "group": "TB_Camera3_001738",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 59.44959999760613,
+                "h2d_preprocess": 4.870900011155754,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 59.03459998080507,
+                "mask_to_cpu": 0.7002000056672841,
+                "other": 0.012499978765845299
+              },
+              "total_ms": 124.06779997400008
+            },
+            {
+              "group": "TB_Camera4_000035",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 67.49879999551922,
+                "h2d_preprocess": 2.3662000021431595,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 63.219099974958226,
+                "mask_to_cpu": 0.5945000157225877,
+                "other": 0.010300020221620798
+              },
+              "total_ms": 133.68890000856481
+            },
+            {
+              "group": "TB_Camera4_000337",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 57.49539998942055,
+                "h2d_preprocess": 1.9911999988835305,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 61.72210001386702,
+                "mask_to_cpu": 0.694099988322705,
+                "other": 0.007599999662488699
+              },
+              "total_ms": 121.9103999901563
+            },
+            {
+              "group": "TB_Camera4_000662",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 64.83119999757037,
+                "h2d_preprocess": 2.1109000081196427,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 60.29830002808012,
+                "mask_to_cpu": 0.7679999689571559,
+                "other": 0.011899974197149277
+              },
+              "total_ms": 128.02029997692443
+            },
+            {
+              "group": "TB_Camera5_000766",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 65.88820001343265,
+                "h2d_preprocess": 1.9697999814525247,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 61.70449999626726,
+                "mask_to_cpu": 0.7143000257201493,
+                "other": 0.007399998139590025
+              },
+              "total_ms": 130.28420001501217
+            },
+            {
+              "group": "TB_Camera5_000850",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 65.08959998609498,
+                "h2d_preprocess": 2.0435999904293567,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 63.71170000056736,
+                "mask_to_cpu": 0.6348000024445355,
+                "other": 0.007100024959072471
+              },
+              "total_ms": 131.4868000044953
+            },
+            {
+              "group": "TB_Camera5_001143",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 64.3807000014931,
+                "h2d_preprocess": 1.932500017574057,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 48.65399998379871,
+                "mask_to_cpu": 0.660700025036931,
+                "other": 0.006699963705614209
+              },
+              "total_ms": 115.63459999160841
+            },
+            {
+              "group": "TB_Camera6_000020",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 51.154799992218614,
+                "h2d_preprocess": 2.0102999988012016,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 62.081500014755875,
+                "mask_to_cpu": 0.6452999950852245,
+                "other": 0.007599999662488699
+              },
+              "total_ms": 115.8995000005234
+            },
+            {
+              "group": "TB_Camera6_001639",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 58.45179999596439,
+                "h2d_preprocess": 1.9779999856837094,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 53.46410002675839,
+                "mask_to_cpu": 0.7252999930642545,
+                "other": 0.0109999964479357
+              },
+              "total_ms": 114.63019999791868
+            },
+            {
+              "group": "TB_Camera6_001966",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 64.84780000755563,
+                "h2d_preprocess": 1.685100025497377,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 64.20409999554977,
+                "mask_to_cpu": 0.6836999964434654,
+                "other": 0.00799997360445559
+              },
+              "total_ms": 131.4286999986507
+            },
+            {
+              "group": "TB_Camera7_000298",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 62.64849999570288,
+                "h2d_preprocess": 2.1355999924708158,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 64.49140002951026,
+                "mask_to_cpu": 0.7080999785102904,
+                "other": 0.008300004992634058
+              },
+              "total_ms": 129.99190000118688
+            },
+            {
+              "group": "TB_Camera7_000673",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 66.05319998925552,
+                "h2d_preprocess": 1.9620999810285866,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 62.64340001507662,
+                "mask_to_cpu": 0.5617999995592982,
+                "other": 0.007399998139590025
+              },
+              "total_ms": 131.22789998305961
+            },
+            {
+              "group": "TB_Camera7_001095",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 60.30169999576174,
+                "h2d_preprocess": 1.5221000066958368,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 62.01739999232814,
+                "mask_to_cpu": 0.5552000075113028,
+                "other": 0.008600007276982069
+              },
+              "total_ms": 124.405000009574
+            },
+            {
+              "group": "TB_Camera7_001128",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 59.26099998760037,
+                "h2d_preprocess": 1.5531000099144876,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 58.66390001028776,
+                "mask_to_cpu": 0.5298999894876033,
+                "other": 0.008100003469735384
+              },
+              "total_ms": 120.01600000075996
+            },
+            {
+              "group": "TB_Camera8_000369",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 67.99449998652562,
+                "h2d_preprocess": 2.490399987436831,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 60.747899988200516,
+                "mask_to_cpu": 0.6545000069309026,
+                "other": 0.011800031643360853
+              },
+              "total_ms": 131.89910000073723
+            },
+            {
+              "group": "TB_Camera9_000074",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 73.02320000599138,
+                "h2d_preprocess": 1.733200013404712,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 64.2282999760937,
+                "mask_to_cpu": 0.6624000088777393,
+                "other": 0.010799994925037026
+              },
+              "total_ms": 139.65789999929257
+            },
+            {
+              "group": "TB_Camera9_000356",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 74.3889000150375,
+                "h2d_preprocess": 1.6957000188995153,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 55.00599995139055,
+                "mask_to_cpu": 0.5729000258725137,
+                "other": 0.008800008799880743
+              },
+              "total_ms": 131.67230001999997
+            },
+            {
+              "group": "TB_Camera9_000398",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 61.760099983075634,
+                "h2d_preprocess": 1.5743999974802136,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 60.7705999573227,
+                "mask_to_cpu": 0.551700039068237,
+                "other": 0.007400027243420482
+              },
+              "total_ms": 124.6642000041902
+            },
+            {
+              "group": "TB_Camera9_000409",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 63.62449997686781,
+                "h2d_preprocess": 2.02240000362508,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 60.299200005829334,
+                "mask_to_cpu": 0.7317000126931816,
+                "other": 0.007099995855242014
+              },
+              "total_ms": 126.68489999487065
+            },
+            {
+              "group": "TB_Camera9_001327",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 58.42889999621548,
+                "h2d_preprocess": 2.0136000239290297,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 64.67349999002181,
+                "mask_to_cpu": 0.6316000071819872,
+                "other": 0.008399976650252938
+              },
+              "total_ms": 125.75599999399856
+            },
+            {
+              "group": "TB_Camera9_001402",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 51.68699999921955,
+                "h2d_preprocess": 1.6975000035017729,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 62.275299977045506,
+                "mask_to_cpu": 0.5921000265516341,
+                "other": 0.009599985787644982
+              },
+              "total_ms": 116.26149999210611
+            },
+            {
+              "group": "TB_Camera9_001644",
+              "repeat": 1,
+              "mode": "full",
+              "selected_cameras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "stages": {
+                "decode": 55.709099979139864,
+                "h2d_preprocess": 1.9157000060658902,
+                "stage1": 0.0,
+                "route": 0.0,
+                "stage2": 58.613099972717464,
+                "mask_to_cpu": 0.5554000090342015,
+                "other": 0.008400034857913852
+              },
+              "total_ms": 116.80170000181533
+            }
+          ]
+        }
+      },
+      "comparison": {
+        "mean_delta_ms_cascade_minus_full": {
+          "decode": -0.12037199689075351,
+          "h2d_preprocess": -0.16872000647708774,
+          "stage1": 17.188031998230144,
+          "route": 0.4711079993285239,
+          "stage2": -46.73770398949273,
+          "mask_to_cpu": -0.5280560080427676,
+          "other": -0.0029999937396496534,
+          "total": -29.89871199708432
+        },
+        "mean_saving_pct": {
+          "decode": 0.1921023066256902,
+          "h2d_preprocess": 8.245061189421191,
+          "stage1": null,
+          "route": null,
+          "stage2": 78.85625879165079,
+          "mask_to_cpu": 81.57270342432307,
+          "other": 34.184065401636154,
+          "total": 23.989539530622558
+        },
+        "total_speedup_full_over_cascade": 1.3156083962981293,
+        "stage2_speedup_full_over_cascade": 4.72953196951314,
+        "selected_camera_reduction": 10.36
+      }
+    }
+  }
+}

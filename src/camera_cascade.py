@@ -166,6 +166,10 @@ def segment_cameras(images, ranker, segmenter, *, topk=None, threshold=None,
     masks = {}
     for start in range(0, len(selected), batch_size):
         indices = selected[start:start + batch_size]
-        predictions = (segmenter(images[indices])[:, 0].sigmoid() >= 0.5).cpu()
+        batch = images[indices]
+        if hasattr(segmenter, 'predict_masks'):
+            predictions = segmenter.predict_masks(batch).cpu()
+        else:
+            predictions = (segmenter(batch)[:, 0].sigmoid() >= 0.5).cpu()
         masks.update((ORDER[index], mask) for index, mask in zip(indices, predictions, strict=True))
     return masks

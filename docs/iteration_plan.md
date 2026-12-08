@@ -16,6 +16,7 @@
 - [x] 完成FP32 CPU导出检查、历史主机单块/级联基准，以及FP16若干失败尝试；只记为已完成实验，不记为部署验收通过。
 - [x] 独立加载eager/JIT进行CPU/CUDA多输入复验；确认CUDA严格一致性尚未通过，修正默认基线和过度归因。
 - [x] 完成两轮一级空间证据训练、停止策略校准及独立隧道 A/C 的 100 帧级联评估。
+- [x] 完成 `v10_oof` 双头解耦 + 5 折 OOF 一级动态选路，以及基于数据集实测特征设计的第二层 `CrackHybridUNet`（`2.03M` 参数，`v4_oof` 独立 Val Dice `59.54%`，挂接 `v10_oof` 验证级联 Dice `62.74%`，TorchScript `bs=1/2/6` 差值 `0.0`）。详情见 [Stage-2 技术报告](stage2_crack_hybrid_technical_report.md)。
 
 ## 下一阶段顺序与完成标准
 

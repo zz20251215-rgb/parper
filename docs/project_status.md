@@ -1,6 +1,6 @@
 # 项目状态与证据
 
-> 2026-11-30 更新。当前输入契约为每帧读取 12 张同步相机原图，一级动态选择相机，二级按相机返回掩膜。下文保留历史离线拼接评估的记录。[当前相机级联结果](camera_cascade_results.md)
+> 2026-12-06 更新。已完成基于 `exp/stage1-v10` 的轻量高性能第二层 `CrackHybridUNet` 研发与验证，参见 [Stage-1 `v10_oof` 技术报告](cross_camera_v10_technical_report.md) 与 [Stage-2 `CrackHybridUNet` 技术报告](stage2_crack_hybrid_technical_report.md)。下文保留早期离线拼接评估的历史基准记录。[当前相机级联结果](camera_cascade_results.md)
 
 核对日期：2026-11-17。本文描述当前状态；结构与训练细节见[技术路线](segmentation_roadmap.md)，历史尝试见[实验记录](experiment_log.md)，后续任务见[迭代计划](iteration_plan.md)。
 

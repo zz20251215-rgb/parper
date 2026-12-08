@@ -1,0 +1,3362 @@
+{
+  "checkpoint": "outputs\\runs\\cross_camera_ranker_v11_shufflenet_x1_0_oof\\last_ema.pt",
+  "operating_point": {
+    "prob_threshold": 0.03,
+    "gap_threshold": 5.0,
+    "gap_mode": "first",
+    "max_cameras": 6,
+    "mean_cameras": 2.9555555555555557,
+    "candidate_coverage": 0.7845986022704116,
+    "missed_positive_frames": 2,
+    "positive_frames": 82,
+    "worst_positive_coverage": 0.0,
+    "zero_camera_frames": 0,
+    "negative_frames": 8,
+    "negative_triggered_frames": 8,
+    "negative_triggered_cameras": 23
+  },
+  "gap_operating_point": {
+    "prob_threshold": 0.03,
+    "gap_threshold": 5.0,
+    "gap_mode": "first",
+    "max_cameras": 6,
+    "mean_cameras": 2.9555555555555557,
+    "candidate_coverage": 0.7845986022704116,
+    "missed_positive_frames": 2,
+    "positive_frames": 82,
+    "worst_positive_coverage": 0.0,
+    "zero_camera_frames": 0,
+    "negative_frames": 8,
+    "negative_triggered_frames": 8,
+    "negative_triggered_cameras": 23
+  },
+  "legacy_threshold": null,
+  "val": {
+    "top6": {
+      "mean_cameras": 6.0,
+      "candidate_coverage": 0.8508503846862843,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.3934333550771907,
+      "zero_camera_frames": 0,
+      "negative_frames": 5,
+      "negative_triggered_frames": 5,
+      "negative_triggered_cameras": 30,
+      "recall": 0.507941127960338,
+      "dice": 0.4650939666774751,
+      "negative_fp_frames": 5,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "E",
+            "L",
+            "N",
+            "F",
+            "M",
+            "I"
+          ],
+          "covered": 5054,
+          "crack_pixels": 5054,
+          "tp": 2533,
+          "fp": 1991
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [
+            "E",
+            "I",
+            "B",
+            "D",
+            "M",
+            "C"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 455
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "B",
+            "I",
+            "F",
+            "D",
+            "E",
+            "G"
+          ],
+          "covered": 2507,
+          "crack_pixels": 2507,
+          "tp": 1371,
+          "fp": 2618
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "L",
+            "I",
+            "G",
+            "F",
+            "D",
+            "C"
+          ],
+          "covered": 2708,
+          "crack_pixels": 3047,
+          "tp": 968,
+          "fp": 1302
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "B",
+            "C",
+            "A",
+            "H",
+            "F",
+            "G"
+          ],
+          "covered": 43403,
+          "crack_pixels": 44432,
+          "tp": 27439,
+          "fp": 11126
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "A",
+            "C",
+            "G",
+            "D",
+            "M",
+            "B"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 1658
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "L",
+            "I",
+            "C",
+            "E",
+            "M",
+            "A"
+          ],
+          "covered": 9047,
+          "crack_pixels": 22995,
+          "tp": 5922,
+          "fp": 1276
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "F",
+            "G",
+            "C",
+            "B",
+            "M",
+            "D"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1523
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "L",
+            "B",
+            "D",
+            "C",
+            "M",
+            "A"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 432
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [
+            "M",
+            "L",
+            "B",
+            "G",
+            "C",
+            "D"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 673
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "F",
+            "G",
+            "H",
+            "A",
+            "E",
+            "I"
+          ],
+          "covered": 2723,
+          "crack_pixels": 2723,
+          "tp": 1334,
+          "fp": 2359
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "I",
+            "E",
+            "D",
+            "H",
+            "B",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 1903
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "D",
+            "M",
+            "N",
+            "G",
+            "B",
+            "A"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 1903
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "H",
+            "G",
+            "C",
+            "L",
+            "D",
+            "B"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 2580
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "G",
+            "M",
+            "L",
+            "F",
+            "B"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 1402
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "M",
+            "G",
+            "D",
+            "B",
+            "A",
+            "C"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 890
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "M",
+            "L",
+            "F",
+            "N",
+            "B",
+            "C"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 1017
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "G",
+            "F",
+            "M",
+            "H",
+            "D",
+            "A"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 902
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "N",
+            "L",
+            "A",
+            "E",
+            "D",
+            "I"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 2530
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [
+            "D",
+            "C",
+            "B",
+            "N",
+            "A",
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 403
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "C",
+            "L",
+            "B",
+            "E",
+            "D",
+            "I"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 22192
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "H",
+            "M",
+            "D",
+            "N",
+            "I",
+            "B"
+          ],
+          "covered": 2254,
+          "crack_pixels": 2311,
+          "tp": 1080,
+          "fp": 2499
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "L",
+            "I",
+            "N",
+            "M",
+            "A",
+            "D"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 3313
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [
+            "F",
+            "L",
+            "B",
+            "H",
+            "N",
+            "D"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 388
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [
+            "B",
+            "H",
+            "A",
+            "E",
+            "C",
+            "D"
+          ],
+          "covered": 1857,
+          "crack_pixels": 1857,
+          "tp": 715,
+          "fp": 2373
+        }
+      ]
+    },
+    "top4": {
+      "mean_cameras": 4.0,
+      "candidate_coverage": 0.7909790338698567,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.30680582735377254,
+      "zero_camera_frames": 0,
+      "negative_frames": 5,
+      "negative_triggered_frames": 5,
+      "negative_triggered_cameras": 20,
+      "recall": 0.49365000824674254,
+      "dice": 0.49209120143136925,
+      "negative_fp_frames": 5,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "E",
+            "L",
+            "N",
+            "F"
+          ],
+          "covered": 3239,
+          "crack_pixels": 5054,
+          "tp": 2485,
+          "fp": 1953
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [
+            "E",
+            "I",
+            "B",
+            "D"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 251
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "B",
+            "I",
+            "F",
+            "D"
+          ],
+          "covered": 2036,
+          "crack_pixels": 2507,
+          "tp": 1106,
+          "fp": 2464
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "L",
+            "I",
+            "G",
+            "F"
+          ],
+          "covered": 2708,
+          "crack_pixels": 3047,
+          "tp": 968,
+          "fp": 1224
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "B",
+            "C",
+            "A",
+            "H"
+          ],
+          "covered": 43403,
+          "crack_pixels": 44432,
+          "tp": 27439,
+          "fp": 8288
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "A",
+            "C",
+            "G",
+            "D"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 1485
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "L",
+            "I",
+            "C",
+            "E"
+          ],
+          "covered": 7055,
+          "crack_pixels": 22995,
+          "tp": 5506,
+          "fp": 652
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "F",
+            "G",
+            "C",
+            "B"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1523
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "L",
+            "B",
+            "D",
+            "C"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 391
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [
+            "M",
+            "L",
+            "B",
+            "G"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 651
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "F",
+            "G",
+            "H",
+            "A"
+          ],
+          "covered": 1495,
+          "crack_pixels": 2723,
+          "tp": 831,
+          "fp": 1789
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "I",
+            "E",
+            "D",
+            "H"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 1501
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "D",
+            "M",
+            "N",
+            "G"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 1753
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "H",
+            "G",
+            "C",
+            "L"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 2328
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "G",
+            "M",
+            "L"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 1383
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "M",
+            "G",
+            "D",
+            "B"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 569
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "M",
+            "L",
+            "F",
+            "N"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 729
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "G",
+            "F",
+            "M",
+            "H"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 737
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "N",
+            "L",
+            "A",
+            "E"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 2416
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [
+            "D",
+            "C",
+            "B",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 218
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "C",
+            "L",
+            "B",
+            "E"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 13312
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "H",
+            "M",
+            "D",
+            "N"
+          ],
+          "covered": 2254,
+          "crack_pixels": 2311,
+          "tp": 1080,
+          "fp": 2172
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "L",
+            "I",
+            "N",
+            "M"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 2822
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [
+            "F",
+            "L",
+            "B",
+            "H"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 151
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [
+            "B",
+            "H",
+            "A",
+            "E"
+          ],
+          "covered": 1192,
+          "crack_pixels": 1857,
+          "tp": 474,
+          "fp": 2081
+        }
+      ]
+    },
+    "prob_03": {
+      "mean_cameras": 1.96,
+      "candidate_coverage": 0.6884671731136789,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 5,
+      "negative_frames": 5,
+      "negative_triggered_frames": 1,
+      "negative_triggered_cameras": 1,
+      "recall": 0.4294806492611889,
+      "dice": 0.45462668172948545,
+      "negative_fp_frames": 1,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "E",
+            "L"
+          ],
+          "covered": 2711,
+          "crack_pixels": 5054,
+          "tp": 2281,
+          "fp": 1651
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "B",
+            "F",
+            "I"
+          ],
+          "covered": 2036,
+          "crack_pixels": 2507,
+          "tp": 1106,
+          "fp": 2378
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "L"
+          ],
+          "covered": 917,
+          "crack_pixels": 3047,
+          "tp": 538,
+          "fp": 421
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "F",
+            "G",
+            "H"
+          ],
+          "covered": 43403,
+          "crack_pixels": 44432,
+          "tp": 27439,
+          "fp": 11126
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "A"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 1039
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "I",
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 22995,
+          "tp": 0,
+          "fp": 360
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "F",
+            "G"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1317
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "L"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 314
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "F",
+            "G",
+            "H"
+          ],
+          "covered": 1495,
+          "crack_pixels": 2723,
+          "tp": 831,
+          "fp": 1639
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "I"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 993
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "D",
+            "M"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 1168
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "G",
+            "H"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 1639
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "G",
+            "M"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 1307
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "M"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 99
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "L",
+            "M"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 675
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "F",
+            "G"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 555
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "A",
+            "L",
+            "N"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 2088
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "B",
+            "C",
+            "L"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 13312
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "D",
+            "H",
+            "I",
+            "M",
+            "N"
+          ],
+          "covered": 2254,
+          "crack_pixels": 2311,
+          "tp": 1080,
+          "fp": 2499
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 2822
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 1857,
+          "tp": 0,
+          "fp": 0
+        }
+      ]
+    },
+    "prob_gap": {
+      "mean_cameras": 3.32,
+      "candidate_coverage": 0.7064838800438533,
+      "missed_positive_frames": 1,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0,
+      "negative_frames": 5,
+      "negative_triggered_frames": 5,
+      "negative_triggered_cameras": 25,
+      "recall": 0.4364176150420584,
+      "dice": 0.4496199191359845,
+      "negative_fp_frames": 5,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "E",
+            "L"
+          ],
+          "covered": 2711,
+          "crack_pixels": 5054,
+          "tp": 2281,
+          "fp": 1651
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [
+            "B",
+            "C",
+            "D",
+            "E",
+            "I",
+            "M"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 455
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "B",
+            "F",
+            "I"
+          ],
+          "covered": 2036,
+          "crack_pixels": 2507,
+          "tp": 1106,
+          "fp": 2378
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "L"
+          ],
+          "covered": 917,
+          "crack_pixels": 3047,
+          "tp": 538,
+          "fp": 421
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "F",
+            "G",
+            "H"
+          ],
+          "covered": 43403,
+          "crack_pixels": 44432,
+          "tp": 27439,
+          "fp": 11126
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "A"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 1039
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "I",
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 22995,
+          "tp": 0,
+          "fp": 360
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "F",
+            "G"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1317
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "L"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 314
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [
+            "B",
+            "C",
+            "D",
+            "G",
+            "L",
+            "M"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 673
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "F",
+            "G",
+            "H"
+          ],
+          "covered": 1495,
+          "crack_pixels": 2723,
+          "tp": 831,
+          "fp": 1639
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "I"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 993
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "D",
+            "M"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 1168
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "G",
+            "H"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 1639
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "G",
+            "M"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 1307
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "M"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 99
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "B",
+            "C",
+            "F",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 1017
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "F",
+            "G"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 555
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "A",
+            "L",
+            "N"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 2088
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "L",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 403
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "B",
+            "C",
+            "L"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 13312
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "D",
+            "H",
+            "I",
+            "M",
+            "N"
+          ],
+          "covered": 2254,
+          "crack_pixels": 2311,
+          "tp": 1080,
+          "fp": 2499
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 2822
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [
+            "B",
+            "D",
+            "F",
+            "H",
+            "L",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 388
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "H"
+          ],
+          "covered": 1857,
+          "crack_pixels": 1857,
+          "tp": 715,
+          "fp": 2373
+        }
+      ]
+    },
+    "full": {
+      "mean_cameras": 12.0,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 20,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0,
+      "negative_frames": 5,
+      "negative_triggered_frames": 5,
+      "negative_triggered_cameras": 60,
+      "recall": 0.572071678745719,
+      "dice": 0.4662180860737074,
+      "negative_fp_frames": 5,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 5054,
+          "crack_pixels": 5054,
+          "tp": 2533,
+          "fp": 2228
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 1019
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2507,
+          "crack_pixels": 2507,
+          "tp": 1371,
+          "fp": 3057
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 3047,
+          "crack_pixels": 3047,
+          "tp": 1030,
+          "fp": 1453
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 44432,
+          "crack_pixels": 44432,
+          "tp": 27590,
+          "fp": 16182
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 2204
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 22995,
+          "crack_pixels": 22995,
+          "tp": 12265,
+          "fp": 2783
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1871
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 928
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 1620
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2723,
+          "crack_pixels": 2723,
+          "tp": 1334,
+          "fp": 2604
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 3093
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 2111
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 2793
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 1963
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 1157
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 1478
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 1960
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 3947
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 638
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 24593
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2311,
+          "crack_pixels": 2311,
+          "tp": 1134,
+          "fp": 2962
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 4310
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 800
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1857,
+          "crack_pixels": 1857,
+          "tp": 715,
+          "fp": 3157
+        }
+      ]
+    },
+    "prob_03_gap": {
+      "mean_cameras": 1.96,
+      "candidate_coverage": 0.6884671731136789,
+      "missed_positive_frames": 2,
+      "positive_frames": 20,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 5,
+      "negative_frames": 5,
+      "negative_triggered_frames": 1,
+      "negative_triggered_cameras": 1,
+      "recall": 0.4294806492611889,
+      "dice": 0.45462668172948545,
+      "negative_fp_frames": 1,
+      "frames": [
+        {
+          "group": "TB_Camera3_000211",
+          "cameras": [
+            "E",
+            "L"
+          ],
+          "covered": 2711,
+          "crack_pixels": 5054,
+          "tp": 2281,
+          "fp": 1651
+        },
+        {
+          "group": "TB_Camera3_000275",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera3_001236",
+          "cameras": [
+            "B",
+            "F",
+            "I"
+          ],
+          "covered": 2036,
+          "crack_pixels": 2507,
+          "tp": 1106,
+          "fp": 2378
+        },
+        {
+          "group": "TB_Camera3_001738",
+          "cameras": [
+            "L"
+          ],
+          "covered": 917,
+          "crack_pixels": 3047,
+          "tp": 538,
+          "fp": 421
+        },
+        {
+          "group": "TB_Camera4_000035",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "F",
+            "G",
+            "H"
+          ],
+          "covered": 43403,
+          "crack_pixels": 44432,
+          "tp": 27439,
+          "fp": 11126
+        },
+        {
+          "group": "TB_Camera4_000337",
+          "cameras": [
+            "A"
+          ],
+          "covered": 1520,
+          "crack_pixels": 1520,
+          "tp": 959,
+          "fp": 1039
+        },
+        {
+          "group": "TB_Camera4_000662",
+          "cameras": [
+            "I",
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 22995,
+          "tp": 0,
+          "fp": 360
+        },
+        {
+          "group": "TB_Camera5_000766",
+          "cameras": [
+            "F",
+            "G"
+          ],
+          "covered": 4236,
+          "crack_pixels": 4236,
+          "tp": 1648,
+          "fp": 1317
+        },
+        {
+          "group": "TB_Camera5_000850",
+          "cameras": [
+            "L"
+          ],
+          "covered": 1415,
+          "crack_pixels": 1415,
+          "tp": 984,
+          "fp": 314
+        },
+        {
+          "group": "TB_Camera5_001143",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera6_000020",
+          "cameras": [
+            "F",
+            "G",
+            "H"
+          ],
+          "covered": 1495,
+          "crack_pixels": 2723,
+          "tp": 831,
+          "fp": 1639
+        },
+        {
+          "group": "TB_Camera6_001639",
+          "cameras": [
+            "I"
+          ],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 993
+        },
+        {
+          "group": "TB_Camera6_001966",
+          "cameras": [
+            "D",
+            "M"
+          ],
+          "covered": 1025,
+          "crack_pixels": 1025,
+          "tp": 872,
+          "fp": 1168
+        },
+        {
+          "group": "TB_Camera7_000298",
+          "cameras": [
+            "G",
+            "H"
+          ],
+          "covered": 1926,
+          "crack_pixels": 1926,
+          "tp": 1328,
+          "fp": 1639
+        },
+        {
+          "group": "TB_Camera7_000673",
+          "cameras": [
+            "A",
+            "G",
+            "M"
+          ],
+          "covered": 2002,
+          "crack_pixels": 2002,
+          "tp": 1570,
+          "fp": 1307
+        },
+        {
+          "group": "TB_Camera7_001095",
+          "cameras": [
+            "M"
+          ],
+          "covered": 505,
+          "crack_pixels": 505,
+          "tp": 175,
+          "fp": 99
+        },
+        {
+          "group": "TB_Camera7_001128",
+          "cameras": [
+            "L",
+            "M"
+          ],
+          "covered": 1487,
+          "crack_pixels": 1487,
+          "tp": 1177,
+          "fp": 675
+        },
+        {
+          "group": "TB_Camera8_000369",
+          "cameras": [
+            "F",
+            "G"
+          ],
+          "covered": 756,
+          "crack_pixels": 756,
+          "tp": 244,
+          "fp": 555
+        },
+        {
+          "group": "TB_Camera9_000074",
+          "cameras": [
+            "A",
+            "L",
+            "N"
+          ],
+          "covered": 1260,
+          "crack_pixels": 1260,
+          "tp": 361,
+          "fp": 2088
+        },
+        {
+          "group": "TB_Camera9_000356",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera9_000398",
+          "cameras": [
+            "B",
+            "C",
+            "L"
+          ],
+          "covered": 438,
+          "crack_pixels": 438,
+          "tp": 411,
+          "fp": 13312
+        },
+        {
+          "group": "TB_Camera9_000409",
+          "cameras": [
+            "D",
+            "H",
+            "I",
+            "M",
+            "N"
+          ],
+          "covered": 2254,
+          "crack_pixels": 2311,
+          "tp": 1080,
+          "fp": 2499
+        },
+        {
+          "group": "TB_Camera9_001327",
+          "cameras": [
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1575,
+          "crack_pixels": 1575,
+          "tp": 1263,
+          "fp": 2822
+        },
+        {
+          "group": "TB_Camera9_001402",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 0,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera9_001644",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 1857,
+          "tp": 0,
+          "fp": 0
+        }
+      ]
+    }
+  },
+  "test": {
+    "top6": {
+      "mean_cameras": 6.0,
+      "candidate_coverage": 0.9976229594155277,
+      "missed_positive_frames": 0,
+      "positive_frames": 13,
+      "worst_positive_coverage": 0.8930817610062893,
+      "zero_camera_frames": 0,
+      "negative_frames": 0,
+      "negative_triggered_frames": 0,
+      "negative_triggered_cameras": 0,
+      "recall": 0.49379522494494354,
+      "dice": 0.4558023974315538,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "B",
+            "H",
+            "F",
+            "D",
+            "E",
+            "I"
+          ],
+          "covered": 1358,
+          "crack_pixels": 1358,
+          "tp": 533,
+          "fp": 1369
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "C",
+            "E",
+            "I",
+            "B",
+            "D",
+            "L"
+          ],
+          "covered": 351,
+          "crack_pixels": 351,
+          "tp": 312,
+          "fp": 775
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "L",
+            "M",
+            "D",
+            "C",
+            "B",
+            "E"
+          ],
+          "covered": 4177,
+          "crack_pixels": 4177,
+          "tp": 2008,
+          "fp": 627
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "B",
+            "C",
+            "D",
+            "A",
+            "G",
+            "M"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 3941
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "I",
+            "E",
+            "M",
+            "B",
+            "N",
+            "C"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 2568
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "I",
+            "E",
+            "M",
+            "L",
+            "C",
+            "A"
+          ],
+          "covered": 3200,
+          "crack_pixels": 3200,
+          "tp": 1700,
+          "fp": 2002
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "N",
+            "B",
+            "L",
+            "D",
+            "A",
+            "C"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 803
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "C",
+            "D",
+            "L",
+            "A",
+            "B",
+            "F"
+          ],
+          "covered": 2540,
+          "crack_pixels": 2540,
+          "tp": 1023,
+          "fp": 2199
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "M",
+            "G",
+            "N",
+            "L",
+            "D",
+            "B"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 385
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [
+            "M",
+            "B",
+            "F",
+            "N",
+            "C",
+            "D"
+          ],
+          "covered": 977,
+          "crack_pixels": 977,
+          "tp": 296,
+          "fp": 738
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "F",
+            "B",
+            "G",
+            "C",
+            "H",
+            "D"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 732
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "H",
+            "G",
+            "N",
+            "M",
+            "E",
+            "D"
+          ],
+          "covered": 616,
+          "crack_pixels": 616,
+          "tp": 214,
+          "fp": 2085
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [
+            "L",
+            "N",
+            "C",
+            "D",
+            "I",
+            "B"
+          ],
+          "covered": 568,
+          "crack_pixels": 636,
+          "tp": 10,
+          "fp": 1026
+        }
+      ]
+    },
+    "top4": {
+      "mean_cameras": 4.0,
+      "candidate_coverage": 0.9640297829202643,
+      "missed_positive_frames": 0,
+      "positive_frames": 13,
+      "worst_positive_coverage": 0.6996875,
+      "zero_camera_frames": 0,
+      "negative_frames": 0,
+      "negative_triggered_frames": 0,
+      "negative_triggered_cameras": 0,
+      "recall": 0.4823994127311497,
+      "dice": 0.4739255112729021,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "B",
+            "H",
+            "F",
+            "D"
+          ],
+          "covered": 1358,
+          "crack_pixels": 1358,
+          "tp": 533,
+          "fp": 1051
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "C",
+            "E",
+            "I",
+            "B"
+          ],
+          "covered": 351,
+          "crack_pixels": 351,
+          "tp": 312,
+          "fp": 775
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "L",
+            "M",
+            "D",
+            "C"
+          ],
+          "covered": 4177,
+          "crack_pixels": 4177,
+          "tp": 2008,
+          "fp": 427
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "B",
+            "C",
+            "D",
+            "A"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 3901
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "I",
+            "E",
+            "M",
+            "B"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 1883
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "I",
+            "E",
+            "M",
+            "L"
+          ],
+          "covered": 2239,
+          "crack_pixels": 3200,
+          "tp": 1374,
+          "fp": 1250
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "N",
+            "B",
+            "L",
+            "D"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 801
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "C",
+            "D",
+            "L",
+            "A"
+          ],
+          "covered": 2540,
+          "crack_pixels": 2540,
+          "tp": 1023,
+          "fp": 2116
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "M",
+            "G",
+            "N",
+            "L"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 309
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [
+            "M",
+            "B",
+            "F",
+            "N"
+          ],
+          "covered": 977,
+          "crack_pixels": 977,
+          "tp": 296,
+          "fp": 178
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "F",
+            "B",
+            "G",
+            "C"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 655
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "H",
+            "G",
+            "N",
+            "M"
+          ],
+          "covered": 616,
+          "crack_pixels": 616,
+          "tp": 214,
+          "fp": 1811
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [
+            "L",
+            "N",
+            "C",
+            "D"
+          ],
+          "covered": 568,
+          "crack_pixels": 636,
+          "tp": 10,
+          "fp": 673
+        }
+      ]
+    },
+    "prob_03": {
+      "mean_cameras": 1.7692307692307692,
+      "candidate_coverage": 0.8884888314049009,
+      "missed_positive_frames": 3,
+      "positive_frames": 13,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1,
+      "negative_frames": 0,
+      "negative_triggered_frames": 0,
+      "negative_triggered_cameras": 0,
+      "recall": 0.4641870870765896,
+      "dice": 0.48525488763018454,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "B",
+            "F",
+            "H"
+          ],
+          "covered": 1358,
+          "crack_pixels": 1358,
+          "tp": 533,
+          "fp": 1051
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "C"
+          ],
+          "covered": 351,
+          "crack_pixels": 351,
+          "tp": 311,
+          "fp": 414
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "L",
+            "M"
+          ],
+          "covered": 4177,
+          "crack_pixels": 4177,
+          "tp": 2008,
+          "fp": 309
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 3901
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "E",
+            "I"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 1456
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "E",
+            "I"
+          ],
+          "covered": 2239,
+          "crack_pixels": 3200,
+          "tp": 1374,
+          "fp": 1176
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "N"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 796
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "C",
+            "D"
+          ],
+          "covered": 2540,
+          "crack_pixels": 2540,
+          "tp": 1023,
+          "fp": 2081
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "G",
+            "M"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 309
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 977,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "B",
+            "F"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 394
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "H"
+          ],
+          "covered": 0,
+          "crack_pixels": 616,
+          "tp": 0,
+          "fp": 375
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 636,
+          "tp": 0,
+          "fp": 582
+        }
+      ]
+    },
+    "prob_gap": {
+      "mean_cameras": 2.230769230769231,
+      "candidate_coverage": 0.9226413115670989,
+      "missed_positive_frames": 2,
+      "positive_frames": 13,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 0,
+      "negative_frames": 0,
+      "negative_triggered_frames": 0,
+      "negative_triggered_cameras": 0,
+      "recall": 0.47453420491488096,
+      "dice": 0.4868732515601463,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "B",
+            "F",
+            "H"
+          ],
+          "covered": 1358,
+          "crack_pixels": 1358,
+          "tp": 533,
+          "fp": 1051
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "C"
+          ],
+          "covered": 351,
+          "crack_pixels": 351,
+          "tp": 311,
+          "fp": 414
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "L",
+            "M"
+          ],
+          "covered": 4177,
+          "crack_pixels": 4177,
+          "tp": 2008,
+          "fp": 309
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 3901
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "E",
+            "I"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 1456
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "E",
+            "I"
+          ],
+          "covered": 2239,
+          "crack_pixels": 3200,
+          "tp": 1374,
+          "fp": 1176
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "N"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 796
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "C",
+            "D"
+          ],
+          "covered": 2540,
+          "crack_pixels": 2540,
+          "tp": 1023,
+          "fp": 2081
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "G",
+            "M"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 309
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [
+            "B",
+            "C",
+            "D",
+            "F",
+            "M",
+            "N"
+          ],
+          "covered": 977,
+          "crack_pixels": 977,
+          "tp": 296,
+          "fp": 738
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "B",
+            "F"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 394
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "H"
+          ],
+          "covered": 0,
+          "crack_pixels": 616,
+          "tp": 0,
+          "fp": 375
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 636,
+          "tp": 0,
+          "fp": 582
+        }
+      ]
+    },
+    "full": {
+      "mean_cameras": 12.0,
+      "candidate_coverage": 1.0,
+      "missed_positive_frames": 0,
+      "positive_frames": 13,
+      "worst_positive_coverage": 1.0,
+      "zero_camera_frames": 0,
+      "negative_frames": 0,
+      "negative_triggered_frames": 0,
+      "negative_triggered_cameras": 0,
+      "recall": 0.49379522494494354,
+      "dice": 0.4179660916649407,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1358,
+          "crack_pixels": 1358,
+          "tp": 533,
+          "fp": 2858
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 351,
+          "crack_pixels": 351,
+          "tp": 312,
+          "fp": 966
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 4177,
+          "crack_pixels": 4177,
+          "tp": 2008,
+          "fp": 820
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 4240
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 3973
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 3200,
+          "crack_pixels": 3200,
+          "tp": 1700,
+          "fp": 2145
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 1123
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 2540,
+          "crack_pixels": 2540,
+          "tp": 1023,
+          "fp": 2515
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 729
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 977,
+          "crack_pixels": 977,
+          "tp": 296,
+          "fp": 1072
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 805
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 616,
+          "crack_pixels": 616,
+          "tp": 214,
+          "fp": 2422
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "L",
+            "M",
+            "N"
+          ],
+          "covered": 636,
+          "crack_pixels": 636,
+          "tp": 10,
+          "fp": 1193
+        }
+      ]
+    },
+    "prob_03_gap": {
+      "mean_cameras": 1.7692307692307692,
+      "candidate_coverage": 0.8884888314049009,
+      "missed_positive_frames": 3,
+      "positive_frames": 13,
+      "worst_positive_coverage": 0.0,
+      "zero_camera_frames": 1,
+      "negative_frames": 0,
+      "negative_triggered_frames": 0,
+      "negative_triggered_cameras": 0,
+      "recall": 0.4641870870765896,
+      "dice": 0.48525488763018454,
+      "negative_fp_frames": 0,
+      "frames": [
+        {
+          "group": "TB_Camera3_000265",
+          "cameras": [
+            "B",
+            "F",
+            "H"
+          ],
+          "covered": 1358,
+          "crack_pixels": 1358,
+          "tp": 533,
+          "fp": 1051
+        },
+        {
+          "group": "TB_Camera3_001322",
+          "cameras": [
+            "C"
+          ],
+          "covered": 351,
+          "crack_pixels": 351,
+          "tp": 311,
+          "fp": 414
+        },
+        {
+          "group": "TB_Camera3_001658",
+          "cameras": [
+            "L",
+            "M"
+          ],
+          "covered": 4177,
+          "crack_pixels": 4177,
+          "tp": 2008,
+          "fp": 309
+        },
+        {
+          "group": "TB_Camera4_000628",
+          "cameras": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "covered": 11369,
+          "crack_pixels": 11369,
+          "tp": 5553,
+          "fp": 3901
+        },
+        {
+          "group": "TB_Camera4_000850",
+          "cameras": [
+            "E",
+            "I"
+          ],
+          "covered": 1611,
+          "crack_pixels": 1611,
+          "tp": 1467,
+          "fp": 1456
+        },
+        {
+          "group": "TB_Camera4_001237",
+          "cameras": [
+            "E",
+            "I"
+          ],
+          "covered": 2239,
+          "crack_pixels": 3200,
+          "tp": 1374,
+          "fp": 1176
+        },
+        {
+          "group": "TB_Camera6_001520",
+          "cameras": [
+            "N"
+          ],
+          "covered": 413,
+          "crack_pixels": 413,
+          "tp": 52,
+          "fp": 796
+        },
+        {
+          "group": "TB_Camera7_000770",
+          "cameras": [
+            "C",
+            "D"
+          ],
+          "covered": 2540,
+          "crack_pixels": 2540,
+          "tp": 1023,
+          "fp": 2081
+        },
+        {
+          "group": "TB_Camera7_001292",
+          "cameras": [
+            "G",
+            "M"
+          ],
+          "covered": 1026,
+          "crack_pixels": 1026,
+          "tp": 701,
+          "fp": 309
+        },
+        {
+          "group": "TB_Camera9_000397",
+          "cameras": [],
+          "covered": 0,
+          "crack_pixels": 977,
+          "tp": 0,
+          "fp": 0
+        },
+        {
+          "group": "TB_Camera9_000903",
+          "cameras": [
+            "B",
+            "F"
+          ],
+          "covered": 333,
+          "crack_pixels": 333,
+          "tp": 257,
+          "fp": 394
+        },
+        {
+          "group": "TB_Camera9_001643",
+          "cameras": [
+            "H"
+          ],
+          "covered": 0,
+          "crack_pixels": 616,
+          "tp": 0,
+          "fp": 375
+        },
+        {
+          "group": "TB_Camera9_001684",
+          "cameras": [
+            "L"
+          ],
+          "covered": 0,
+          "crack_pixels": 636,
+          "tp": 0,
+          "fp": 582
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[full] epoch=1/45 loss=3.1885 val_dice=0.0920 val_prec=0.0486 val_rec=0.8449 neg_fp=190/257
+[full] epoch=3/45 loss=2.2685 val_dice=0.2195 val_prec=0.1271 val_rec=0.8052 neg_fp=103/257
+[full] epoch=5/45 loss=2.0107 val_dice=0.3804 val_prec=0.2600 val_rec=0.7091 neg_fp=100/257
+[full] epoch=10/45 loss=1.5086 val_dice=0.4492 val_prec=0.3173 val_rec=0.7687 neg_fp=135/257
+[full] epoch=15/45 loss=1.2376 val_dice=0.4993 val_prec=0.3698 val_rec=0.7686 neg_fp=97/257
+[full] epoch=20/45 loss=1.0249 val_dice=0.5578 val_prec=0.4438 val_rec=0.7506 neg_fp=61/257
+[full] epoch=25/45 loss=0.9236 val_dice=0.5414 val_prec=0.4405 val_rec=0.7020 neg_fp=59/257
+[full] epoch=30/45 loss=0.7840 val_dice=0.5764 val_prec=0.4753 val_rec=0.7321 neg_fp=42/257
+[full] epoch=35/45 loss=0.7248 val_dice=0.5733 val_prec=0.5052 val_rec=0.6628 neg_fp=39/257
+[full] epoch=40/45 loss=0.6668 val_dice=0.5902 val_prec=0.5341 val_rec=0.6595 neg_fp=45/257
+[full] epoch=45/45 loss=0.6551 val_dice=0.5877 val_prec=0.5325 val_rec=0.6557 neg_fp=34/257
+FINAL val_plain={'dice': 0.587708923943858, 'iou': 0.41613866568147534, 'precision': 0.5324976165525501, 'recall': 0.6556936480678367, 'tp': 67583, 'fp': 59334, 'fn': 35488, 'negative_tiles': 257, 'negative_fp_tiles': 34, 'negative_image_fp_rate': 0.13229571984435798, 'negative_pixel_fp_rate': 0.0004149707838718993, 'neg_pure0_fp_tiles': 25, 'neg_pure0_tot': 227, 'neg_dist_fp_tiles': 9, 'neg_dist_tot': 30}
+FINAL val_oof={'dice': 0.587708923943858, 'iou': 0.41613866568147534, 'precision': 0.5324976165525501, 'recall': 0.6556936480678367, 'tp': 67583, 'fp': 59334, 'fn': 35488, 'negative_tiles': 257, 'negative_fp_tiles': 34, 'negative_image_fp_rate': 0.13229571984435798, 'negative_pixel_fp_rate': 0.0004149707838718993, 'neg_pure0_fp_tiles': 25, 'neg_pure0_tot': 227, 'neg_dist_fp_tiles': 9, 'neg_dist_tot': 30}
+FINAL test_plain={'dice': 0.5172155688622755, 'iou': 0.34881373043917213, 'precision': 0.4838199031934001, 'recall': 0.5555633236620408, 'tp': 15893, 'fp': 16956, 'fn': 12714, 'negative_tiles': 132, 'negative_fp_tiles': 10, 'negative_image_fp_rate': 0.07575757575757576, 'negative_pixel_fp_rate': 7.522467410925663e-05, 'neg_pure0_fp_tiles': 10, 'neg_pure0_tot': 130, 'neg_dist_fp_tiles': 0, 'neg_dist_tot': 2}
+FINAL test_oof={'dice': 0.5172155688622755, 'iou': 0.34881373043917213, 'precision': 0.4838199031934001, 'recall': 0.5555633236620408, 'tp': 15893, 'fp': 16956, 'fn': 12714, 'negative_tiles': 132, 'negative_fp_tiles': 10, 'negative_image_fp_rate': 0.07575757575757576, 'negative_pixel_fp_rate': 7.522467410925663e-05, 'neg_pure0_fp_tiles': 10, 'neg_pure0_tot': 130, 'neg_dist_fp_tiles': 0, 'neg_dist_tot': 2}

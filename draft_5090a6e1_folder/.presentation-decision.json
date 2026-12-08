@@ -1,0 +1,1 @@
+{"audience":"非深度学习背景读者与项目开发者","reader_task":"零基础理解第一层网络的实现细节、设计思考、踩坑优化历程与全系列模型对比","genre_contract":null,"adapter":null,"presentation_mode":"rich","visual_plan":{"reason":"用流程图梳理四代演进与双头架构，用表格对比全系列指标，并用真实测试集对比图直观展示断崖截断与阴性跳过","blocks":[{"type":"whiteboard","min_count":2,"purpose":"展示技术路线演进与v10双头网络数据流"},{"type":"img","min_count":3,"purpose":"展示测试集与验证集真实12路对比图"}]}}
