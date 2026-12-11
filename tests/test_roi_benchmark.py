@@ -8,8 +8,8 @@ import numpy as np
 import torch
 from PIL import Image
 
-from scripts.benchmark_roi_cascade import predict_frame
-from src.tile_geometry import TILES
+from scripts.legacy.benchmark_roi_cascade import predict_frame
+from src.core.tile_geometry import TILES
 
 
 class RecordingSegmenter(torch.nn.Module):
@@ -65,14 +65,14 @@ class TorchScriptSegmenterTests(unittest.TestCase):
 
     def test_benchmark_parser_exposes_torchscript_format(self):
         result = subprocess.run(
-            [sys.executable, 'scripts/benchmark_roi_cascade.py', '--help'],
+            [sys.executable, 'scripts/legacy/benchmark_roi_cascade.py', '--help'],
             check=True, capture_output=True, text=True)
         self.assertIn('--segmenter-format', result.stdout)
         self.assertIn('torchscript', result.stdout)
 
     def test_benchmark_parser_exposes_segmenter_precision(self):
         result = subprocess.run(
-            [sys.executable, 'scripts/benchmark_roi_cascade.py', '--help'],
+            [sys.executable, 'scripts/legacy/benchmark_roi_cascade.py', '--help'],
             check=True, capture_output=True, text=True)
         self.assertIn('--segmenter-precision', result.stdout)
         self.assertIn('fp16', result.stdout)

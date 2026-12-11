@@ -7,10 +7,10 @@ import numpy as np
 import torch
 from PIL import Image, ImageOps
 
-from scripts.train_dynamic_roi import TileFrameDataset as PresenceDataset
-from scripts.train_mass_ranker import TileFrameDataset as MassDataset
-from scripts.train_utility_ranker import UtilityDataset
-from src.tile_geometry import MIRRORED_ORDER, ORDER, TILES, transform_frame
+from scripts.legacy.train_dynamic_roi import TileFrameDataset as PresenceDataset
+from scripts.legacy.train_mass_ranker import TileFrameDataset as MassDataset
+from scripts.legacy.train_utility_ranker import UtilityDataset
+from src.core.tile_geometry import MIRRORED_ORDER, ORDER, TILES, transform_frame
 
 ROOT = Path(__file__).resolve().parents[1] / 'data/processed/TACK_Tunnel_B/full_frames'
 

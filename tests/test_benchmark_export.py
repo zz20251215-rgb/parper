@@ -2,7 +2,7 @@ import unittest
 
 import torch
 
-from scripts.benchmark_export import measure
+from scripts.tools.benchmark_export import measure
 
 
 class ExportBenchmarkTests(unittest.TestCase):

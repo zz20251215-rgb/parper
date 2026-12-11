@@ -2,12 +2,12 @@ import unittest
 
 import torch
 
-from scripts.benchmark_camera_cascade import calibrate_dual_head_oof, fit_platt_scaling
-from scripts.train_cross_camera_ranker import ranking_and_evidence_loss
-from src.camera_cascade import segment_cameras, select_cameras
-from src.camera_ranker import CrossCameraEvidenceRanker
-from src.experiment import ModelEMA
-from src.tile_geometry import ORDER
+from scripts.cascade.benchmark_camera_cascade import calibrate_dual_head_oof, fit_platt_scaling
+from scripts.stage1.train_cross_camera_ranker import ranking_and_evidence_loss
+from src.cascade.camera_cascade import segment_cameras, select_cameras
+from src.stage1.camera_ranker import CrossCameraEvidenceRanker
+from src.core.experiment import ModelEMA
+from src.core.tile_geometry import ORDER
 
 
 class CameraCascadeTests(unittest.TestCase):

@@ -1,118 +1,109 @@
-# 裂纹快速语义分割
+# 隧道裂纹快速语义分割实验档案库
 
-更新：2026-11-17。基于 TACK Tunnel B，验证“固定网格候选选择 + 原分辨率局部分割”的两级路线。数据、训练、整图重建和主机级联对照已完成；独立泛化、误报控制和目标设备部署尚未验收。
+项目基于 **TACK Tunnel B** 同步 12 路相机数据，验证“轻量一级跨相机选路 + 原分辨率二级精细分割”的两级级联架构。当前主线由一级 **`CrossCameraEvidenceRanker v10_oof`**（及轻量对照 `v11_shufflenet_x1_0_oof`）与二级 **`CrackHybridUNet v4_oof`** 构成，通过 [12 路相机级联](src/cascade/camera_cascade.py) 实现低延迟、低阴性误报的端到端裂纹分割。
 
-当前保留 `MobileNetV3SmallGridRanker` 一级对照和 `MobileNetV3LargeRefineUNet` 二级候选，质量基线为 **eager FP32（允许 TF32）**。evidence 新结构完成 30 轮训练和级联后因覆盖/召回下降停止。FP32 TorchScript 的 CUDA 多输入一致性仍有差异，FP16 导出也未验收，均不作为默认部署产物。
+历史基线（全覆盖 12 路、`grid` 一级排序、`MobileNetV3LargeRefineUNet`、`ResNet34UNet`、`UNet`）以及早期已停止探索的各路实验代码、训练权重、评测报告和文档均按阶段分层归档在仓库中，用于对照复现与论文实验追溯。
+
+## 主线实测对照
+
+以下为基于 TACK Tunnel B 固定划分（Train 90 帧 / Val 25 帧 / Test 13 帧，每帧 12 路 `512×512` 相机图）的实测结果。一级漏检的真实裂纹像素在端到端评价中全部计为 FN（`最终 Recall = 候选覆盖率 × 已覆盖区域分割 Recall`）。
+
+### 一级选路（Stage-1）与端到端级联（挂接旧默认二级 `RefineUNet`）
+
+| 方案 / 策略 | 参数量 | 验证 `win_rate` | 测试 `win_rate` | 验证路数 / 覆盖 / 漏帧 / 阴性跳过 / Dice | 测试路数 / 覆盖 / 漏帧 / Dice |
+| --- | ---: | ---: | ---: | --- | --- |
+| **全覆盖（12 路二级基线）** | - | - | - | 12.00 / 100.0% / 0/20 / 0/5 / 46.62% | 12.00 / 100.0% / 0/13 / 41.80% |
+| **`grid`（`top-6`，历史基线）** | 1,297,761 | 86.05% | 86.75% | 6.00 / 95.87% / 0/20 / 0/5 / 50.33% | 6.00 / 96.79% / 1/13 / 44.87% |
+| **`v10_oof`（`p>=0.30, gap=5.0` 主线推荐）** | 1,062,122 | 89.92% | **96.15%** | **1.64 / 90.32% / 1/20 / 4/5 / 55.84%** | **2.15 / 94.25% / 1/13 / 47.63%** |
+| **`v11_shufflenet_x1_0_oof`（轻量候选）** | 549,406 | 86.30% | 93.16% | 1.96 / 68.85% / 2/20 / 4/5 / 45.46% | 1.77 / 88.85% / 3/13 / 48.53% |
+
+### 二级精细分割（Stage-2）与挂接 `v10_oof` 主线端到端结果
+
+| 二级模型 / 版本 | 参数量 | 验证 Dice / Prec / Rec | 验证阴性误报块 | 测试 Dice / Prec / Rec | 挂接 `v10_oof (p>=0.3, gap=5)` 验证 Dice / Rec | 挂接 `v10_oof` 测试 Dice / Rec |
+| --- | ---: | --- | ---: | --- | --- | --- |
+| `MobileNetV3LargeRefineUNet`（旧默认） | 1.285M | 46.62% / 39.35% / 57.18% | 194/257 (75.5%) | 41.76% / 36.20% / 49.36% | 55.84% / 54.52% | 47.63% / 47.49% |
+| `ResNet34UNet`（重型对照） | 24.44M | 54.68% / 49.67% / 60.81% | 107/257 (41.6%) | 41.64% / 34.68% / 52.10% | - | - |
+| `CrackHybridUNet v1` | 2.070M | 58.78% / 53.26% / 65.56% | 34/257 (13.2%) | **51.73% / 48.39% / 55.56%** | 61.68% / 63.96% | **52.11% / 55.51%** |
+| `CrackHybridUNet v3_oof`（零阴性档） | 2.033M | 56.99% / 59.06% / 55.07% | **10/257 (3.9%)** | 47.88% / 42.80% / 54.34% | 59.77% / 54.69%（0/5 阴性帧） | 47.90% / 53.52% |
+| **`CrackHybridUNet v4_oof`（推荐主档）** | **2.033M** | **59.54% / 59.89% / 59.20%** | 40/257 (15.6%) | 46.33% / 42.24% / 51.31% | **62.74% / 58.46%** | 47.56% / 50.89% |
+
+### 已知缺口
+
+- **独立盲测与阴性数据**：测试开发集共 13 帧且全部为阳性，已多次参与开发调优；后续需补充独立外部留出集与更多纯阴性完整画面。
+- **推理导出一致性**：FP32 TorchScript 的 CUDA 多输入一致性与 FP16 部署导出未通过严格校验，当前默认推理基准保持 eager FP32。
+
+## 仓库目录结构
+
+```text
+writeparper/
+├── src/
+│   ├── core/          # 数据集、几何布局、损失函数、训练与监控基础组件
+│   ├── stage1/        # 一级跨相机选路模型（CrossCameraEvidenceRanker）
+│   ├── stage2/        # 二级裂纹分割模型（CrackHybridUNet 及基线 U-Net 族）
+│   ├── cascade/       # 12 路同步相机级联推理与路由逻辑
+│   ├── legacy/        # 早期已停止探索的一级路线模型与特征模块
+│   ├── architecture/  # 历史架构图绘制辅助模块
+│   └── dashboard/     # 训练看板静态前端资源
+├── scripts/
+│   ├── data/          # 数据准备、拼接、校验、标签核查与困难集构建
+│   ├── stage1/        # 一级选路训练与选路校准脚本
+│   ├── stage2/        # 二级分割训练、基准测试与整图评测脚本
+│   ├── cascade/       # 12 路级联基准、端到端时延测试与对比可视化脚本
+│   ├── tools/         # 看板服务、训练曲线、TorchScript 导出与 PlotNeuralNet 绘图
+│   └── legacy/        # 早期探索路线的训练、校准与级联评测脚本
+├── tests/             # 集成与单元测试套件
+├── docs/              # 全局状态、路线图、实验记录及 stage1/stage2/cascade/legacy 分层文档
+├── data/              # TACK_Tunnel_Data 原始数据与 processed/TACK_Tunnel_B 固定划分
+└── outputs/
+    ├── runs/          # 训练运行产物与权重（stage1 / stage2 / legacy）
+    └── reports/       # 评测报告与图表（stage1 / stage2 / cascade / data_audit / legacy / model_architecture）
+```
 
 ## 文档入口
 
 | 文档 | 内容 |
 | --- | --- |
-| [项目状态](docs/project_status.md) | 当前结果、证据、阶段完成情况与剩余缺口 |
-| [技术路线](docs/segmentation_roadmap.md) | 数据契约、两级模型、训练和评价细节、后续技术门槛 |
-| [实验记录](docs/experiment_log.md) | 历史尝试、失败结果、审计修正和停止原因 |
-| [迭代计划](docs/iteration_plan.md) | 已完成任务、下一阶段顺序及完成标准 |
-| [飞书研究讨论](https://zcnl6gnomk0m.feishu.cn/wiki/QvQ0wcebmiVlqakop4AcA1vEniR) | 原始构思及阶段进展 |
-| [飞书技术方案](https://zcnl6gnomk0m.feishu.cn/docx/HGKSdYgM0obyLaxh4zWcnkK6nQc) | 技术方案、实验与计划 |
+| [项目状态与证据](docs/project_status.md) | 主线结论、数据契约、历史基线对比与已知缺口 |
+| [技术路线](docs/segmentation_roadmap.md) | 数据契约、两级模型设计、训练和评价细节 |
+| [实验记录](docs/experiment_log.md) | 历史尝试、审计修正与各探索路线停止原因 |
+| [迭代计划](docs/iteration_plan.md) | 已完成里程碑、下一阶段任务及完成标准 |
+| [Stage-1 `v10_oof` 技术报告](docs/stage1/cross_camera_v10_technical_report.md) | 双头解耦与 5 折 OOF 校准跨相机选路方案 |
+| [Stage-1 `v11` 轻量主干报告](docs/stage1/cross_camera_v11_technical_report.md) | `ShuffleNetV2_x1_0` 与 MobileNetV3 截断挡位横向对比 |
+| [Stage-2 `CrackHybridUNet` 技术报告](docs/stage2/stage2_crack_hybrid_technical_report.md) | 照明细节支路、1/32 全局注意力与复合损失设计 |
+| [12 路相机级联实验结果](docs/cascade/camera_cascade_results.md) | 统一 12 路级联端口评测记录 |
 
-## 数据与推理协议
+## 环境与复现命令
 
-1536 张 512×512 图片组成 128 个连续画面，每组 12 块：
-
-```text
-A B C D
-E F G H
-I L M N
-```
-
-系统每帧接收 **12 张同步的 512×512 相机原图**。一级对每路相机输出分数，二级只对选中的原图做语义分割，结果以相机 ID 返回。按固定坐标拼成 2048×1536 是展示和历史评估的表示方式。默认对照为 top‑6，全覆盖对照处理 12 路。动态门控实验按分数选择数量，允许验证零路时跳过二级。[12 路相机级联](src/camera_cascade.py) · [Tunnel B 对照入口](scripts/benchmark_camera_cascade.py)
-
-按源图组固定划分为训练/验证/测试开发 90/25/13 组；完整画面阳性/阴性分别为 82/8、20/5、13/0。标签值 40 为裂纹，其余 0/160/200 为背景。测试集已经反复参与开发，不能作为独立盲测。原始数据与原始标注保持不变。
-
-## 当前结果
-
-同一 refine 二级 eager FP32、batch=6、预热3帧、重复3遍，RTX 5070 Ti Laptop GPU 上的历史统一协议结果：
-
-| 测试开发集路径 | Dice | Recall | 平均/P95 |
-| --- | ---: | ---: | ---: |
-| 全覆盖12块 | 41.77% | 49.36% | 133.00/163.16 ms |
-| grid top-6 | 44.86% | 48.27% | 102.20/109.65 ms |
-
-块数减半，历史平均延迟降低约23.2%，同时 Recall 下降1.09个百分点；等召回优势、端侧收益与节能尚未证明。验证阴性整图5/5出现至少一个预测像素，误报仍是主要缺口。详细结果及证据路径见项目状态。
-
-## 环境与运行
-
-已有 `.venv`：Python 3.12、PyTorch 2.11.0+cu128。重建环境：
+环境配置：`.venv`（Python 3.12、PyTorch 2.11.0+cu128）。重建命令：
 
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.lock.txt --extra-index-url https://download.pytorch.org/whl/cu128
 ```
 
-数据准备和拼接（已有产物不同时拒绝覆盖）：
+常用主线训练、评测与工具命令（输出路径需指定为新运行名或新报告文件）：
 
 ```bash
-.venv/bin/python scripts/prepare_tack.py
-.venv/bin/python scripts/stitch_tack.py
-```
+# 1. 数据准备与整帧拼接
+.venv/bin/python scripts/data/prepare_tack.py
+.venv/bin/python scripts/data/stitch_tack.py
 
-下面是复现实验的命令，不表示当前有训练正在运行。输出目录/文件必须不存在，使用新的运行名。
+# 2. Stage-1 v10_oof 训练
+.venv/bin/python scripts/stage1/train_cross_camera_ranker.py --oof-folds 5 --epochs 65 --output outputs/runs/stage1/cross_camera_ranker_v10_repro
 
-```bash
-# 二级 refine
-.venv/bin/python scripts/train.py --model mobilenetv3_large_refine \
-  --epochs 100 --batch-size 4 --output outputs/runs/refine_reproduction
+# 3. Stage-2 CrackHybridUNet v4_oof 训练与单层评测
+.venv/bin/python scripts/stage2/train_stage2.py --arch crack_hybrid --oof-folds 5 --output outputs/runs/stage2/stage2_crack_hybrid_v4_repro
+.venv/bin/python scripts/stage2/benchmark_stage2.py --checkpoint outputs/runs/stage2/stage2_crack_hybrid_v4_oof/last_ema.pt --split val --output outputs/reports/stage2/stage2_v4_val_repro.json
 
-# 一级 grid；保留的历史权重是 dynamic_roi_grid_v1/best.pt
-.venv/bin/python scripts/train_dynamic_roi.py --arch grid \
-  --epochs 30 --output outputs/runs/grid_reproduction
+# 4. 12 路同步相机级联评测与端到端时延基准
+.venv/bin/python scripts/cascade/benchmark_camera_cascade.py --ranker outputs/runs/stage1/cross_camera_ranker_v10_oof/last_ema.pt --segmenter outputs/runs/stage2/stage2_crack_hybrid_v4_oof/last_ema.pt --segmenter-arch crack_hybrid --split val --output outputs/reports/cascade/cascade_v10_v4_val_repro.json
+.venv/bin/python scripts/cascade/benchmark_cascade_latency.py --ranker-checkpoint outputs/runs/stage1/cross_camera_ranker_v10_oof/last_ema.pt --segmenter-checkpoint outputs/runs/stage2/stage2_crack_hybrid_v4_oof/last_ema.pt --split val --output outputs/reports/cascade/cascade_latency_repro.json
 
-# 全覆盖整图基线
-.venv/bin/python scripts/benchmark_roi_cascade.py --mode full \
-  --segmenter outputs/runs/tack_mobilenetv3_large_refine_v1/best.pt \
-  --segmenter-arch mobilenetv3_large_refine --segmenter-format eager \
-  --segmenter-precision fp32 --split val --batch-size 6 --warmup 3 --repeats 3 \
-  --output outputs/reports/refine_full_val_reproduction.json
+# 5. 训练曲线、看板与模型架构图（PlotNeuralNet + Tectonic）
+.venv/bin/python scripts/tools/plot_training.py --run outputs/runs/stage2/stage2_crack_hybrid_v4_oof
+.venv/bin/python scripts/tools/dashboard.py --run outputs/runs/stage2/stage2_crack_hybrid_v4_oof --port 8765
+.venv/bin/python scripts/tools/draw_v10_architecture.py --preview
 
-# 一级 top-6 + 二级 refine
-.venv/bin/python scripts/benchmark_roi_cascade.py --mode ranked \
-  --ranker outputs/runs/dynamic_roi_grid_v1/best.pt --ranker-arch grid \
-  --segmenter outputs/runs/tack_mobilenetv3_large_refine_v1/best.pt \
-  --segmenter-arch mobilenetv3_large_refine --segmenter-format eager \
-  --segmenter-precision fp32 --split val --topk 6 --batch-size 6 --warmup 3 --repeats 3 \
-  --output outputs/reports/refine_ranked_val_reproduction.json
-
-# 现有针对性检查
+# 6. 全量测试套件
 .venv/bin/python -m unittest discover -s tests -v
 ```
-
-`run_dynamic_roi_cascade.py` 保留为历史入口，其计时包含标注/指标且未预热；效率比较统一使用 `benchmark_roi_cascade.py`。不要误用早期 `dynamic_roi_mobilenetv3_small_v1` 权重加载 grid 架构。
-
-## 文件与辅助工具
-
-`src/` 为模型、数据和几何处理；`scripts/` 为执行入口；`data/TACK_Tunnel_Data/` 为原始数据；`data/processed/TACK_Tunnel_B/` 为划分与整图清单；`outputs/runs/` 保存训练产物；`outputs/reports/` 保存评价与分析；`docs/` 保存长期文档；`tmp/` 保存临时审计和备份。旧 Tunnel200 未用于当前训练，作者 CSV 未用于本次划分。
-
-- 数据校验：`scripts/validate_tack.py`，正式结果见 [数据审计](outputs/reports/tack_dataset_validation/findings.md)。
-- 困难集：`outputs/reports/difficulty_set_v3/`，含60个阳性块、27组及6张 contact sheet；自动类别只是人工复核索引。
-- 曲线：`scripts/plot_training.py --run <运行目录>`，导出原始 CSV、PDF/SVG/PNG，不平滑或补造数据。
-- 看板：`scripts/dashboard.py --run <运行目录> --port 8765`，仅本机只读；使用 `.venv/bin/python` 启动，不表示服务当前已运行。
-- 历史 U-Net/ResNet34 结构图由 `scripts/draw_architectures.py` 生成，产物在 `outputs/reports/model_architecture/`。
-
-### 模型架构图
-
-PlotNeuralNet 是架构图后端。先根据模型代码和推理入口整理结构说明，包括输入输出尺寸、各层通道、跳连和推理分支，再写独立的 Python 绘图脚本。脚本生成 TikZ，由 Tectonic 编译成 PDF，再渲染 PNG 供版式检查。发现交叠、裁切或连线错误时，只改绘图脚本并重新预览。检查通过后再导出正式产物。
-
-历史级联审计 v2 读取离线拼接的 2048×1536 一帧并还原为 12 张 512×512 图。Ranked 路径选 Top‑6，Full 路径使用全部 12 张。两路共用基础 `MobileNetV3LargeUNet`，阈值化后按原坐标回填。架构图描述的是该离线评估入口。[历史评估脚本](scripts/benchmark_roi_cascade.py)
-
-```bash
-# 首次使用时准备 PlotNeuralNet 和 Tectonic
-.venv/bin/python scripts/setup_architecture_tools.py
-
-# 预览并检查 tmp/pdfs/model_architecture/ 下的 PNG 或 PDF
-.venv/bin/python scripts/draw_cascade_architecture.py --preview
-
-# 布局检查通过后，导出 PDF、SVG、PNG 和生成的 TeX
-.venv/bin/python scripts/draw_cascade_architecture.py
-```
-
-预览和导出需要 Poppler 的 `pdftoppm`，SVG 导出使用 `pdftocairo`。正式产物位于 `outputs/reports/model_architecture/`，绘图脚本是版式的唯一编辑入口。

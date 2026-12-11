@@ -3,12 +3,12 @@ from pathlib import Path
 
 import torch
 
-from scripts.train_stage2 import calibrate_oof_thresholds, make_frame_folds
-from src.camera_cascade import segment_cameras
-from src.crack_segmenter import CrackHybridUNet, IlluminationDetailStem
-from src.dataset import CrackDataset
-from src.losses import ohem_distractor_bce_loss, soft_cldice_loss, stage2_composite_loss
-from src.tile_geometry import ORDER
+from scripts.stage2.train_stage2 import calibrate_oof_thresholds, make_frame_folds
+from src.cascade.camera_cascade import segment_cameras
+from src.stage2.crack_segmenter import CrackHybridUNet, IlluminationDetailStem
+from src.core.dataset import CrackDataset
+from src.core.losses import ohem_distractor_bce_loss, soft_cldice_loss, stage2_composite_loss
+from src.core.tile_geometry import ORDER
 
 
 class Stage2SegmenterTests(unittest.TestCase):

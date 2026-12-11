@@ -39,7 +39,7 @@
 | 95% | 95.83% | 9.08/12（75.64%） | 41.25% | 48.35% |
 | 100% | 100% | 11.92/12（99.36%） | 40.99% | 49.32% |
 
-全覆盖二级基线的测试 Recall 为 49.32%，因此适配版门控在 90% 和 95% 目标下没有保持全覆盖召回，且仍需处理大部分块；100% 召回时几乎退化为全覆盖。结论是：双池化结构确实改善了局部证据保留，但固定 12 块二分类仍不能同时满足高召回和明显减块，已完成该方向三轮比较，停止继续堆叠或反复调阈值。结果文件为 `outputs/reports/tile_gate_adapted_cascade_test_recall90.json`、`...recall95.json`、`...recall100.json`。
+全覆盖二级基线的测试 Recall 为 49.32%，因此适配版门控在 90% 和 95% 目标下没有保持全覆盖召回，且仍需处理大部分块；100% 召回时几乎退化为全覆盖。结论是：双池化结构确实改善了局部证据保留，但固定 12 块二分类仍不能同时满足高召回和明显减块，已完成该方向三轮比较，停止继续堆叠或反复调阈值。结果文件为 `outputs/reports/legacy/tile_gate_adapted_cascade_test_recall90.json`、`...recall95.json`、`...recall100.json`。
 
 ## 历史设计：多尺度候选（后续已完成并停止）
 
@@ -71,7 +71,7 @@
 
 按技术路线实现了 MobileNetV3-Small 多尺度一级候选头，输入为 512×384 整图预览，输出 stride-4/8/16 的多候选水平框和图像级门控分数。训练与评价过程中发现三类与数据特征直接相关的问题：极细裂纹连通域的框高只有 1–2 像素，直接框回归在 stride-4 网格上不稳定；候选中心和框参数的编码需要严格区分 `(x0+x1)/(2W)` 与 `w/W`，早期实现缺陷已保留；即使修正为最小上下文框，预测框仍集中在图像中部，这些配置的验证候选覆盖率约0.1%–0.3%，无法覆盖真实裂纹区域。
 
-已完成三轮适配：第一轮修正多候选回归张量索引；第二轮改正框中心归一化并加入最小 32×32 原图上下文；第三轮改为中心热图 + 固定上下文窗口，避免回归极细长框。三轮均能学到图像级阳性信号（验证图像 F1 约 0.89），但候选框/中心覆盖率仍约 2.3% 以下，低阈值还会产生大量候选。结论是：当前数据的裂纹过细、分布稀疏且多数集中在大画面下部，低分辨率整图检测头无法稳定提供可用 ROI；停止继续调该检测头、阈值或训练轮数。训练产物和评价报告保留在 `outputs/runs/multibox_gate_mobilenetv3_small_v2`、`...v3`、`...v4`、`...v5`、`outputs/runs/center_gate_mobilenetv3_small_v1` 及对应 `outputs/reports/`。
+已完成三轮适配：第一轮修正多候选回归张量索引；第二轮改正框中心归一化并加入最小 32×32 原图上下文；第三轮改为中心热图 + 固定上下文窗口，避免回归极细长框。三轮均能学到图像级阳性信号（验证图像 F1 约 0.89），但候选框/中心覆盖率仍约 2.3% 以下，低阈值还会产生大量候选。结论是：当前数据的裂纹过细、分布稀疏且多数集中在大画面下部，低分辨率整图检测头无法稳定提供可用 ROI；停止继续调该检测头、阈值或训练轮数。训练产物和评价报告保留在 `outputs/runs/legacy/multibox_gate_mobilenetv3_small_v2`、`...v3`、`...v4`、`...v5`、`outputs/runs/legacy/center_gate_mobilenetv3_small_v1` 及对应 `outputs/reports/`。
 
 ## 历史转向与实施：固定几何动态 ROI 排序
 
@@ -102,7 +102,7 @@
 
 补充验证了整图级跳过阈值：在验证集用 12 块最高分作为图像级置信度，阈值 0.7 时阳性 Recall 90%，但 5 张阴性验证图中仍有 60% 被误触发；更低阈值阴性误报率为 100%，更高阈值又明显损失阳性 Recall。由于测试集 13 组全部为阳性，无法从当前测试集估计阴性跳过收益。结论是当前动态排序器只启用 top-k 块选择，不启用整图“无候选即跳过”；需要更多阴性/外部数据后再校准。
 
-已将动态 ROI 级联固定为可复现入口 `scripts/run_dynamic_roi_cascade.py`，参数明确指定排序器、二级分割器、数据 split 和 top-k，输出每帧选中块、TP/FP/FN、整图 Dice/IoU/Precision/Recall、平均端到端延迟和 P95。正式测试报告 `outputs/reports/dynamic_roi_grid_v1_formal_test_top6.json` 与临时评估一致：Dice 43.15%、Recall 48.36%、平均 105.95 ms、P95 179.89 ms。当前仍只在 RTX 5070 Ti 测量，不能外推到嵌入式设备。
+已将动态 ROI 级联固定为可复现入口 `scripts/legacy/run_dynamic_roi_cascade.py`，参数明确指定排序器、二级分割器、数据 split 和 top-k，输出每帧选中块、TP/FP/FN、整图 Dice/IoU/Precision/Recall、平均端到端延迟和 P95。正式测试报告 `outputs/reports/legacy/dynamic_roi_grid_v1_formal_test_top6.json` 与临时评估一致：Dice 43.15%、Recall 48.36%、平均 105.95 ms、P95 179.89 ms。当前仍只在 RTX 5070 Ti 测量，不能外推到嵌入式设备。
 
 ## 动态排序路线的三轮适配与停止
 
@@ -114,7 +114,7 @@
 | Mass v1 | 分类 + 原始裂纹像素量回归 | top-6，像素量权重 0.5 | Dice 39.91%，Recall 42.37%，103.46 ms | 像素量不等于二级有效收益，停止 |
 | Utility v1 | 分类 + 冻结二级模型每块 Dice/误报效用回归 | top-6，效用权重 0.25 | Dice 41.34%，Recall 44.86%，105.07 ms | 监督虽贴近级联目标，泛化仍差，停止 |
 
-Mass v1 的测试块级真实裂纹像素覆盖率为 81.95%，Utility v1 的冻结二级效用覆盖率为 79.14%，但二者都没有转化为最终整图 Recall，说明这些训练配置在当前划分上没有改善级联效果；缺少完整画面上下文是待验证假设，不能据此判定为主要原因。三轮结果已保留在 `outputs/runs/dynamic_roi_grid_pairwise_v1`、`outputs/runs/dynamic_roi_mass_v1`、`outputs/runs/dynamic_roi_utility_v1` 及对应报告中，不再继续调同一排序损失或阈值。
+Mass v1 的测试块级真实裂纹像素覆盖率为 81.95%，Utility v1 的冻结二级效用覆盖率为 79.14%，但二者都没有转化为最终整图 Recall，说明这些训练配置在当前划分上没有改善级联效果；缺少完整画面上下文是待验证假设，不能据此判定为主要原因。三轮结果已保留在 `outputs/runs/legacy/dynamic_roi_grid_pairwise_v1`、`outputs/runs/legacy/dynamic_roi_mass_v1`、`outputs/runs/legacy/dynamic_roi_utility_v1` 及对应报告中，不再继续调同一排序损失或阈值。
 
 当时随后尝试的架构路线为“双通路上下文融合”：一条分支读取 2048×1536 画面的低分辨率上下文，另一条分支读取 12 个原始 512×512 块；在 3×4 网格上融合上下文 token、块特征和位置编码，再输出块分数。低分辨率分支只提供跨块布局和连续性，细裂纹证据仍由原图块分支保留。该路线完成一轮训练后再决定是否进入旋转框或局部裁剪实验。
 
@@ -122,9 +122,9 @@ Mass v1 的测试块级真实裂纹像素覆盖率为 81.95%，Utility v1 的冻
 
 发现并修复动态排序器与 Mass 训练入口的增强错误：旧实现对每块单独镜像、块位置不动，会破坏接缝连续性；现改为对完整 2048×1536 画面镜像，并同步重排块标签和像素量。旧实验及权重保留，其失败不能单独归因于模型架构。Utility 监督由未增强图像的冻结二级输出生成，现禁止在未重算标签时使用增强。3 项可执行检查通过，涵盖真实图像重建、原始掩膜块计数和无效输入拒绝。Mass 第一次 smoke 的覆盖指标误用了对数像素量，后续 smoke_v2 和正式 v1 已改用原始像素数，第一次 smoke 不作为效果证据。
 
-历史计时包含标注读取、指标统计且未预热；此前约 95/106/118 ms 数值保留作历史观测，不再用于严格提速论证。新增 `scripts/benchmark_roi_cascade.py`，在全覆盖与排序两条路径共用解码、块准备、固定批大小 6、分割和 CPU 重建；均预热 3 帧、重复 3 遍，排除标注读取和指标统计，记录权重/清单 SHA256、实际设备名称与显存。测试集已经多次参与开发比较；后续结构决策依据验证集，独立泛化结论仍需外部留出数据。
+历史计时包含标注读取、指标统计且未预热；此前约 95/106/118 ms 数值保留作历史观测，不再用于严格提速论证。新增 `scripts/legacy/benchmark_roi_cascade.py`，在全覆盖与排序两条路径共用解码、块准备、固定批大小 6、分割和 CPU 重建；均预热 3 帧、重复 3 遍，排除标注读取和指标统计，记录权重/清单 SHA256、实际设备名称与显存。测试集已经多次参与开发比较；后续结构决策依据验证集，独立泛化结论仍需外部留出数据。
 
-统一复核结果：验证全覆盖/原 top-6 平均 88.90/85.64 ms、Recall 51.49%/50.69%；测试开发集平均 89.06/84.01 ms、Recall 49.34%/48.37%，分配显存峰值约 410.6/424.8 MiB。当前只证明二级块数下降及小幅延迟变化，尚不能证明等召回效率优势。详见 [审计报告](../outputs/reports/cascade_audit_v2/findings.md)。此处为当时审计结论；双通路融合后续已完成并停止，结果见下节。
+统一复核结果：验证全覆盖/原 top-6 平均 88.90/85.64 ms、Recall 51.49%/50.69%；测试开发集平均 89.06/84.01 ms、Recall 49.34%/48.37%，分配显存峰值约 410.6/424.8 MiB。当前只证明二级块数下降及小幅延迟变化，尚不能证明等召回效率优势。详见 [审计报告](../outputs/reports/legacy/cascade_audit_v2/findings.md)。此处为当时审计结论；双通路融合后续已完成并停止，结果见下节。
 
 已同步并回读两份飞书技术文档：Wiki 版本 109、Docx 版本 15，包含三轮未提升结果、增强缺陷修正、统一计时和限制。此前 Wiki 读取失败源于调用时漏写 token 中的字符，原始链接可正常访问。
 
@@ -139,14 +139,14 @@ Mass v1 的测试块级真实裂纹像素覆盖率为 81.95%，Utility v1 的冻
 | 原固定网格排序 top-6 | 50.85% | 50.69% | 43.14% | 48.37% | 84.01 ms |
 | 双通路上下文 top-6 | 42.03% | 37.38% | 42.75% | 47.55% | 117.64 ms |
 
-结论：验证块级Recall没有超过grid，测试开发块级Recall也低于grid；最终级联没有改善，双通路上下文还增加了一级计算和端到端延迟；当前停止该架构，不继续增加上下文分支或调同一损失。报告保留在 `outputs/runs/dynamic_roi_context_v1`、`outputs/reports/dynamic_roi_context_v1_val_top6.json` 和 `outputs/reports/dynamic_roi_context_v1_test_top6.json`。下一步回到更直接的候选覆盖/二级有效性分析，或补充独立数据后再决定是否重启架构实验。
+结论：验证块级Recall没有超过grid，测试开发块级Recall也低于grid；最终级联没有改善，双通路上下文还增加了一级计算和端到端延迟；当前停止该架构，不继续增加上下文分支或调同一损失。报告保留在 `outputs/runs/legacy/dynamic_roi_context_v1`、`outputs/reports/legacy/dynamic_roi_context_v1_val_top6.json` 和 `outputs/reports/legacy/dynamic_roi_context_v1_test_top6.json`。下一步回到更直接的候选覆盖/二级有效性分析，或补充独立数据后再决定是否重启架构实验。
 
 
 ## 困难样本与漏检分析（2026-11-16）
 
 基于现有 25 个验证组和 13 个测试开发组，按块内裂纹像素量、贴边（边缘 8 像素）、一级是否选中和二级预测统计自动代理困难样本。该分析不把贴边自动等同于跨块、弯曲或分叉，后续仍需人工复核。原排序 top-6 在验证集选中 37/43 个阳性块、测试开发集选中 22/24 个；双通路上下文分别选中37/43、20/24个（2026-11-17按逐块JSON复算，修正旧文36/43）。原排序对 101–1000 裂纹像素块的验证选中率为 76.19%，这类块的二级全覆盖诊断Recall仅 35.17%；大于1000像素块的全覆盖诊断Recall 为 53.70%。测试开发集同类全覆盖诊断Recall 为 50.90% 和 48.83%。
 
-贴边代理块的原排序选中率为验证 81.82%、测试 91.30%，全覆盖诊断Recall仍为49.64%、48.86%。因此当前主要问题不是单一的上下文不足：低像素量块存在一级漏选，已选块又存在二级分割误差。双通路上下文没有改善最终有效 Recall，且平均测试延迟增加到 117.64 ms，停止继续堆叠该架构。逐块记录见 `outputs/reports/tile_difficulty_analysis.json`，汇总见 `outputs/reports/tile_difficulty_analysis.md`。
+贴边代理块的原排序选中率为验证 81.82%、测试 91.30%，全覆盖诊断Recall仍为49.64%、48.86%。因此当前主要问题不是单一的上下文不足：低像素量块存在一级漏选，已选块又存在二级分割误差。双通路上下文没有改善最终有效 Recall，且平均测试延迟增加到 117.64 ms，停止继续堆叠该架构。逐块记录见 `outputs/reports/data_audit/tile_difficulty_analysis.json`，汇总见 `outputs/reports/data_audit/tile_difficulty_analysis.md`。
 
 下一步先人工建立极细、贴边、跨块、弯曲/分叉困难集，补充独立阴性完整画面，再决定是否重启新的一级结构；在此之前不继续搜索同一排序损失或仅靠降低阈值。
 
@@ -158,9 +158,9 @@ Mass v1 的测试块级真实裂纹像素覆盖率为 81.95%，Utility v1 的冻
 
 ## 困难集清单与人工复核入口（2026-11-16）
 
-已将逐块分析转换为可人工复核的困难集清单，生成脚本为 `scripts/build_difficulty_manifest.py`。当前正式目录为 `outputs/reports/difficulty_set_v3`，包含 `manifest.json`、`summary.json` 和 6 张 contact sheet；清单覆盖 60 个阳性块、27 个源图组，来自验证集和测试开发集。类别包括低像素量（≤1000 个标注裂纹像素）、贴边代理（边缘 8 像素）、固定接缝两侧均有裂纹的跨块代理、原排序 top-6 漏选、二级全覆盖诊断Recall<0.30，以及原排序与双通路排序分歧。
+已将逐块分析转换为可人工复核的困难集清单，生成脚本为 `scripts/data/build_difficulty_manifest.py`。当前正式目录为 `outputs/reports/data_audit/difficulty_set_v3`，包含 `manifest.json`、`summary.json` 和 6 张 contact sheet；清单覆盖 60 个阳性块、27 个源图组，来自验证集和测试开发集。类别包括低像素量（≤1000 个标注裂纹像素）、贴边代理（边缘 8 像素）、固定接缝两侧均有裂纹的跨块代理、原排序 top-6 漏选、二级全覆盖诊断Recall<0.30，以及原排序与双通路排序分歧。
 
-该脚本只读取已有整图、标注和预测分析，不修改原始数据。`difficulty_set_v1` 是早期筛选版本，包含负块；`difficulty_set_v2` 没有接缝连续性代理，均保留作历史产物，后续人工复核和样本引用以 v3 为准。接缝两侧判定和贴边仍只是几何代理，不能直接标记为真实跨块、弯曲或分叉；人工复核完成前不据此改变标签或启动新训练。接缝代理原始报告为 `outputs/reports/cross_tile_continuity_v1.json`。
+该脚本只读取已有整图、标注和预测分析，不修改原始数据。`difficulty_set_v1` 是早期筛选版本，包含负块；`difficulty_set_v2` 没有接缝连续性代理，均保留作历史产物，后续人工复核和样本引用以 v3 为准。接缝两侧判定和贴边仍只是几何代理，不能直接标记为真实跨块、弯曲或分叉；人工复核完成前不据此改变标签或启动新训练。接缝代理原始报告为 `outputs/reports/data_audit/cross_tile_continuity_v1.json`。
 
 ## 浅层高分辨率证据排序器（已停止）
 
@@ -173,11 +173,11 @@ Mass v1 的测试块级真实裂纹像素覆盖率为 81.95%，Utility v1 的冻
 | 原排序 top-6 | 50.85% | 50.69% | 43.14% | 48.37% | 84.01 ms | 96.79% |
 | 浅层证据 top-6 | 51.25% | 50.09% | 43.10% | 47.43% | 84.34 ms | 95.41% |
 
-浅层证据的验证块级top-6 Recall低于grid，测试开发与grid相同；没有提高测试开发整图级联Recall或Dice，且候选像素覆盖在测试开发集下降。该路线完成一轮后停止，不继续叠加浅层分支、调整池化或重复搜索同一损失。权重和报告保留在 `outputs/runs/dynamic_roi_shallow_v1`、`outputs/reports/dynamic_roi_shallow_v1_val_top6.json` 和 `outputs/reports/dynamic_roi_shallow_v1_test_top6.json`；正式入口已支持 `--ranker-arch shallow`。
+浅层证据的验证块级top-6 Recall低于grid，测试开发与grid相同；没有提高测试开发整图级联Recall或Dice，且候选像素覆盖在测试开发集下降。该路线完成一轮后停止，不继续叠加浅层分支、调整池化或重复搜索同一损失。权重和报告保留在 `outputs/runs/legacy/dynamic_roi_shallow_v1`、`outputs/reports/legacy/dynamic_roi_shallow_v1_val_top6.json` 和 `outputs/reports/legacy/dynamic_roi_shallow_v1_test_top6.json`；正式入口已支持 `--ranker-arch shallow`。
 
 ## refine二级适配与当前级联（2026-11-16）
 
-`MobileNetV3LargeRefineUNet` 在轻量U-Net恢复全分辨率后增加SeparableBlock(24,24)，其余编码器、skip、训练输入及损失沿用基础轻量模型。43轮早停，最佳28轮：验证切块Dice46.62%、Recall57.18%、Precision39.35%，阴性切块误报75.49%；测试开发切块Dice41.76%、Recall49.36%，阴性切块误报68.18%。权重保存在 `outputs/runs/tack_mobilenetv3_large_refine_v1/best.pt`。切块评价batch与整图基准不同，数值微差不强行合并。
+`MobileNetV3LargeRefineUNet` 在轻量U-Net恢复全分辨率后增加SeparableBlock(24,24)，其余编码器、skip、训练输入及损失沿用基础轻量模型。43轮早停，最佳28轮：验证切块Dice46.62%、Recall57.18%、Precision39.35%，阴性切块误报75.49%；测试开发切块Dice41.76%、Recall49.36%，阴性切块误报68.18%。权重保存在 `outputs/runs/stage2/tack_mobilenetv3_large_refine_v1/best.pt`。切块评价batch与整图基准不同，数值微差不强行合并。
 
 冻结refine eager FP32的全覆盖/grid top-6整图对照已完成：验证Dice46.63/50.47%、Recall57.19/55.78%，平均121.80/94.79ms；测试开发Dice41.77/44.86%、Recall49.36/48.27%，平均133.00/102.20ms。完整Precision、P95、候选覆盖及显存见[状态表](project_status.md)。四份 `outputs/reports/refine_{full,ranked}_{val,test}.json` 是当前质量对照证据；主机历史平均提速约23.2%伴随Recall下降1.09个百分点，不等于等召回或端侧优势。
 
@@ -185,17 +185,17 @@ Mass v1 的测试块级真实裂纹像素覆盖率为 81.95%，Utility v1 的冻
 
 ## 整图无候选跳过校准（2026-11-16）
 
-`scripts/calibrate_frame_skip.py` 对完整画面计算最高块概率、top-6第六高概率及top-6均值；仅用验证集sweep阈值。验证20阳性/5阴性，最高块阈值0.7时阳性Recall90%、阴性误触发60%；误触发降至20%时Recall80%，降至0%时Recall65%。另外两种分数未形成可用折中。测试开发13组全阳性，无法估计阴性跳过收益。继续关闭整图跳过，证据为 `outputs/reports/frame_skip_calibration_grid_v1.json`。
+`scripts/legacy/calibrate_frame_skip.py` 对完整画面计算最高块概率、top-6第六高概率及top-6均值；仅用验证集sweep阈值。验证20阳性/5阴性，最高块阈值0.7时阳性Recall90%、阴性误触发60%；误触发降至20%时Recall80%，降至0%时Recall65%。另外两种分数未形成可用折中。测试开发13组全阳性，无法估计阴性跳过收益。继续关闭整图跳过，证据为 `outputs/reports/legacy/frame_skip_calibration_grid_v1.json`。
 
 ## 困难集视觉抽样（2026-11-16）
 
-抽样查看v3的cross_tile_proxy、low_pixel_mass和ranker_missed：可见极细、低对比、贴边裂纹，也混有接缝、构件边缘和纹理；只能确认部分跨接缝方向连续样例。未自动修改标签；`needs_manual_review`不变，完整人工形态审核仍未完成。记录见 `outputs/reports/difficulty_set_v3/visual_audit.md`。后续evidence在人工全面复核之前已执行，属于既有实验；该事实不应被“先不训练”的旧计划掩盖。
+抽样查看v3的cross_tile_proxy、low_pixel_mass和ranker_missed：可见极细、低对比、贴边裂纹，也混有接缝、构件边缘和纹理；只能确认部分跨接缝方向连续样例。未自动修改标签；`needs_manual_review`不变，完整人工形态审核仍未完成。记录见 `outputs/reports/data_audit/difficulty_set_v3/visual_audit.md`。后续evidence在人工全面复核之前已执行，属于既有实验；该事实不应被“先不训练”的旧计划掩盖。
 
 ## TorchScript/FP16导出尝试及撤回结论（2026-11-16—17）
 
 ### FP32导出与主机历史基准
 
-`scripts/export_torchscript.py` 生成 `deploy/refine_fp32.ts`，CPU单合成输入1×3×512×512与eager最大/平均logit误差为0。单块batch=1、warmup10、repeats100的主机基准：CPU eager/JIT平均86.43/77.74ms、P95 96.54/82.40ms；GPU平均3.87/4.02ms、P95 4.03/4.54ms。单输入检查不代表多输入一致或完整级联收益；原始结果保留在 `outputs/runs/tack_mobilenetv3_large_refine_v1/deploy/benchmark.json`。
+`scripts/tools/export_torchscript.py` 生成 `deploy/refine_fp32.ts`，CPU单合成输入1×3×512×512与eager最大/平均logit误差为0。单块batch=1、warmup10、repeats100的主机基准：CPU eager/JIT平均86.43/77.74ms、P95 96.54/82.40ms；GPU平均3.87/4.02ms、P95 4.03/4.54ms。单输入检查不代表多输入一致或完整级联收益；原始结果保留在 `outputs/runs/stage2/tack_mobilenetv3_large_refine_v1/deploy/benchmark.json`。
 
 随后完成JIT全覆盖与top-6的历史级联报告。以下均为当时观测，未通过后续严格CUDA一致性验收：
 
@@ -230,7 +230,7 @@ Mass v1 的测试块级真实裂纹像素覆盖率为 81.95%，Utility v1 的冻
 
 独立实例分别加载best.pt和已保存FP32 JIT文件，不共享模型、不转换half；依次使用固定随机种子42/7/8和一个真实验证A块，batch=1。CPU四项最大/平均差均0；CUDA首项0，后续max/mean分别0.28264/0.006105、0.28641/0.008326、0.91796/0.007967，严格assert_close(rtol=1e-5,atol=1e-6)失败，输出有限。本次四输入二值掩膜差异均0，只能描述这四项结果，不能推断全数据一致。后端根因仍未确认，且未覆盖batch=6。
 
-当前质量基线恢复明确为eager FP32。FP32 JIT、运行时half和独立FP16均需进一步验证；ONNX、INT8、目标设备/算子/能耗尚未完成。只读复验脚本与结构化结果存于 `outputs/reports/documentation_audit_20261117/`，不修改模型权重。
+当前质量基线恢复明确为eager FP32。FP32 JIT、运行时half和独立FP16均需进一步验证；ONNX、INT8、目标设备/算子/能耗尚未完成。只读复验脚本与结构化结果存于 `outputs/reports/data_audit/documentation_audit_20261117`，不修改模型权重。
 
 ## evidence V1.1：从smoke到正式停止（2026-11-16）
 
@@ -243,7 +243,7 @@ Smoke验证/测试开发块top-6 Recall51.16%/50.00%，仅验证流程。正式3
 | 验证 | 50.43% | 53.52% | 47.68% | 90.34% | 92.44/96.38 | 545.07MiB |
 | 测试开发 | 42.23% | 42.54% | 41.93% | 85.13% | 91.84/94.82 | 545.07MiB |
 
-冻结refine eager FP32级联后，两集合的候选覆盖和最终Recall均低于grid；一轮正式尝试后停止，不继续重复局部池化/排序损失路径。历史平均延迟并未更高，不以“变慢”为停止理由；显存仅略增，也不是主因。权重保留在 `outputs/runs/dynamic_roi_evidence_v1/best.pt`，报告为 `outputs/reports/dynamic_roi_evidence_v1_{val,test}_top6.json`。它未替换grid默认对照。
+冻结refine eager FP32级联后，两集合的候选覆盖和最终Recall均低于grid；一轮正式尝试后停止，不继续重复局部池化/排序损失路径。历史平均延迟并未更高，不以“变慢”为停止理由；显存仅略增，也不是主因。权重保留在 `outputs/runs/legacy/dynamic_roi_evidence_v1/best.pt`，报告为 `outputs/reports/dynamic_roi_evidence_v1_{val,test}_top6.json`。它未替换grid默认对照。
 
 ## 回归检查与文档核对
 
@@ -251,4 +251,4 @@ Smoke验证/测试开发块top-6 Recall51.16%/50.00%，仅验证流程。正式3
 
 ## 困难样本指标口径修正（2026-11-17）
 
-核对逐块JSON发现，历史困难分析TP/FP/FN来自全覆盖二级诊断，未选块Recall并非门控后的有效Recall；真实级联未选区域Recall为0。自动困难集仍可用于筛选，但不把全覆盖诊断当最终级联。context验证选中块按逐块记录为37/43，修正旧文36/43。原始JSON保留，独立复算见 `outputs/reports/documentation_audit_20261117/difficulty_recheck.json`。
+核对逐块JSON发现，历史困难分析TP/FP/FN来自全覆盖二级诊断，未选块Recall并非门控后的有效Recall；真实级联未选区域Recall为0。自动困难集仍可用于筛选，但不把全覆盖诊断当最终级联。context验证选中块按逐块记录为37/43，修正旧文36/43。原始JSON保留，独立复算见 `outputs/reports/data_audit/documentation_audit_20261117/difficulty_recheck.json`。

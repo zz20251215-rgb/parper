@@ -22,7 +22,7 @@ E F G H
 I L M N
 ```
 
-尺寸按宽×高表示。以整图左上角为原点，x向右、y向下；列c=0…3、行r=0…2，块占半开区域 `[512c,512(c+1)) × [512r,512(r+1))`。A–D、E–H、I/L/M/N分别对应r=0、1、2。图像和原始多类别掩膜按同样坐标无缩放拼接，得到2048×1536。代码契约在 `src/tile_geometry.py`；拼接入口为 `scripts/stitch_tack.py`。
+尺寸按宽×高表示。以整图左上角为原点，x向右、y向下；列c=0…3、行r=0…2，块占半开区域 `[512c,512(c+1)) × [512r,512(r+1))`。A–D、E–H、I/L/M/N分别对应r=0、1、2。图像和原始多类别掩膜按同样坐标无缩放拼接，得到2048×1536。代码契约在 `src/core/tile_geometry.py`；拼接入口为 `scripts/data/stitch_tack.py`。
 
 按源图组固定种子42划分90/25/13组，二级样本1080/300/156张；阳性切块196/43/24张，完整画面阳性82/20/13张、阴性8/5/0张。清单随数据保存在 `data/processed/TACK_Tunnel_B/manifest.json` 和 `full_frames/manifest.json`。不重新随机拆分切块，不跨集合拼图，不修改原始数据与标签。
 
@@ -30,7 +30,7 @@ I L M N
 
 ### 训练与推理尺度
 
-系统每帧接收 12 张同步的 512×512 相机原图。一级按相机输出分数，二级处理选中的原图并返回对应相机的掩膜。2048×1536 拼接图用于展示和历史评估。[当前相机级联结果](camera_cascade_results.md)
+系统每帧接收 12 张同步的 512×512 相机原图。一级按相机输出分数，二级处理选中的原图并返回对应相机的掩膜。2048×1536 拼接图用于展示和历史评估。[当前相机级联结果](cascade/camera_cascade_results.md)
 
 一级grid训练样本是完整画面组，张量为 `B×12×3×512×512`；推理也读取同样12块。它保留细节，同时付出全部12块轻量编码的成本，因此“只分割6块”不等于系统计算量或延迟减半。
 
@@ -46,7 +46,7 @@ I L M N
 
 ### 当前保留的grid结构
 
-实现：`src/dynamic_roi.py::MobileNetV3SmallGridRanker`；权重：`outputs/runs/dynamic_roi_grid_v1/best.pt`。早期 `dynamic_roi_mobilenetv3_small_v1` 是特征拼接MLP架构，不可混用其权重。
+实现：`src/legacy/dynamic_roi.py::MobileNetV3SmallGridRanker`；权重：`outputs/runs/legacy/dynamic_roi_grid_v1/best.pt`。早期 `dynamic_roi_mobilenetv3_small_v1` 是特征拼接MLP架构，不可混用其权重。
 
 | 模块 | 张量/操作 | 作用 |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ I L M N
 
 ### 当前训练入口的明确设置
 
-`scripts/train_dynamic_roi.py` 当前支持 `--arch grid|shallow|evidence`。训练按完整画面阳性/阴性分组做带放回加权采样，期望组级1:1，每轮90组，batch=4；不等于块级正负1:1。Adam学习率1e-3，默认30轮，不使用二级的冻结编码器/早停规则。按验证top-6阳性块Recall最高值保存best；并列时保留先前权重。
+`scripts/legacy/train_dynamic_roi.py` 当前支持 `--arch grid|shallow|evidence`。训练按完整画面阳性/阴性分组做带放回加权采样，期望组级1:1，每轮90组，batch=4；不等于块级正负1:1。Adam学习率1e-3，默认30轮，不使用二级的冻结编码器/早停规则。按验证top-6阳性块Recall最高值保存best；并列时保留先前权重。
 
 损失为加权BCEWithLogits：每batch的 `pos_weight=clamp(负块数/max(正块数,1),1,12)`。默认pairwise权重0；可选成对正负排序损失是已失败的历史消融，不作为当前新增计划。训练入口保存best、history和metrics，尚未像二级一样自动保存完整config/train.log，复现实验需额外记录命令和代码版本，不能声称所有历史一级目录都有完整配置快照。
 
@@ -73,7 +73,7 @@ smoke只验证流程；正式30轮训练最佳第10轮，验证/测试开发块�
 
 ## 第二层：轻量精细分割与refine适配
 
-实现：`src/mobilenet_unet.py`。MobileNetV3-Large编码器使用官方ImageNet V2预训练，分类头不参与；保留五级skip特征。解码器和细化块随机初始化。
+实现：`src/stage2/mobilenet_unet.py`。MobileNetV3-Large编码器使用官方ImageNet V2预训练，分类头不参与；保留五级skip特征。解码器和细化块随机初始化。
 
 | 阶段 | 通道×高×宽（512输入） | 解码操作 |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ Adam，解码器初始lr1e-3、编码器1e-4；前三轮冻结编码器及BN，�
 
 一级分别报告阳性块Recall和裂纹像素候选覆盖率，两者不能混用。对当前仅候选区域产生预测的系统，`最终Recall=候选真实裂纹像素覆盖率×已覆盖真实裂纹像素的分割Recall`；候选覆盖是上限，但块级准确率不是。
 
-统一入口为 `scripts/benchmark_roi_cascade.py`：固定二级权重、split、batch=6、warmup=3、repeats=3，使用CUDA同步计时。范围包含图像解码、全部块准备/搬运、可选一级、选块分割、阈值与CPU重建；标注I/O和指标排除。质量只累计首遍，每遍均纳入延迟。报告保存权重与manifest哈希、设备、精度、平均/P95及allocated/reserved峰值；历史缓存本地文件、离线顺序帧不能代替实时数据流。
+统一入口为 `scripts/legacy/benchmark_roi_cascade.py`：固定二级权重、split、batch=6、warmup=3、repeats=3，使用CUDA同步计时。范围包含图像解码、全部块准备/搬运、可选一级、选块分割、阈值与CPU重建；标注I/O和指标排除。质量只累计首遍，每遍均纳入延迟。报告保存权重与manifest哈希、设备、精度、平均/P95及allocated/reserved峰值；历史缓存本地文件、离线顺序帧不能代替实时数据流。
 
 当前refine测试开发集全覆盖→grid top-6：Dice41.77→44.86%，Recall49.36→48.27%，平均133.00→102.20ms，候选像素覆盖96.79%。这证明当前主机上存在减块与质量/延迟折中，尚未证明相同Recall下明显提速；阴性整图误报、目标设备、能耗和几何误差均未达验收。不同二级模型、旧未预热计时、不同后端或不同精度结果必须单独标记，不能交叉拼接成收益。
 

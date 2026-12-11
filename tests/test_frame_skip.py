@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.calibrate_frame_skip import sweep
+from scripts.legacy.calibrate_frame_skip import sweep
 
 
 class FrameSkipCalibrationTests(unittest.TestCase):

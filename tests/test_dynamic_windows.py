@@ -2,7 +2,7 @@ import unittest
 
 import torch
 
-from src.dynamic_windows import FIXED, SHIFTED, select_policy, window_scores
+from src.legacy.dynamic_windows import FIXED, SHIFTED, select_policy, window_scores
 
 
 class DynamicWindowTests(unittest.TestCase):

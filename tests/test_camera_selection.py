@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from scripts.evaluate_camera_selection import calibrate_threshold, selected_cameras, selection_metrics
+from scripts.stage1.evaluate_camera_selection import calibrate_threshold, selected_cameras, selection_metrics
 
 
 class CameraSelectionTests(unittest.TestCase):
