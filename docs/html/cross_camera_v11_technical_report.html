@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨相机 v11 技术报告</title>
+  <meta name="description" content="v11 三主干消融、prob_03_gap 与 prob_gap 口径、真实 JSON 指标和 Stage 2 v4 联动">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html" aria-current="page">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">Stage 1 · 三主干轻量化消融</p>
+      <h1>跨相机 v11 技术报告</h1>
+      <p class="lead">v11 保持 v10_oof 的双头证据排序结构，对视觉主干做三组同口径 OOF 消融。large_p9、small_p9、shufflenet_x1_0 的参数量分别为 396,826、458,042、549,406；Stage 1 均值/P95 时延分别为 16.66/19.49、7.99/9.39、12.45/13.51 ms。v10_oof 的 Test Win Rate 仍为最高 96.15%，v11_shufflenet 以 12.45 ms 和 88.85% Test 覆盖率成为轻量备选。</p>
+      <div class="meta"><span>数据：comparison.json 与 camera_cascade_v11_*_oof.json</span><span>训练：5 折 OOF 校准，65 轮 EMA</span><span>门控：prob_03_gap</span><span>设备：RTX 5070 Ti Laptop GPU</span></div>
+
+      <h2 id="scope">实验范围与口径</h2>
+      <p>v11 消融只替换 Stage 1 视觉主干，保留相机顺序、位置编码、双头结构、OOF 折分、65 轮 EMA、路由实现与验证阈值。所有正文表格的 v11 端到端结果采用 <code>prob_03_gap</code>：概率阈值 0.03 与 gap=5.0 同时生效。</p>
+      <div class="callout warning">
+        <p><strong>口径差异</strong>：<code>prob_03_gap</code> 是概率门控与断层截断联合策略，<code>prob_gap</code> 只应用 gap=5.0。两者在比较时不得互相替换。原报告正文中部分 v11 数值与 JSON 不一致，本页以真实 JSON 为准。</p>
+      </div>
+
+      <h2 id="model-comparison">三主干总对比</h2>
+      <figure>
+        <img src="assets/charts/v10_v11_pareto_tradeoff.svg" alt="v10 与 v11 三主干的 Stage 1 时延、测试胜率、参数量和门控 Dice">
+        <figcaption>v11 消融结果。气泡大小表示参数规模；v11_shufflenet 在较低时延下保持 93.16% Test Win Rate，v11_small 的 Stage 1 时延最低但候选覆盖下降。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模型</th><th class="num">参数</th><th class="num">Stage 1 均值/P95</th><th class="num">Val/Test Win Rate</th><th class="num">Val top-6 覆盖</th><th class="num">Test top-6 覆盖</th></tr></thead>
+          <tbody>
+            <tr><td>v10_oof（large[:13]）</td><td class="num">1,062,122</td><td class="num">19.78 / 24.32 ms</td><td class="num">89.92% / 96.15%</td><td class="num">97.97%</td><td class="num">100.00%</td></tr>
+            <tr><td>v11_large_p9</td><td class="num">396,826</td><td class="num">16.66 / 19.49 ms</td><td class="num">86.56% / 92.74%</td><td class="num">96.44%</td><td class="num">96.64%</td></tr>
+            <tr><td>v11_small_p9</td><td class="num">458,042</td><td class="num">7.99 / 9.39 ms</td><td class="num">79.33% / 86.75%</td><td class="num">78.07%</td><td class="num">96.40%</td></tr>
+            <tr><td>v11_shufflenet_x1_0</td><td class="num">549,406</td><td class="num">12.45 / 13.51 ms</td><td class="num">86.30% / 93.16%</td><td class="num">85.09%</td><td class="num">99.76%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>相对 v10，v11_large 减少 62.6% 参数，Stage 1 均值时延下降 15.7%，Test Win Rate 下降 3.41 个百分点；v11_shufflenet 减少 48.3% 参数，时延下降 37.0%，Test Win Rate 下降 2.99 个百分点；v11_small 时延下降 59.6%，Test 候选覆盖率在 prob_03_gap 下降至 69.17%。Stage 1 top-6 覆盖率不能替代概率门控后的端到端覆盖，前者按排序预算固定 6 路，后者会跳过纯阴性帧并截断尾部。</p>
+
+      <h2 id="prob03gap">prob_03_gap 选路、覆盖、漏帧与 Dice</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模型</th><th>集合</th><th class="num">选路</th><th class="num">覆盖</th><th class="num">漏帧</th><th class="num">Dice</th></tr></thead>
+          <tbody>
+            <tr><td>v11_large_p9</td><td>Val</td><td class="num">1.76</td><td class="num">80.91%</td><td class="num">3/20</td><td class="num">48.66%</td></tr>
+            <tr><td>v11_large_p9</td><td>Test</td><td class="num">1.69</td><td class="num">87.05%</td><td class="num">3/13</td><td class="num">49.11%</td></tr>
+            <tr><td>v11_small_p9</td><td>Val</td><td class="num">1.88</td><td class="num">69.03%</td><td class="num">4/20</td><td class="num">50.84%</td></tr>
+            <tr><td>v11_small_p9</td><td>Test</td><td class="num">1.54</td><td class="num">69.17%</td><td class="num">5/13</td><td class="num">40.78%</td></tr>
+            <tr><td>v11_shufflenet_x1_0</td><td>Val</td><td class="num">1.96</td><td class="num">68.85%</td><td class="num">2/20</td><td class="num">45.46%</td></tr>
+            <tr><td>v11_shufflenet_x1_0</td><td>Test</td><td class="num">1.77</td><td class="num">88.85%</td><td class="num">3/13</td><td class="num">48.53%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="assets/charts/v9_v11_gating_comparison.svg" alt="v9、v10 与 v11 在验证集和测试集上的候选覆盖及 Dice">
+        <figcaption>门控覆盖与 Dice。v11_small 的 Test 覆盖率 69.17% 限制最终输出；v11_shufflenet 通过 spearman 关系排序把覆盖率提高到 88.85%。</figcaption>
+      </figure>
+      <p><code>prob_gap</code> 只按 gap=5.0 选路。以 large_p9 为例，Val 平均 3.96 路、覆盖 86.03%、漏帧 0/20、Dice 47.75%；Test 平均 2.15 路、覆盖 88.50%、漏帧 2/13、Dice 48.48%。该结果用于解释概率门控的影响，不能写成 <code>prob_03_gap</code> 的数值。</p>
+
+      <h2 id="trunk-analysis">三主干分析</h2>
+      <h3>large_p9</h3>
+      <p>参数 396,826，较 v10 减少 62.6%。Stage 1 均值 16.66 ms，Test Win Rate 92.74%，prob_03_gap Test 覆盖 87.05%、Dice 49.11%。Test Dice 高于 v10 的 47.63%，但候选漏帧从 1/13 增至 3/13，说明该主干在已选区域分割上更强，前端覆盖损失抵消了部分收益。</p>
+      <h3>small_p9</h3>
+      <p>参数 458,042，Stage 1 均值 7.99 ms，是三组中最低。Test Win Rate 86.75%，prob_03_gap 覆盖 69.17%、漏帧 5/13、Dice 40.78%。Val Dice 50.84% 高于同口径 large，但 Test 覆盖与 Dice 明显下降，业务路径暂不使用。</p>
+      <h3>shufflenet_x1_0</h3>
+      <p>参数 549,406，Stage 1 均值 12.45 ms。Test Win Rate 93.16%，prob_03_gap 覆盖 88.85%、漏帧 3/13、Dice 48.53%；Val 覆盖 68.85%、漏帧 2/20、Dice 45.46%。Test 端表现接近 large，时延低 4.21 ms，作为轻量备选保留。</p>
+
+      <h2 id="failure-case">典型退化案例</h2>
+      <p>Val 的 <code>TB_Camera4_000662</code> 含 22,995 个裂缝像素，真实裂缝位于第 0 行 A/B/C/D。v10_oof 将 C/D/B 排在前 3，p≈0.80，成功压制第 2 行干扰块 L（s=-2.53，p=0.218）。v11_shufflenet 将无裂缝干扰块 L/I 排在第 1–2，分数 3.23/2.58、概率 0.525/0.430，随后被 gap&gt;5.0 截断，导致真实块 C/B/D 未进入列表，该帧覆盖率归零。</p>
+      <p>该案例说明 v11 的轻量主干在强结构干扰与真裂缝共存时，局部证据排序会偏离。v11 后续筛选应以这类帧的逐帧覆盖为准，不能只读取整集合平均 Win Rate。</p>
+
+      <h2 id="stage2-link">与 Stage 2 v4 的联动</h2>
+      <p>v10_oof + CrackHybridUNet v4_oof 的验证级联 Dice 62.74%、Recall 58.46%，Test 级联 Dice 47.56%、Recall 50.89%。v11 正文表中的 Dice 来自 comparison.json 的 <code>prob_03_gap</code> 字段，表示该 Stage 1 门控结果在当前级联评测中的最终分割指标；正式级联文件 <code>camera_cascade_v11_*_oof.json</code> 另含完整逐帧记录。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模型</th><th class="num">Val 级联 Dice</th><th class="num">Test 级联 Dice</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>v10_oof + v4</td><td class="num">62.74%</td><td class="num">47.56%</td><td>质量主档</td></tr>
+            <tr><td>v11_large + v4</td><td class="num">48.66%</td><td class="num">49.11%</td><td>最小参数候选</td></tr>
+            <tr><td>v11_shufflenet + v4</td><td class="num">45.46%</td><td class="num">48.53%</td><td>轻量备选</td></tr>
+            <tr><td>v11_small + v4</td><td class="num">50.84%</td><td class="num">40.78%</td><td>低时延实验档</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>表内 v11 数值与 <code>comparison.json</code> 的 <code>prob_03_gap</code> 一致；不得把 <code>prob_gap</code> 的选路结果拼接进来。v11_large 的 Test Dice 略高于 v10，但漏帧 3/13；v11_small 的 Test Dice 40.78%，覆盖率 69.17%，业务档仍以覆盖率和漏帧优先。</p>
+
+      <h2 id="artifacts">复现与文件</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>模型实现</td><td><code>src/camera_ranker.py</code></td></tr>
+            <tr><td>v11 large 指标</td><td><code>outputs/runs/cross_camera_ranker_v11_large_p9_oof/comparison.json</code></td></tr>
+            <tr><td>v11 small 指标</td><td><code>outputs/runs/cross_camera_ranker_v11_small_p9_oof/comparison.json</code></td></tr>
+            <tr><td>v11 shufflenet 指标</td><td><code>outputs/runs/cross_camera_ranker_v11_shufflenet_x1_0_oof/comparison.json</code></td></tr>
+            <tr><td>正式级联报告</td><td><code>outputs/reports/camera_cascade_v11_{large_p9,small_p9,shufflenet_x1_0}_oof.json</code></td></tr>
+            <tr><td>可视化对比</td><td><code>outputs/reports/cross_camera_v11_compare/index.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

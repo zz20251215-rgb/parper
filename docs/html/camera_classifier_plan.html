@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相机分类实验计划</title>
+  <meta name="description" content="Tunnel B 单路相机二分类实验计划的历史归档，结果收敛至相机分类实验结果，当前主线为 v10_oof/v11">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html" aria-current="page">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">历史阶段归档 · 单路二分类</p>
+      <h1>相机分类实验计划</h1>
+      <p class="lead">本页归档 Tunnel B 轻量一级相机二分类实验计划。该计划已完成训练、校准与同机评估，产出收敛到 <a href="camera_classifier_results.html">相机分类实验结果</a>。单路二分类未替换 grid top-6；当前主线已演进为跨相机证据排序 v10_oof 与 v11 轻量主干。</p>
+      <div class="meta"><span>状态：历史阶段归档</span><span>训练：80 轮 × 8 组</span><span>校准：90%/95%/100% 阳性路召回工作点</span><span>当前主线：v10_oof / v11</span></div>
+
+      <div class="callout">
+        <p><strong>归档范围</strong>：本页保留当时的实验目标、数据口径和评估设计。<code>MobileNetV3-Small</code>、<code>ShuffleNetV2 0.5×</code> 与截断 MobileNetV3 的单路分类结果见 <a href="camera_classifier_results.html">结果页</a>；现行 Stage 1 设计见 <a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a>。</p>
+      </div>
+
+      <h2 id="goal">实验目标</h2>
+      <p>同一帧 12 张 512×512 原图由共享权重的单路分类器逐张输出裂纹 logit。统一阈值决定 0–12 路送检，选中图进入冻结 refine 二级，掩膜按相机 ID 返回。计划关注阳性相机召回、阴性误送率、整帧漏选、平均送检路数和端到端 P95。优先寻找与 grid top-6 质量匹配且平均 ≤4 路的成本点。</p>
+
+      <h2 id="data-protocol">数据与校准协议</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>设置</th></tr></thead>
+          <tbody>
+            <tr><td>划分</td><td>70 张拟合帧、20 张校准帧、25 张验证帧、13 张测试开发帧，按整帧留出</td></tr>
+            <tr><td>阳性相机图</td><td>拟合 165 张、校准 31 张；校准与拟合不共享源帧</td></tr>
+            <tr><td>训练</td><td>ImageNet 初始化、按拟合集阴阳比例加权 BCE、AdamW、5 轮预热、余弦衰减、BF16 前向</td></tr>
+            <tr><td>轮次</td><td>8 组配置各跑满 80 轮，保留最佳与末轮权重</td></tr>
+            <tr><td>阈值</td><td>从同一校准组确定 90%、95%、100% 观测阳性路召回的阈值，冻结后评估</td></tr>
+            <tr><td>决策顺序</td><td>整帧漏选、阳性路召回、平均路数、候选覆盖、AP，最后才比较 P95 时延</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="candidates">候选模型</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>候选</th><th>设置</th><th>回答的问题</th></tr></thead>
+          <tbody>
+            <tr><td>MobileNetV3-Small 512</td><td>ImageNet 初始化，平均+最大池化二分类头，输入 512</td><td>标准轻量模型在统一训练与校准下的可达工作点</td></tr>
+            <tr><td>MobileNetV3-Small 384/256</td><td>同一主干，较低输入分辨率</td><td>降输入分辨率能否减少送检路数而不丢召回</td></tr>
+            <tr><td>ShuffleNetV2 0.5× 512</td><td>匹配分类头与输入</td><td>更低算力模型在本机批量 12 路的实际收益</td></tr>
+            <tr><td>截断 MobileNetV3-Small</td><td>步幅 4/8/16 单通道证据图，均值、最大值与 Top-8 池化</td><td>保留稀疏细裂纹局部证据时，浅层截断能节省多少成本</td></tr>
+            <tr><td>局部掩膜辅助监督</td><td>用原始掩膜训练浅层证据图，部署接口不变</td><td>局部监督能否改善低面积阳性召回</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="metrics">指标口径</h2>
+      <ul>
+        <li>阳性相机召回 = 已送入二级的阳性图数 / 全部阳性图数；阴性误送率 = 已送入二级的阴性图数 / 全部阴性图数。</li>
+        <li>阳性整帧漏选指该帧没有任何阳性图进入二级；单阳性帧单独报告分子和分母。</li>
+        <li>候选像素覆盖 = 入选图中的裂缝像素数 / 全部裂缝像素数；全局覆盖与低面积阳性召回、整帧漏选一起看。</li>
+        <li>端到端计时包含批量预处理、传输、一级、路由、实际二级调用和输出回传；绝对帧时延预算由目标设备确定。</li>
+        <li>同预算随机 K 路的预期阳性召回与像素覆盖均为 K/12，用作成本对照，不用准确率替代召回。</li>
+      </ul>
+
+      <h2 id="result-link">结果去向</h2>
+      <p>8 组配置全部完成 80 轮训练。B 验证集最省工作点平均仍需 5.56 路；95% 校准点 MobileNetV3 512 三个种子平均送入 7.40–8.24 路，ShuffleNetV2 为 8.08 路。测试开发集仍出现单阳性帧漏选，水渍阴性图 6/6 被误送。单路分类未替换 grid top-6，详见 <a href="camera_classifier_results.html">结果页</a>。</p>
+
+      <h2 id="current">与当前主线的关系</h2>
+      <p>单路分类器把 12 路视为独立样本，缺少同帧相机之间的联合关系。v10_oof 在共享主干之外加入空间证据、全局证据与 3×4 位置编码，并用双头分别处理背景概率和相对排序。推荐档 p≥0.30、gap=5.0 把 Val 平均送检降到 1.64 路，Test 平均 2.15 路；v11_shufflenet 提供 12.45 ms 的轻量备选。</p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动态窗口实验结果</title>
+  <meta name="description" content="动态窗口 v1/v2 在 Tunnel B 与 Tunnel A/C 的 Dice、Recall、覆盖、窗口数与停线原因">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html" aria-current="page">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">历史探索归档 · v1/v2 与跨隧道压力测试</p>
+      <h1>动态窗口实验结果</h1>
+      <p class="lead">动态窗口 v1/v2 在 Tunnel B 验证集和测试开发集完成同域评估，并在 Tunnel A/C 上做冻结权重跨隧道压力测试。v2 剩余分数阈值把 Tunnel B 验证平均窗口数从 6.00 降到 4.16，最终 Recall 点估计接近基线，候选覆盖低 2.16 个百分点；风险头平均 3.36 个窗口，最终 Recall 低 6.65 个百分点。跨隧道 A/C 的冻结 v2 风险头 Dice 34.52%、Recall 38.07%，相对 Tunnel B 测试 Dice 下降 13.42 个百分点、Recall 下降 12.00 个百分点，路线停线。</p>
+      <div class="meta"><span>状态：历史探索归档</span><span>Tunnel B：25 验证 / 13 测试</span><span>Tunnel A/C：100 帧，81 阳性 / 19 阴性</span><span>当前主线：v10_oof + v4_oof</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">B 验证 v2 风险头窗口</div><div class="kpi-value">3.36</div><div class="kpi-note">Recall 49.14%，Dice 49.10%</div></div>
+        <div class="kpi-card"><div class="kpi-label">B 测试 v2 风险头窗口</div><div class="kpi-value">3.31</div><div class="kpi-note">Recall 50.07%，Dice 47.94%</div></div>
+        <div class="kpi-card"><div class="kpi-label">A/C v2 风险头 Dice</div><div class="kpi-value">34.52%</div><div class="kpi-note">平均 3.35 窗，漏选 10/81</div></div>
+        <div class="kpi-card"><div class="kpi-label">A/C 相对 B Test Dice</div><div class="kpi-value">−13.42%</div><div class="kpi-note">Recall 相对下降 12.00 个百分点</div></div>
+      </div>
+
+      <h2 id="tunnel-b">Tunnel B 同域结果</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>数据</th><th>策略</th><th class="num">平均窗数</th><th class="num">候选覆盖</th><th class="num">最终 Recall</th><th class="num">最终 Dice</th><th class="num">整帧漏选/阳性帧</th><th class="num">均值/P95 ms</th></tr></thead>
+          <tbody>
+            <tr><td>B 验证</td><td>原 grid top-6</td><td class="num">6.00</td><td class="num">96.52%</td><td class="num">55.79%</td><td class="num">50.48%</td><td class="num">0/20</td><td class="num">99.0/109.1</td></tr>
+            <tr><td>B 验证</td><td>全覆盖</td><td class="num">12.00</td><td class="num">100.00%</td><td class="num">57.19%</td><td class="num">46.63%</td><td class="num">0/20</td><td class="num">125.3/139.0</td></tr>
+            <tr><td>B 验证</td><td>v2 固定三窗</td><td class="num">3.00</td><td class="num">77.99%</td><td class="num">49.78%</td><td class="num">50.97%</td><td class="num">0/20</td><td class="num">73.8/82.9</td></tr>
+            <tr><td>B 验证</td><td>v2 固定六窗</td><td class="num">6.00</td><td class="num">96.87%</td><td class="num">56.11%</td><td class="num">50.56%</td><td class="num">0/20</td><td class="num">86.5/100.3</td></tr>
+            <tr><td>B 验证</td><td>v2 平移三窗</td><td class="num">3.00</td><td class="num">78.23%</td><td class="num">48.62%</td><td class="num">51.39%</td><td class="num">0/20</td><td class="num">69.3/78.8</td></tr>
+            <tr><td>B 验证</td><td>v2 平移六窗</td><td class="num">6.00</td><td class="num">96.27%</td><td class="num">57.12%</td><td class="num">50.83%</td><td class="num">0/20</td><td class="num">84.6/93.5</td></tr>
+            <tr><td>B 验证</td><td>v2 风险头停选</td><td class="num">3.36</td><td class="num">78.87%</td><td class="num">49.14%</td><td class="num">49.10%</td><td class="num">0/20</td><td class="num">71.4/80.3</td></tr>
+            <tr><td>B 验证</td><td>v2 剩余分数阈值</td><td class="num">4.16</td><td class="num">94.36%</td><td class="num">56.06%</td><td class="num">51.44%</td><td class="num">0/20</td><td class="num">75.1/87.5</td></tr>
+            <tr><td>B 测试</td><td>原 grid top-6</td><td class="num">6.00</td><td class="num">96.79%</td><td class="num">48.24%</td><td class="num">44.85%</td><td class="num">1/13</td><td class="num">99.1/106.6</td></tr>
+            <tr><td>B 测试</td><td>全覆盖</td><td class="num">12.00</td><td class="num">100.00%</td><td class="num">49.37%</td><td class="num">41.77%</td><td class="num">0/13</td><td class="num">122.6/133.0</td></tr>
+            <tr><td>B 测试</td><td>v2 固定三窗</td><td class="num">3.00</td><td class="num">78.32%</td><td class="num">39.32%</td><td class="num">42.15%</td><td class="num">2/13</td><td class="num">72.9/77.6</td></tr>
+            <tr><td>B 测试</td><td>v2 平移三窗</td><td class="num">3.00</td><td class="num">83.32%</td><td class="num">46.06%</td><td class="num">45.92%</td><td class="num">0/13</td><td class="num">70.6/77.4</td></tr>
+            <tr><td>B 测试</td><td>v2 平移六窗</td><td class="num">6.00</td><td class="num">98.02%</td><td class="num">53.42%</td><td class="num">45.13%</td><td class="num">0/13</td><td class="num">84.4/91.9</td></tr>
+            <tr><td>B 测试</td><td>v2 风险头停选</td><td class="num">3.31</td><td class="num">90.80%</td><td class="num">50.07%</td><td class="num">47.94%</td><td class="num">0/13</td><td class="num">72.3/82.0</td></tr>
+            <tr><td>B 测试</td><td>v2 剩余分数阈值</td><td class="num">3.77</td><td class="num">92.29%</td><td class="num">50.41%</td><td class="num">45.77%</td><td class="num">0/13</td><td class="num">74.4/85.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="acceptance-result">开发门槛判断</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tunnel B 验证条件</th><th>门槛</th><th class="num">v2 分数阈值</th><th class="num">v2 风险头</th></tr></thead>
+          <tbody>
+            <tr><td>平均二级窗口数</td><td>≤4.00</td><td class="num">4.16，超出</td><td class="num">3.36，达到</td></tr>
+            <tr><td>裂纹像素候选覆盖</td><td>≥96.52%</td><td class="num">94.36%，低于</td><td class="num">78.87%，低于</td></tr>
+            <tr><td>完全漏选阳性帧</td><td>0/20</td><td class="num">0/20</td><td class="num">0/20</td></tr>
+            <tr><td>最终 Recall 相对基线</td><td>≤1 个百分点降幅</td><td class="num">+0.28，配对区间未证实非劣</td><td class="num">−6.65，低于门槛</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>v2 分数阈值相对原 top-6 的 Recall 差值为 −0.17 个百分点，95% 配对区间为 −2.96 至 +2.45 个百分点；风险头差值为 −6.24 个百分点，区间 −8.34 至 −4.18 个百分点。两种策略整帧漏选各有 8/50 来自隧道 C。风险头阈值均在 B 校准组选择，正式跨隧道只评估 v2 原策略。</p>
+
+      <h2 id="cross-tunnel">Tunnel A/C 跨隧道压力测试</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>策略</th><th class="num">平均窗数</th><th class="num">候选覆盖</th><th class="num">Recall</th><th class="num">Dice</th><th class="num">漏选阳性帧/81</th><th class="num">误报阴性帧/19</th><th class="num">均值/P95 ms</th></tr></thead>
+          <tbody>
+            <tr><td>原 grid top-6</td><td class="num">6.00</td><td class="num">80.35%</td><td class="num">43.31%</td><td class="num">36.10%</td><td class="num">5</td><td class="num">19</td><td class="num">102.5/110.4</td></tr>
+            <tr><td>全覆盖</td><td class="num">12.00</td><td class="num">100.00%</td><td class="num">49.50%</td><td class="num">31.36%</td><td class="num">0</td><td class="num">19</td><td class="num">126.4/136.6</td></tr>
+            <tr><td>v2 固定六窗</td><td class="num">6.00</td><td class="num">85.84%</td><td class="num">44.73%</td><td class="num">34.16%</td><td class="num">1</td><td class="num">19</td><td class="num">88.0/97.0</td></tr>
+            <tr><td>v2 平移六窗</td><td class="num">6.00</td><td class="num">82.96%</td><td class="num">44.93%</td><td class="num">34.00%</td><td class="num">2</td><td class="num">19</td><td class="num">88.1/95.6</td></tr>
+            <tr><td>v2 风险头停选</td><td class="num">3.35</td><td class="num">67.37%</td><td class="num">38.07%</td><td class="num">34.52%</td><td class="num">10</td><td class="num">18</td><td class="num">74.6/85.1</td></tr>
+            <tr><td>v2 剩余分数阈值</td><td class="num">4.09</td><td class="num">78.42%</td><td class="num">42.14%</td><td class="num">35.35%</td><td class="num">10</td><td class="num">18</td><td class="num">77.7/93.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="assets/charts/dynamic_windows_cross_tunnel.svg" alt="动态窗口 v2 在 Tunnel B 验证、测试与 Tunnel A/C 的 Dice、Recall、Precision 对比">
+        <figcaption>动态窗口 v2 的同域与跨隧道对比。A/C 使用冻结权重，风险头 Dice 34.52%、Recall 38.07%、Precision 31.60%；相对 B 测试 Dice 下降 13.42 个百分点，Recall 下降 12.00 个百分点。</figcaption>
+      </figure>
+      <p>A/C 的 19 张阴性帧里，阈值策略误报帧由 19 降到 18，误报像素从 69,689 增加到 76,220。窗口数下降没有带来稳定的 Dice 或 Recall 改善。跨隧道结果使用 TACK 官方固定版本构建 100 帧；A 含 6 张阴性，C 含 13 张阴性。权重与策略冻结自 Tunnel B，未用 A/C 调参。</p>
+
+      <h2 id="routes">与历史路线对比</h2>
+      <figure>
+        <img src="assets/charts/stage1_routes_comparison.svg" alt="单路分类、动态窗口、grid top-6 与当前 v10/v4 级联的完整对照">
+        <figcaption>路线对照中的动态窗口为风险头策略：Val/Test 平均 3.36/3.31 个窗口，Dice 49.1%/47.9%；当前 v10_oof + v4 的 Val/Test 级联 Dice 为 62.7%/47.6%，平均送检 1.64/2.15 路。</figcaption>
+      </figure>
+
+      <h2 id="stop">停线原因</h2>
+      <ul>
+        <li>Tunnel B 验证候选覆盖门槛未达到：阈值 94.36%，风险头 78.87%，门槛 96.52%。</li>
+        <li>风险头最终 Recall 比基线低 6.65 个百分点，即使平均窗口数降到 3.36。</li>
+        <li>Tunnel A/C 冻结权重出现明显退化，风险头 Dice 34.52%，目标是稳定跨隧道质量。</li>
+        <li>拼接图平移窗口不符合当前每帧 12 路独立相机原图的采集契约，继续优化会偏离主链路。</li>
+      </ul>
+      <p>后续主线回到原图相机选择。v10_oof 在联合 12 路证据上把 Val/Test 平均送检降到 1.64/2.15 路，Test 覆盖率 94.25%、漏帧 1/13；v11_shufflenet 以 12.45 ms Stage 1 均值提供轻量备选。动态窗口权重、策略、逐帧报告与组图保留在 <code>outputs/runs/dynamic_windows_spatial_v2/</code> 与 <code>outputs/reports/dynamic_windows_*</code>。</p>
+
+      <h2 id="reproduce">复现命令</h2>
+      <pre><code>$env:TORCH_HOME = Join-Path (Get-Location) 'tmp/torch'
+$trial = 'outputs/runs/dynamic_windows_reproduction'
+.venv/Scripts/python.exe scripts/train_dynamic_windows.py --context --epochs 32 --output $trial
+.venv/Scripts/python.exe scripts/calibrate_dynamic_windows.py --checkpoint "$trial/best.pt" --output "$trial/policies.json"
+.venv/Scripts/python.exe scripts/benchmark_dynamic_windows.py --checkpoint "$trial/best.pt" --policies "$trial/policies.json" --split val --output tmp/dynamic_windows_b_val_reproduction.json
+.venv/Scripts/python.exe scripts/benchmark_dynamic_windows.py --checkpoint "$trial/best.pt" --policies "$trial/policies.json" --split test --output tmp/dynamic_windows_b_test_reproduction.json</code></pre>
+    </main>
+  </div>
+</body>
+</html>

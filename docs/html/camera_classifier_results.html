@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相机分类实验结果</title>
+  <meta name="description" content="MobileNetV3 384/512、ShuffleNet 90%/95% 校准点、水渍 6/6 误送与单路分类被跨相机排序替代的原因">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html" aria-current="page">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">历史阶段归档 · 单路二分类结果</p>
+      <h1>相机分类实验结果</h1>
+      <p class="lead">单路相机二分类完成 8 组 80 轮训练和 90%/95%/100% 校准点评估。MobileNetV3-Small 512 三个种子在 95% 校准点平均送入 7.40–8.24 路，ShuffleNetV2 0.5× 为 8.08 路；最省的 MobileNetV3 384 在 90% 校准点仍送入 5.56 路，测试开发最终 Recall 40.55%，低于 grid top-6 的 48.25%。水渍阴性图 6/6 被误送，单路分类未进入默认级联。</p>
+      <div class="meta"><span>状态：历史阶段归档</span><span>当前 Stage 1：v10_oof</span><span>轻量备选：v11_shufflenet</span><span>结果范围：Tunnel B 开发划分</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">最省验证工作点</div><div class="kpi-value">5.56 路</div><div class="kpi-note">MobileNetV3 384，90% 校准点</div></div>
+        <div class="kpi-card"><div class="kpi-label">MobileNetV3 512 95%</div><div class="kpi-value">7.40–8.24 路</div><div class="kpi-note">三个随机种子</div></div>
+        <div class="kpi-card"><div class="kpi-label">ShuffleNet 95%</div><div class="kpi-value">8.08 路</div><div class="kpi-note">阳性路命中 42/43</div></div>
+        <div class="kpi-card"><div class="kpi-label">水渍阴性图误送</div><div class="kpi-value">6/6</div><div class="kpi-note">标注复核样本组</div></div>
+      </div>
+
+      <h2 id="implementation">实现与训练</h2>
+      <p>每帧 12 张原图由共享权重分类器逐张输出裂纹 logit，统一阈值决定送入冻结 refine 二级的 0–12 路。MobileNetV3-Small 使用平均+最大池化头；ShuffleNetV2 0.5× 使用同类头；截断 MobileNetV3 在步幅 4/8/16 上提取单通道证据图，组合均值、最大值与最强 8 个位置。拟合集 70 帧、校准集 20 帧；各配置训练 80 轮，保存最佳与末轮权重。</p>
+
+      <h2 id="configs">配置对照</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>配置</th><th class="num">参数量</th><th class="num">选中轮次/总轮次</th><th class="num">B 验证 AP</th><th class="num">95% 校准点阳性路命中</th><th class="num">平均送入路数</th></tr></thead>
+          <tbody>
+            <tr><td>MobileNetV3-Small 512，种子 42</td><td class="num">1,074,721</td><td class="num">31/80</td><td class="num">55.71%</td><td class="num">41/43</td><td class="num">7.40</td></tr>
+            <tr><td>MobileNetV3-Small 512，种子 123</td><td class="num">1,074,721</td><td class="num">5/80</td><td class="num">59.21%</td><td class="num">41/43</td><td class="num">8.24</td></tr>
+            <tr><td>MobileNetV3-Small 512，种子 456</td><td class="num">1,074,721</td><td class="num">67/80</td><td class="num">55.31%</td><td class="num">41/43</td><td class="num">7.96</td></tr>
+            <tr><td>MobileNetV3-Small 384</td><td class="num">1,074,721</td><td class="num">51/80</td><td class="num">50.48%</td><td class="num">41/43</td><td class="num">7.32</td></tr>
+            <tr><td>MobileNetV3-Small 256</td><td class="num">1,074,721</td><td class="num">20/80</td><td class="num">44.38%</td><td class="num">41/43</td><td class="num">8.64</td></tr>
+            <tr><td>ShuffleNetV2 0.5× 512</td><td class="num">604,193</td><td class="num">10/80</td><td class="num">56.63%</td><td class="num">42/43</td><td class="num">8.08</td></tr>
+            <tr><td>截断 512</td><td class="num">138,845</td><td class="num">37/80</td><td class="num">26.36%</td><td class="num">41/43</td><td class="num">10.52</td></tr>
+            <tr><td>截断 512，局部辅助监督</td><td class="num">138,845</td><td class="num">24/80</td><td class="num">32.74%</td><td class="num">41/43</td><td class="num">10.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pareto">90%/95% 校准点</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>验证策略</th><th class="num">平均路数</th><th class="num">候选覆盖</th><th class="num">最终 Recall</th><th class="num">P95 ms</th></tr></thead>
+          <tbody>
+            <tr><td>grid top-6</td><td class="num">6.00</td><td class="num">95.87%</td><td class="num">55.56%</td><td class="num">85.8</td></tr>
+            <tr><td>MobileNetV3 512，种子 456，90%</td><td class="num">6.12</td><td class="num">97.97%</td><td class="num">56.10%</td><td class="num">90.5</td></tr>
+            <tr><td>MobileNetV3 256，90%</td><td class="num">8.32</td><td class="num">97.73%</td><td class="num">56.30%</td><td class="num">92.7</td></tr>
+            <tr><td>ShuffleNetV2，90%</td><td class="num">7.16</td><td class="num">98.78%</td><td class="num">56.63%</td><td class="num">95.4</td></tr>
+            <tr><td>MobileNetV3 512，种子 42，95%</td><td class="num">7.40</td><td class="num">99.14%</td><td class="num">56.69%</td><td class="num">95.6</td></tr>
+            <tr><td>MobileNetV3 256，95%</td><td class="num">8.64</td><td class="num">98.49%</td><td class="num">56.86%</td><td class="num">97.8</td></tr>
+            <tr><td>ShuffleNetV2，95%</td><td class="num">8.08</td><td class="num">99.67%</td><td class="num">57.15%</td><td class="num">100.5</td></tr>
+            <tr><td>全覆盖</td><td class="num">12.00</td><td class="num">100.00%</td><td class="num">57.21%</td><td class="num">104.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>校准点提高到 95% 后，候选覆盖与最终 Recall 上升，平均送检路数同步增加。MobileNetV3 512 三个种子的 95% 校准点仍需 7.40–8.24 路；ShuffleNetV2 参数约为主干对照的 56%，但 95% 工作点送入 8.08 路，端到端 P95 100.5 ms，接近全覆盖。</p>
+
+      <h2 id="water-negative">水渍阴性图复核</h2>
+      <p>分类计划的人工标注复核记录了 6 张水渍阴性图，单路分类全部 6/6 被误送。该组样本覆盖水渍、湿壁和低对比纹理，说明纯背景的概率分数与局部裂纹响应仍未分开。结果页保留该计数，使用范围限于该复核组，不扩展为全部阴性场景的固定误送率。</p>
+
+      <h2 id="b-test">测试开发结果</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>数据</th><th>策略</th><th class="num">平均路数</th><th class="num">候选覆盖</th><th class="num">最终 Recall</th><th class="num">完全漏选阳性帧</th></tr></thead>
+          <tbody>
+            <tr><td>B 验证</td><td>grid top-6</td><td class="num">6.00</td><td class="num">95.87%</td><td class="num">55.56%</td><td class="num">0/20</td></tr>
+            <tr><td>B 验证</td><td>MobileNetV3 384，90%</td><td class="num">5.56</td><td class="num">97.21%</td><td class="num">55.70%</td><td class="num">0/20</td></tr>
+            <tr><td>B 测试开发</td><td>grid top-6</td><td class="num">6.00</td><td class="num">96.79%</td><td class="num">48.25%</td><td class="num">1/13</td></tr>
+            <tr><td>B 测试开发</td><td>MobileNetV3 384，90%</td><td class="num">5.46</td><td class="num">82.63%</td><td class="num">40.55%</td><td class="num">3/13</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>384 输入的一级 P95 从 6.39 ms 降到 4.75 ms，但路数 P95 从 6 升至 10.6，25 帧中 7 帧送入超过 6 路，会触发第二批分割。测试开发的 3 次完全漏选均发生在单阳性帧；漏掉的 3 路里有 2 路被 top-6 选中。最终 Recall 相对 top-6 的差值为 −7.70 个百分点，95% 区间 −18.88 至 −1.72 个百分点。</p>
+
+      <h2 id="replacement">替换决策</h2>
+      <figure>
+        <img src="assets/charts/stage1_routes_comparison.svg" alt="单路分类器、动态窗口、grid top-6 与 v10/v4 级联的 Dice、Recall 与平均调用量">
+        <figcaption>历史单路分类器平均送入 7.40 路，动态窗口风险头 3.36 个窗口，grid top-6 固定 6.00 路；当前 v10_oof p030 在 Val/Test 平均 1.64/2.15 路，Val/Test 级联 Dice 为 62.7%/47.6%。</figcaption>
+      </figure>
+      <p>单路分类未替换 grid top-6。原因集中在三点：为保住阳性路召回，95% 工作点平均送入 7.40–8.08 路；送路数存在长尾，触发额外二级批次；水渍等阴性纹理造成 6/6 误送。后续 v10_oof 在 12 路联合上下文上学习概率与相对排序，推荐档把平均送检降至 1.64/2.15 路，并用 gap 截断控制尾部。</p>
+
+      <h2 id="current-link">当前主线入口</h2>
+      <ul>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a>：双头证据排序、OOF 校准与端到端联动。</li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a>：large/small/shufflenet 三主干消融。</li>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a>：本实验的目标、数据协议和结果去向。</li>
+      </ul>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动态窗口计划</title>
+  <meta name="description" content="一级动态选框方案的历史归档：拼接图平移窗口、证据网络、风险头停选与开发门槛">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html" aria-current="page">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">历史探索归档 · 一级动态选框</p>
+      <h1>动态窗口计划</h1>
+      <p class="lead">本页归档一级动态选框实验方案。方案面向拼接后的完整画面，在 512×512 平移窗口中动态选择二级处理区域，核心是固定与平移候选的统一评分、证据去重、风险头停选和逐帧预算。该设计已由 v1/v2 实测收敛，结果见 <a href="dynamic_window_results.html">动态窗口实验结果</a>。当前采集契约已改为每帧 12 张独立相机原图，一级选择相机 ID，二级处理选中原图。</p>
+      <div class="meta"><span>状态：历史探索归档</span><span>实验日期：2026-11-29</span><span>当前主线：v10_oof + v4_oof</span><span>归档对象：拼接图平移窗口</span></div>
+
+      <div class="callout warning">
+        <p><strong>方案边界</strong>：本页的窗口坐标属于 2,048×1,536 拼接图，当前在线输入为 12 路 512×512 相机原图。平移窗结果用于解释历史路线与失败原因，现行选路入口为 <code>src/camera_cascade.py</code>。</p>
+      </div>
+
+      <h2 id="baseline">基线与问题</h2>
+      <p>历史 grid 对 12 个原分辨率块逐块运行 MobileNetV3-Small，池化后在 3×4 网格上融合邻域和位置，输出 12 个分数。训练目标为块内是否存在裂缝的加权 BCE。该结构已能驱动二级 refine，但训练标签与输出都没有描述裂纹在块内的位置，固定网格在 5 路时仍有 1/20 整帧漏选，6 路时达到 96.52% 覆盖。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>每帧框数</th><th class="num">命中阳性块</th><th class="num">空块/已选</th><th class="num">裂纹像素覆盖</th><th class="num">整帧漏选/阳性帧</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td class="num">25/43</td><td class="num">25/50</td><td class="num">71.44%</td><td class="num">1/20</td></tr>
+            <tr><td>3</td><td class="num">28/43</td><td class="num">47/75</td><td class="num">76.14%</td><td class="num">1/20</td></tr>
+            <tr><td>4</td><td class="num">32/43</td><td class="num">68/100</td><td class="num">91.62%</td><td class="num">1/20</td></tr>
+            <tr><td>5</td><td class="num">34/43</td><td class="num">91/125</td><td class="num">93.47%</td><td class="num">0/20</td></tr>
+            <tr><td>6</td><td class="num">37/43</td><td class="num">113/150</td><td class="num">96.52%</td><td class="num">0/20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="geometry">几何空间与上限</h2>
+      <p>验证集 2,048×1,536 拼接图有 12 个互不重叠的 512×512 固定窗口，按 64 像素步长可放置 425 个平移窗口。对每个窗口统计覆盖的裂缝像素，删除被另一窗口完全包含的集合，再按每帧预算枚举最大覆盖数。下述理想上限用于判断位置自由度，不代表模型可直接达到。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>每帧预算</th><th class="num">当前预测</th><th class="num">理想固定网格</th><th class="num">理想平移窗口</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num">—</td><td class="num">53.02%</td><td class="num">58.08%</td></tr>
+            <tr><td>2</td><td class="num">71.44%</td><td class="num">79.40%</td><td class="num">84.02%</td></tr>
+            <tr><td>3</td><td class="num">76.14%</td><td class="num">96.08%</td><td class="num">97.38%</td></tr>
+            <tr><td>4</td><td class="num">91.62%</td><td class="num">100.00%</td><td class="num">100.00%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="architecture">证据网络与评分</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模块</th><th>张量/操作</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>共享编码器</td><td>12 块展开为 12B，MobileNetV3-Small，512 输入末端 576×16×16</td><td>共享参数与 ImageNet V1 预训练</td></tr>
+            <tr><td>全局证据</td><td>avg 与 max 各 576 维，拼接 1152 维</td><td>保留整体纹理与局部强响应</td></tr>
+            <tr><td>块投影</td><td>Linear 1152→128，ReLU，Dropout 0.1</td><td>每块 128 维表示</td></tr>
+            <tr><td>网格恢复</td><td>128×3×4，加可学习位置编码</td><td>保留块位置</td></tr>
+            <tr><td>邻域上下文</td><td>3×3 卷积 128→128、128→64，BN/ReLU</td><td>含对角邻域的两层上下文</td></tr>
+            <tr><td>候选头</td><td>1×1 卷积 64→1</td><td>输出块分数，不输出任意框</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="policy">动态策略设计</h2>
+      <ul>
+        <li>固定候选：12 个 512×512 网格窗口；平移候选：64 像素步长滑动窗口。</li>
+        <li>窗口证据按积分图快速求和，重叠候选按新增证据去重，避免同一裂纹被重复计分。</li>
+        <li>v1 交替训练固定与平移候选，新增真值效用的平方根归一化成分布后做交叉熵，权重 0.2。</li>
+        <li>v2 每次同时监督固定与平移候选，最小化评分分布对归一化覆盖缺口的期望，两路各乘 0.4；加入粗网格上下文，学习率余弦衰减到 0.0001。</li>
+        <li>风险头以窗口级特征拟合逻辑回归，逐窗输出停止概率；剩余分数阈值作为对照策略。</li>
+        <li>兜底：全部候选低于阈值时返回固定栅格中覆盖证据最高的窗口，避免零窗口。</li>
+      </ul>
+
+      <h2 id="acceptance">开发门槛</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tunnel B 验证条件</th><th>门槛</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>平均二级窗口数</td><td>≤4.00</td><td>低于固定 6 窗</td></tr>
+            <tr><td>裂纹像素候选覆盖</td><td>≥96.52%</td><td>不低于同机旧 top-6</td></tr>
+            <tr><td>完全漏选阳性帧</td><td>0/20</td><td>阳性帧至少一个窗口进入二级</td></tr>
+            <tr><td>最终 Recall 相对基线</td><td>降幅 ≤1 个百分点</td><td>按源帧配对重采样比较</td></tr>
+            <tr><td>P95 时延</td><td>质量门槛通过后比较</td><td>目标设备确定前只做本机相对对照</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="result-link">结果与后续</h2>
+      <p>v2 风险头在 Tunnel B 验证平均 3.36 个窗口，达到调用量门槛，但候选覆盖降到 78.87%，最终 Recall 比基线低 6.65 个百分点。v2 剩余分数阈值平均 4.16 个单位，覆盖 94.36%，最终 Recall 点估计高 0.28 个百分点，覆盖率低 2.16 个百分点。Tunnel A/C 跨隧道压力测试出现更大退化，实验停线，详见 <a href="dynamic_window_results.html">动态结果页</a>。</p>
+      <p>当前主线把窗口选择改为相机选择：v10_oof 使用 12 路联合证据、概率头与排序头，推荐档 Val/Test 平均送检 1.64/2.15 路。v11_shufflenet 作为轻量备选，Stage 1 均值 12.45 ms。拼接图平移窗逻辑保留源码与结果归档，不再作为现行采集契约下的默认路线。</p>
+    </main>
+  </div>
+</body>
+</html>
