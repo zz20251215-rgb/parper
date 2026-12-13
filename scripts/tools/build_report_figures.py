@@ -1006,6 +1006,8 @@ def load_composed_registry() -> dict[str, FigureSpec]:
 def save_figure(spec: FigureSpec, fig: plt.Figure) -> tuple[Path, Path]:
     svg_path = CHART_DIR / spec.filename
     png_path = PREVIEW_DIR / spec.filename.replace(".svg", ".png")
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
+    png_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(svg_path, format="svg", bbox_inches="tight", pad_inches=0.06, metadata={"Date": None})
     fig.savefig(png_path, format="png", dpi=DPI, bbox_inches="tight", pad_inches=0.06, metadata={"Software": "matplotlib"})
     plt.close(fig)
