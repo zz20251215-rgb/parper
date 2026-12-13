@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分割技术路线</title>
+  <meta name="description" content="当前 Stage 1 v10_oof、v11 轻量主干、Stage 2 CrackHybridUNet v4_oof、历史路线与验收门槛">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html" aria-current="page">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">技术路线 · 从固定网格到联合证据选路</p>
+      <h1>分割技术路线</h1>
+      <p class="lead">项目采用两级结构：第一级在完整帧的 12 路相机中选出需要细分的原图，第二级对选中图像执行 512×512 原分辨率裂纹分割。当前主线为 <code>v10_oof</code> 联合证据选路与 <code>CrackHybridUNet v4_oof</code> 分割。固定 grid、单路二分类、拼接图动态窗口和 evidence 系列均保留为路线证据，分别说明候选几何、空间定位与跨域约束的作用。</p>
+      <div class="meta"><span>路线基准：2026-12-14</span><span>当前一级：v10_oof</span><span>当前二级：CrackHybridUNet v4_oof</span><span>数据：128 组，Train/Val/Test 90/25/13</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">当前送检路数</div><div class="kpi-value">1.64 / 2.15</div><div class="kpi-note">Val / Test 开发集平均；max_cameras=6</div></div>
+        <div class="kpi-card"><div class="kpi-label">当前候选覆盖</div><div class="kpi-value">90.32% / 94.25%</div><div class="kpi-note">93,090/103,071 px；26,962/28,607 px</div></div>
+        <div class="kpi-card"><div class="kpi-label">当前级联 Dice</div><div class="kpi-value">62.74% / 47.56%</div><div class="kpi-note">v10_oof + CrackHybridUNet v4_oof</div></div>
+        <div class="kpi-card"><div class="kpi-label">跨隧道窗口退化</div><div class="kpi-value">−13.42 pt</div><div class="kpi-note">A/C 风险头 Dice 相对 B Test</div></div>
+      </div>
+
+      <div class="callout">
+        <p><strong>路线判据。</strong>两级级联必须同时报告候选覆盖、选中后最终 Recall、整帧漏选和端到端时延。Stage 1 横向比较固定旧 <code>MobileNetV3LargeRefineUNet</code>；<code>CrackHybridUNet v4_oof</code> 的独立指标与 <code>v10_oof + v4_oof</code> 级联指标另列。</p>
+      </div>
+
+      <div class="toc">
+        <strong>页面结构</strong>
+        <ol>
+          <li><a href="#contract">数据与坐标契约</a></li>
+          <li><a href="#stage1-evolution">一级候选几何与评分演进</a></li>
+          <li><a href="#routes-elimination">历史路线的淘汰机理</a></li>
+          <li><a href="#stage2">二级分割与最终质量</a></li>
+          <li><a href="#cross-domain">跨域验收门槛</a></li>
+          <li><a href="#decisions">当前决策与下一阶段</a></li>
+          <li><a href="#reproduce">复现命令与路径</a></li>
+        </ol>
+      </div>
+
+      <h2 id="contract">数据与坐标契约</h2>
+      <h3>数据现象</h3>
+      <p>完整帧由 12 张 512×512 相机原图组成，按 3 列×4 行映射；数据集共 128 组，Train/Val/Test 开发集为 90/25/13，阳性切块 196/43/24，完整画面阳性 82/20/13，阴性 8/5/0。拼接图 2048×1536 只用于历史评估和可视化。</p>
+      <h3>机理归因</h3>
+      <p>固定 3×4 坐标让一级分数可映射到原图位置，二级按相同坐标回填。分块保留极小阳性切块的像素证据，接缝处仍可能出现连续性与归属问题。</p>
+      <p>二级训练样本为 1,080/300/156 个切块。标签值 40 表示裂纹，0、160、200 分别表示背景、水渍与析出物。训练集中裂纹像素占比约 0.0884%，最小阳性切块仅 2 个标注像素。数据划分以完整画面为单位，同组切块不跨集合；相邻帧和不同相机之间的场景重叠尚未完成全面审计。</p>
+      <h3>失败模式与边界</h3>
+      <p>13 组 Test 开发集全部含裂纹，已参与多轮模型选择，结果用于开发回归。跨隧道评估必须新增独立隧道或时段数据，并把阴性帧与强干扰背景纳入验收；当前 A/C 100 帧只承担冻结策略的压力测试。</p>
+      <h3>工程决策</h3>
+      <p>后续实验沿用整帧分组、固定坐标和原分辨率二级输入。数据增强只改变图像与掩膜，不改变相机 ID 与回填坐标。新数据进入训练前先冻结划分、用途和标签版本，避免历史测试开发集继续承担盲测角色。</p>
+
+      <h2 id="stage1-evolution">一级候选几何与评分演进</h2>
+      <figure class="figure-wide">
+        <img src="assets/charts/fig05_historical_routes_elimination.svg" alt="全 12 路、单路二分类、固定 grid、动态窗口和联合证据选路的效率覆盖对照，以及同口径级联 Dice 与 Recall">
+        <figcaption>Fig 5。历史 Stage 1 路线的效率—覆盖平面与同口径级联质量。面板 (a) 比较送检占比与候选覆盖率，面板 (b) 将旧 RefineUNet 横向比较和 CrackHybridUNet v4 的实际级联分开呈现。</figcaption>
+      </figure>
+
+      <h3>数据现象</h3>
+      <p>固定 grid top-6 在 Val 的候选覆盖为 96.52%，但 150 次窗口调用中 114 次来自阴性图；每帧真值阳性路全部送入平均只需 1.72 路。单路二分类在 95% 校准点平均送检 7.40–8.24 路，最省的 384 输入 90% 工作点仍需 5.56 路。动态窗口风险头把 Val 平均窗数降到 3.36，候选覆盖降到 78.87%；剩余分数阈值平均 4.16 窗、覆盖 94.36%。</p>
+      <h3>机理归因</h3>
+      <p>固定 grid 在同一帧内保留空间位置，候选覆盖稳定，阴性路冗余来自等预算选择。单路分类器只看一幅 512×512 图像，缺少同帧 11 路相机的相对证据；达到高阳性召回需要降低统一阈值，阴性路随之下沉进入候选集合。动态窗口把选择单位改为拼接图上的空间窗口，证据网络同时承担定位与停选，候选覆盖对证据图分辨率、跨块上下文和停止时机敏感。</p>
+      <h3>失败模式与边界</h3>
+      <p>首轮一级动态筛选在冻结的原版第 31 轮上通过 7/13 个测试开发画面，完整漏选 8/13 帧，阳性相机命中 5/24。动态窗口风险头在 <code>TB_Camera4_000035</code> 选 4 窗即停，漏掉 16,061/44,432 个裂纹像素；<code>TB_Camera9_001644</code> 在平移三窗与阈值五窗下只覆盖 478/1,857 像素。前者属于停选过早，后者暴露后续候选的空间定位不足。</p>
+      <h3>工程决策</h3>
+      <p>一级选择改为同帧 12 路联合评分：概率头判断阳性证据，排序头在帧内比较相机，概率阈值与相邻分数断崖共同控制送检集合。当前 <code>prob_03_gap</code> 对应 <code>p≥0.30, gap=5.0, max_cameras=6</code>，把候选规模与背景进入分开控制。固定 grid 保留为同口径基线，单路分类与动态窗口保留为历史路线。</p>
+
+      <h2 id="routes-elimination">历史路线的淘汰机理</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>路线</th><th>主要证据</th><th>淘汰或保留原因</th><th>当前用途</th></tr></thead>
+          <tbody>
+            <tr><td>单框、粗掩膜、多尺度框</td><td>候选几何未稳定覆盖细裂纹，框回归与分割接口增加复杂度</td><td>原分辨率候选证据不足，误差难以分离</td><td>历史归档</td></tr>
+            <tr><td>固定 grid top-k</td><td>Val 覆盖 96.52%，阴性调用占 114/150</td><td>覆盖稳定，预算固定造成冗余；可作为选路上限对照</td><td>同口径基线</td></tr>
+            <tr><td>Pairwise、mass、utility、context、邻接扩展</td><td>未形成稳定改进，部分旧权重含逐块镜像缺陷</td><td>标签、增强与评分目标未形成可重复增益</td><td>停止并留档</td></tr>
+            <tr><td>evidence V1.1</td><td>正式训练后覆盖与 Recall 下降</td><td>证据图需要更高空间分辨率与更明确的监督</td><td>停止</td></tr>
+            <tr><td>单路二分类</td><td>95% 校准点平均 7.40–8.24 路；Test 384/90% Recall 40.55%</td><td>缺少同帧相对比较，高召回阈值造成送检膨胀</td><td>历史归档</td></tr>
+            <tr><td>拼接图动态窗口</td><td>B Val 阈值覆盖 94.36%，A/C 风险头 Dice 34.52%</td><td>覆盖门槛未达，跨域候选与停选退化，采集契约也转向 12 路原图</td><td>历史归档</td></tr>
+            <tr><td>v10_oof 联合证据选路</td><td>Val/Test 平均 1.64/2.15 路，覆盖 90.32%/94.25%</td><td>同帧比较降低冗余，输出规模随帧内证据变化</td><td>质量主档</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>路线淘汰以固定二级、固定数据划分和完整级联为共同条件。不同二级模型、不同阈值口径或不同图像输入格式的结果不合并为单一人为收益。历史失败权重、日志、逐帧选择与样例保留在 <code>outputs/runs/legacy/</code> 和 <code>outputs/reports/legacy/</code>。</p>
+
+      <h2 id="stage2">二级分割与最终质量</h2>
+      <p>旧 <code>MobileNetV3LargeRefineUNet</code> 的参数为 1,284,689，独立 Val/Test Dice 为 46.62%/41.76%；挂接 <code>v10_oof</code> 后 Val/Test 级联 Dice 为 55.84%/47.63%。该模型用于 Stage 1 横向比较，也是历史级联的冻结二级。</p>
+      <p><code>CrackHybridUNet v4_oof</code> 的参数为 2,032,956，包含 1/1 与 1/2 黑帽暗谷支路、MobileNetV3-Large 编码器、1/32 全局自注意力、条带上下文、条带 scSE 解码器、FastRefineBlock 与 tile_head，OOF 阈值 <code>pix=0.40, tile=0.10</code>。独立 Val/Test Dice 为 59.54%/46.33%；挂接 <code>v10_oof</code> 后级联 Dice 为 62.74%/47.56%，Val Recall 58.46%，Test Recall 50.89%。</p>
+      <p>独立指标衡量二级输入为完整 300/156 切块时的分割质量；级联指标只纳入一级选中的相机。两者接口相同、评价集合不同。<code>v3_oof</code> 的独立 Dice 为 56.99%/47.88%，Val 阴性误报块 10/257，OOF 阈值 <code>tile=0.30</code>；其与 <code>v4_oof</code> 的取舍按 Val 质量、阴性误报与 Test 级联共同记录。</p>
+
+      <h2 id="cross-domain">跨域验收门槛</h2>
+      <figure class="figure-wide">
+        <img src="assets/charts/fig09_cross_tunnel_domain_shift.svg" alt="动态窗口 v2 从 Tunnel B 验证、测试开发集到 Tunnel A/C 的 Dice、Recall、Precision 衰减以及窗口预算与漏检率">
+        <figcaption>Fig 9。动态窗口 v2 的跨隧道退化。A/C 使用 Tunnel B 冻结权重与策略，100 帧含 A 37 帧（阴性 6）和 C 63 帧（阴性 13）；A/C 不参与调参。</figcaption>
+      </figure>
+      <h3>数据现象</h3>
+      <p>同一风险头从 B Test 的 Dice 47.94%、Recall 50.07% 降到 A/C 的 34.52%/38.07%，Precision 从 45.99% 降到 31.58%。阈值策略从 B Test 的 45.77%/50.41% 降到 A/C 的 35.35%/42.14%。A/C 平均窗数 3.35/4.09，B Test 为 3.31/3.77；窗口预算接近时整帧漏选升到 10/81。相对 B Val，风险头 Dice、Recall、Precision 分别下降 14.58、11.06、17.48 个百分点。</p>
+      <h3>机理归因</h3>
+      <p>A/C 的底纹、接缝和采集场景改变后，固定证据网络给出的窗口分数不再保持 B 上的排序。候选覆盖先降到风险头 67.37%、阈值 78.42%，二级模型只能处理送入窗口，后续细化的误差只影响已送入窗口，一级漏掉的位置仍为空。风险头的停止边界在 B 校准，跨域后把“当前证据不足”误读为“可以停止”，形成更早的漏选。</p>
+      <h3>失败模式与边界</h3>
+      <p>两种停选策略在 A/C 的整帧漏选均为 10/81，且各有 8/50 来自隧道 C。19 张阴性帧中，阈值策略只把误报帧从 19 降到 18，误报像素从 69,689 增到 76,220。窗口数减少带来的时延下降没有换取稳定跨域质量；B 同域的独立留出数据仍缺。</p>
+      <h3>工程决策</h3>
+      <p>跨域验收门槛固定为：新增独立隧道的阳性 Recall、阴性误报、整帧漏选与候选覆盖率同时报告；候选覆盖不得低于同域冻结基线，整帧漏选按帧列出，时延在同一设备和同一输入格式下比较。A/C 结果只用于检验冻结策略的失效边界，不用于重新选择停止阈值。当前主线回到 12 路原图联合证据选路，后续跨域验证沿用相同门槛。</p>
+
+      <h2 id="decisions">当前决策与下一阶段</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>保留</h3>
+          <p><code>v10_oof + CrackHybridUNet v4_oof</code> 作为质量主档；固定 grid top-6 作为历史同口径基线；eager FP32 作为质量基线。</p>
+        </div>
+        <div class="card">
+          <h3>补证</h3>
+          <p>困难集 v3 的 60 行需人工复核，独立阴性与外部留出数据尚未取得，目标设备、最低 Recall、几何容差与延迟预算待确定。</p>
+        </div>
+      </div>
+      <p>下一轮模型适配由已复核失败样本驱动。低像素量、贴边与一级漏选先分开处理；候选覆盖不足进入一级，已选中仍漏检进入二级。旋转框、重叠 ROI 和几何测量需在候选覆盖与成本证据支持后启动。FP16、TorchScript 与目标后端的一致性未通过完整验收前，不替换 eager FP32。</p>
+
+      <h2 id="reproduce">复现命令与路径</h2>
+      <pre><code># 固定旧二级，比较 Stage 1 选路
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts\cascade\benchmark_camera_cascade.py `
+  --checkpoint outputs\runs\stage1\cross_camera_ranker_v10_oof\last_ema.pt `
+  --output outputs\reports\cascade\camera_cascade_v10_oof_repro.json
+
+# 实际 v4_oof 级联
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts\cascade\benchmark_camera_cascade.py `
+  --checkpoint outputs\runs\stage1\cross_camera_ranker_v10_oof\last_ema.pt `
+  --segmenter-checkpoint outputs\runs\stage2\stage2_crack_hybrid_v4_oof\last_ema.pt `
+  --output outputs\reports\cascade\camera_cascade_v10_crack_hybrid_v4_oof_repro.json</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>一级实现</td><td><code>src/stage1/camera_ranker.py</code></td></tr>
+            <tr><td>级联门控</td><td><code>src/cascade/camera_cascade.py</code></td></tr>
+            <tr><td>二级实现</td><td><code>src/stage2/crack_segmenter.py</code></td></tr>
+            <tr><td>路径与坐标</td><td><code>src/core/tile_geometry.py</code></td></tr>
+            <tr><td>一级训练</td><td><code>scripts/stage1/train_cross_camera_ranker.py</code></td></tr>
+            <tr><td>二级训练</td><td><code>scripts/stage2/train_stage2.py</code></td></tr>
+            <tr><td>级联评测</td><td><code>scripts/cascade/benchmark_camera_cascade.py</code></td></tr>
+            <tr><td>原始数据拼接</td><td><code>scripts/data/stitch_tack.py</code></td></tr>
+            <tr><td>历史窗口评测</td><td><code>scripts/legacy/benchmark_dynamic_windows.py</code></td></tr>
+            <tr><td>v10 主档报告</td><td><code>docs/stage1/cross_camera_v10_technical_report.md</code></td></tr>
+            <tr><td>v4 二级报告</td><td><code>docs/stage2/stage2_crack_hybrid_technical_report.md</code></td></tr>
+            <tr><td>级联结果</td><td><code>docs/cascade/camera_cascade_results.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrackHybridUNet 技术报告</title>
+  <meta name="description" content="CrackHybridUNet v1–v4_oof 的真实模块结构、阴性水渍误报治理、极细裂缝短板、OOF 校准权衡与 v10_oof 级联评测">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html" aria-current="page">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">Stage 2 · 原分辨率裂缝分割与语义干扰治理</p>
+      <h1>CrackHybridUNet 技术报告</h1>
+      <p class="lead">CrackHybridUNet v4_oof 以 2,032,956 个参数执行 512×512 原分辨率裂缝分割，真实模块包括 1/1 与 1/2 黑帽暗谷支路、MobileNetV3-Large 编码器、1/32 全局自注意力、条带上下文、条带 scSE 解码器与 tile_head。OOF 校准阈值为 <code>pix=0.40, tile=0.10</code>。独立 Val / Test Dice 为 59.54% / 46.33%；挂接 v10_oof 后级联 Dice 为 62.74% / 47.56%。</p>
+      <div class="meta"><span>二级主档：v4_oof</span><span>参数量：2,032,956</span><span>质量基线：eager FP32，允许 TF32</span><span>导出一致性：TorchScript 分批最大绝对差 0.0</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">独立 Val Dice</div><div class="kpi-value">59.54%</div><div class="kpi-note">Precision 59.89%，Recall 59.20%</div></div>
+        <div class="kpi-card"><div class="kpi-label">独立 Test Dice</div><div class="kpi-value">46.33%</div><div class="kpi-note">Precision 42.24%，Recall 51.31%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Val 阴性误报块</div><div class="kpi-value">15.6%</div><div class="kpi-note">40 / 257；旧 RefineUNet 75.5%</div></div>
+        <div class="kpi-card"><div class="kpi-label">160 水渍 FP 像素</div><div class="kpi-value">3,629</div><div class="kpi-note">v1 18,962；压降 5.2×</div></div>
+      </div>
+
+      <div class="toc">
+        <strong>页面结构</strong>
+        <ol>
+          <li><a href="#architecture">真实模块结构与数据流</a></li>
+          <li><a href="#error-decomposition">阴性误报与极细裂缝</a></li>
+          <li><a href="#independent-cascade">独立指标与级联增益</a></li>
+          <li><a href="#calibration">OOF 校准权衡</a></li>
+          <li><a href="#latency">算力与导出一致性</a></li>
+          <li><a href="#boundary">失败边界与工程结论</a></li>
+          <li><a href="#reproduce">复现命令与证据路径</a></li>
+        </ol>
+      </div>
+
+      <h2 id="architecture">真实模块结构与数据流</h2>
+      <figure>
+        <img src="assets/images/cascade_audit_v2_architecture.png" alt="历史固定网格级联架构基线 cascade_audit_v2，用于对照而非表示当前 CrackHybridUNet 结构">
+        <figcaption>历史固定网格级联基线 <code>cascade_audit_v2</code>。一级由 MobileNetV3-Small grid ranker 在 3×4 RGB tile grid 上选择 Top-6，二级由 MobileNetV3-Large U-Net 输出 512×512 logits。该图只用于历史对照；当前主档结构以本页模块表与 <code>src/stage2/crack_segmenter.py</code> 为准。</figcaption>
+      </figure>
+
+      <h3>数据现象</h3>
+      <p>Tunnel B 图像为纯灰度，训练样本平均灰度范围 40.1–205.0，标准差范围 12.9–52.0。裂纹像素中 51.4% 的线宽不超过 2–3 px，74.9% 不超过 4–5 px；主方向为水平 53.6%、垂直 37.5%、斜向 8.9%。训练集水渍（160）像素为裂纹的 4.4 倍，析出物（200）为裂纹的 3.2 倍。旧 RefineUNet 在 Val 的 257 个阴性块中触发 194 个，异常像素主要落在纯 0 管道/接缝和 160 水渍区域。</p>
+
+      <h3>机理归因</h3>
+      <p>细裂纹在 1/2 与 1/1 分辨率上只剩 1–3 px 宽，任何一次早期下采样或普通卷积平滑都会削弱中心线。纯灰度输入缺少颜色线索，水渍、析出物、螺栓与衬砌接缝在局部亮度上与裂纹接近。旧模型的 <code>BCE.mean()</code> 将阴性块几百个异常像素分摊到 262,144 个背景像素，Dice 又只统计阳性图，阴性误报缺少直接梯度约束。由此形成的误差集中在“阴性块出现少量高置信 FP”和“极细裂纹连续性断裂”两类样本，阳性大块的平均 Dice 无法反映这两类失败。</p>
+
+      <h3>失败模式与边界</h3>
+      <p>单纯扩大主干对语义干扰的收益有限。24.44M 参数的 ResNet34UNet 在 Val 的阴性误报块仍有 107/257（41.6%），Dice 54.68%；参数体量约为 CrackHybridUNet 的 12 倍，Val Dice 仍低 4.86 个百分点。Test 开发集只有 2 个含水渍的阴性块，160 水渍误报统计只作回归记录；水渍治理结论以 Val 的 30 个干扰阴性块为主证据。</p>
+
+      <h3>工程决策</h3>
+      <p>v4_oof 保留细节支路与语义上下文，并以语义辅助监督直接约束 160/200 区域。输出阶段用像素阈值与整块存在概率双重门控，避免单个高置信像素直接把阴性块送入最终掩膜。模块表按实际类结构列出，禁止沿用历史 RefineUNet 的 SeparableBlock 解码器描述。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模块</th><th>实际结构</th><th>尺度 / 通道</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td><code>IlluminationDetailStem</code></td><td>无参灰度归一化、15×15 局部均值去光照、9×9 形态学黑帽；1/1 支路 3→16，1/2 支路 16→24（stride=2）</td><td>1/1：16ch；1/2：24ch</td><td>保留 1–3 px 暗谷裂纹，replicate 边界填充保护贴边裂纹</td></tr>
+            <tr><td><code>MobileNetV3-Large</code></td><td>ImageNet V2 权重；<code>features[:1]</code>、<code>[1:3]</code>、<code>[3:5]</code>、<code>[5:8]</code>、<code>[8:14]</code> 五级编码</td><td>1/2：16ch；1/4：24ch；1/8：40ch；1/16：80ch；1/32：160ch</td><td>提供多尺度纹理与语义特征</td></tr>
+            <tr><td><code>proj_32 + GlobalSelfAttention2D</code></td><td>160→128 的 1×1 投影；2 层 4 头 2D 自注意力，正余弦位置编码、FFN 比例 2</td><td>1/32：128ch，16×16 tokens</td><td>在整块视野内消歧竖直管道、周期波纹软管与贯通接缝</td></tr>
+            <tr><td><code>LiteDilatedContext(strip=True)</code></td><td>1/32 与 1/16 两级条带上下文；H/V 方向池化</td><td>1/32：128ch；1/16：96ch</td><td>编码长直结构与横向、纵向接缝方向</td></tr>
+            <tr><td><code>StripSCSEBlock</code></td><td>1×1 投影；3×3 卷积与并行 1×5 / 5×1 depthwise 条带卷积相加；scSE 通道与空间门控</td><td>1/16→96ch；1/8→64ch；1/4→48ch</td><td>融合跨尺度特征并保持裂缝各向异性响应</td></tr>
+            <tr><td><code>FastRefineBlock</code></td><td>1×1 投影 + 3×3 融合，两次 BN + GELU</td><td>1/2→24ch；1/1→16ch</td><td>高分辨率阶段以较低算子成本恢复边界</td></tr>
+            <tr><td><code>aux_crack_head</code></td><td>3×3 卷积、BN、GELU、1×1 输出</td><td>1/4：48→32→1</td><td>训练期 1/4 裂纹辅助监督</td></tr>
+            <tr><td><code>distractor_head</code></td><td>3×3 卷积、BN、GELU、1×1 输出</td><td>1/4：48→32→2</td><td>训练期 160/200 语义辅助监督</td></tr>
+            <tr><td><code>tile_head</code></td><td>输入 128×2 + 48×2 + 2 维统计，Linear 354→64→1，Dropout 0.1</td><td>约 23K 参数</td><td>整块存在概率；OOF 校准阈值为 <code>pix=0.40, tile=0.10</code></td></tr>
+            <tr><td>输出</td><td>1×1 卷积输出 1 个 logit，sigmoid 后与 tile 门控取交集</td><td>1×512×512</td><td>返回二值裂缝掩膜</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="error-decomposition">阴性误报与极细裂缝</h2>
+      <figure>
+        <img src="assets/charts/fig06_stage2_error_decomposition.svg" alt="CrackHybridUNet 阴性块误报语义分解、极细裂缝分桶 Dice、独立与挂接 v10_oof 级联 Dice 对照">
+        <figcaption>Fig 6。(a) 257 个 Val 阴性块按误报像素落点分为纯 0 背景、160 水渍与 200 析出物；v1 水渍误报 18,962 px，v2 降到 2,722 px，v4_oof 为 3,629 px。(b) 阳性切块按 1–300、301–1000、&gt;1000 px 分桶，v4_oof 在 Val / Test 的极细桶 Dice 分别为 24.36% / 16.05%。(c) 独立 Stage 2 与挂接 v10_oof 的级联 Dice，v3_oof 使用真实独立指标，未用级联值替代。</figcaption>
+      </figure>
+
+      <h3>数据现象</h3>
+      <p>旧 RefineUNet 在 Val 的 257 个阴性块中误报 194 个（75.5%），CrackHybridUNet v4_oof 降到 40 个（15.6%）。v4_oof 的 160 水渍 FP 为 3,629 px，相当于 v1 的 19.13%，压降 5.2×；较 v2 的 2,722 px 高 1.33×。纯 0 背景 FP 从 v1 的 8,960 px 升到 v4_oof 的 11,650 px，总 FP 从 27,931 px 降到 15,279 px。极细桶在 Val 为 24.36%，在 Test 为 16.05%；301–1000 px 为 40.20% / 39.74%，>1000 px 为 67.91% / 55.39%。</p>
+
+      <h3>机理归因</h3>
+      <p>水渍区域与细裂纹同属暗谷结构，局部纹理接近；v1 的语义监督不足以把 160 与裂纹在共享解码特征中分开。v2 提高干扰物采样与辅助损失权重，并改用更轻的头部，使 160 误报压到 2,722 px；v4_oof 校准像素阈值与整块阈值后，水渍 FP 为 3,629 px，极细桶 Val Dice 为 24.36%、Val 总 Dice 为 59.54%。纯 0 背景 FP 增加说明阈值放松后，管道与接缝边缘也获得更多保留。</p>
+      <p>极细裂缝的共性问题在中心线覆盖。v4_oof 在 1–300 px 桶的 Recall 为 15.79%，与 v1、v2 相同；Dice 的提升主要来自 Precision 从 v1 的 34.55%、v2 的 30.00% 提高到 53.27%，FP 从 108、133 px 降到 50 px。Test 极细桶 Recall 为 51.08%，Precision 只有 9.52%，说明模型能找回更多细裂纹像素，同时把大量背景纳入掩膜。该桶在 Test 仅有 2 个样本，单个块的边框误差会显著改变 Dice。</p>
+
+      <h3>失败模式与边界</h3>
+      <p>水渍压降在 Val 稳定，Test 只有 2 个干扰块，该集的 160 水渍统计用于回归记录。极细桶的 Val / Test 样本数分别为 3 / 2，Recall 与 Precision 的分母很小；同一阈值在 Test 得到较高 Recall、较低 Precision，反映背景误报与细裂纹保留之间的权衡。v4_oof 的 Val 阴性误报块 40/257，高于 v2 的 32/257 与 v3_oof 的 10/257，说明校准放松带来了阴性误报回升。</p>
+
+      <h3>工程决策</h3>
+      <p>主档选 v4_oof，依据是 Val 总 Dice 59.54%、Val 级联 Dice 62.74% 和极细桶 Val Dice 24.36%。v2 保留为低阴性误报候选，v3_oof 保留为零阴性档对照。部署输出同时检查像素阈值与 tile 门控；极细裂缝验收单独看 1–300 px 桶，水渍治理单独看 160 语义 FP，不用总 Dice 代替这两项。</p>
+
+      <h2 id="independent-cascade">独立指标与级联增益</h2>
+
+      <h3>数据现象</h3>
+      <p>CrackHybridUNet v1、v2、v4_oof 的独立 Val Dice 分别为 58.78%、59.47%、59.54%，独立 Test Dice 分别为 51.73%、50.67%、46.33%。v3_oof 的独立指标来自 <code>outputs/runs/stage2/stage2_crack_hybrid_v3_oof/metrics.json</code>：Val Dice 56.99%、Precision 59.06%、Recall 55.07%；Test Dice 47.88%、Precision 42.80%、Recall 54.34%。独立值与其级联值分栏记录，避免用挂接结果替代二级自身能力。</p>
+
+      <h3>机理归因</h3>
+      <p>级联 Dice 只统计 Stage 1 已覆盖的裂纹像素，分母与独立评测不同。v4_oof 的 Val 独立 Dice 59.54%，挂接 v10_oof 后升到 62.74%，增益 3.20 个百分点；v1 从 58.78% 升到 61.68%，增益 2.90；v3_oof 从 56.99% 升到 59.77%，增益 2.78。Stage 1 未覆盖的难像素被排除在二级分母之外，Val 端因此普遍抬升。Test 开发集上，v4_oof 从 46.33% 升到 47.56%，增益 1.23；v1 从 51.73% 升到 52.11%，增益 0.38。</p>
+
+      <h3>失败模式与边界</h3>
+      <p>Val 端 v4_oof 比 v1 的级联 Dice 高 1.06 个百分点，比 v2 高 1.12，比 v3_oof 高 2.97。Test 端 v1 比 v4_oof 高 4.55 个百分点，比 v3_oof 高 4.21，比 v2 高 0.78。Test 开发集的 132 个阴性块中只有 2 个 160 水渍块；该分布缺少纯阴性帧，水渍压降与 Val 阴性误报治理没有形成同向的 Test Dice 回报。v1 的 Test 级联 Dice 52.11%、Recall 55.51%，高于 v4_oof 的 47.56% / 50.89%。该差值用于版本回归参照。</p>
+
+      <h3>工程决策</h3>
+      <p>v4_oof 作为 Val 质量主档与部署候选，v1 保留为 Test 级联对照，v3_oof 保留为零阴性档对照。版本选择同时列出 Val/Test 独立 Dice、阴性块误报、160 水渍 FP 与级联 Dice；v3_oof 的独立值只取 <code>outputs/runs/stage2/stage2_crack_hybrid_v3_oof/metrics.json</code>，禁止用 59.77% / 47.90% 的级联值替换。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>版本</th><th class="num">参数</th><th class="num">Val 独立 Dice / Prec / Rec</th><th class="num">Val 阴性误报块</th><th class="num">Test 独立 Dice / Prec / Rec</th><th class="num">Test 阴性误报块</th></tr></thead>
+          <tbody>
+            <tr><td>MobileNetV3LargeRefineUNet</td><td class="num">1.285M</td><td class="num">46.62% / 39.35% / 57.18%</td><td class="num">194/257（75.5%）</td><td class="num">41.76% / 36.20% / 49.36%</td><td class="num">90/132（68.2%）</td></tr>
+            <tr><td>ResNet34UNet 对照</td><td class="num">24.44M</td><td class="num">54.68% / 49.67% / 60.81%</td><td class="num">107/257（41.6%）</td><td class="num">41.64% / 34.68% / 52.10%</td><td class="num">40/132（30.3%）</td></tr>
+            <tr><td>CrackHybridUNet v1</td><td class="num">2.070M</td><td class="num">58.78% / 53.26% / 65.56%</td><td class="num">34/257（13.2%）</td><td class="num">51.73% / 48.39% / 55.56%</td><td class="num">10/132（7.6%）</td></tr>
+            <tr><td>CrackHybridUNet v2</td><td class="num">2.033M</td><td class="num">59.47% / 63.90% / 55.62%</td><td class="num">32/257（12.5%）</td><td class="num">50.67% / 48.51% / 53.03%</td><td class="num">12/132（9.1%）</td></tr>
+            <tr><td>CrackHybridUNet v3_oof（tile=0.30）</td><td class="num">2.033M</td><td class="num">56.99% / 59.06% / 55.07%</td><td class="num">10/257（3.9%）</td><td class="num">47.88% / 42.80% / 54.34%</td><td class="num">5/132（3.8%）</td></tr>
+            <tr><td><strong>CrackHybridUNet v4_oof（pix=0.40, tile=0.10）</strong></td><td class="num">2.033M</td><td class="num">59.54% / 59.89% / 59.20%</td><td class="num">40/257（15.6%）</td><td class="num">46.33% / 42.24% / 51.31%</td><td class="num">12/132（9.1%）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>联动对象</th><th class="num">Val 级联 Dice / Recall</th><th class="num">Test 级联 Dice / Recall</th><th>与独立指标的差异</th></tr></thead>
+          <tbody>
+            <tr><td>v10_oof + v1</td><td class="num">61.68% / 63.96%</td><td class="num">52.11% / 55.51%</td><td>Val +2.90 pt；Test +0.38 pt</td></tr>
+            <tr><td>v10_oof + v2</td><td class="num">61.62% / 54.33%</td><td class="num">51.33% / 52.70%</td><td>Val +2.15 pt；Test +0.66 pt</td></tr>
+            <tr><td>v10_oof + v3_oof</td><td class="num">59.77% / 54.69%</td><td class="num">47.90% / 53.52%</td><td>Val +2.78 pt；Test +0.02 pt</td></tr>
+            <tr><td><strong>v10_oof + v4_oof</strong></td><td class="num">62.74% / 58.46%</td><td class="num">47.56% / 50.89%</td><td>Val +3.20 pt；Test +1.23 pt</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>数据现象</h3>
+      <p>Val 端 v4_oof 比 v1 的级联 Dice 高 1.06 个百分点，比 v3_oof 高 2.97 个百分点；Test 端 v1 比 v4_oof 高 4.55 个百分点，比 v3_oof 高 4.21 个百分点。Test 开发集共 13 组，Val 共 25 组，两者阳性帧比例分别为 13/13 与 20/25。</p>
+
+      <h3>机理归因</h3>
+      <p>v1 与 v4_oof 的结构差异、校准阈值与阴性误报分布共同影响级联排序。v1 的 Test 独立 Dice 51.73%，阴性误报块 10/132；v4_oof 的 Test 独立 Dice 46.33%，阴性误报块 12/132。13 组测试开发集只有 2 个水渍阴性块，v4_oof 的 Test 校准结果中 <code>fp_on_160</code> 为 0，<code>fp_on_200</code> 为 89 px；Test 的水渍阴性块数量太少，水渍压降没有转化为 Test Dice 优势。Val 有 30 个干扰阴性块，v4_oof 的 160 FP 3,629 px 与总阴性块 40/257，仍保持了比 v1 更高的 Val 级联 Dice。</p>
+
+      <h3>失败模式与边界</h3>
+      <p>Test 开发集用于版本回归。v4_oof 的 Test 独立 Dice 46.33% 低于 v1 的 51.73%，显示“Val 阴性误报治理收益”在缺少纯阴性帧与仅含 2 个水渍阴性块的测试分布上没有形成同向回报。v1 在 Test 的 52.11% 级联 Dice 与 55.51% Recall 是当前最高值；v4_oof 的 Val 62.74% 级联 Dice 是当前最高值。</p>
+
+      <h3>工程决策</h3>
+      <p>v4_oof 继续作为 Val 质量主档与部署候选，v1 保留为 Test 级联对照。下一轮模型选择同时列出 Val/Test 独立 Dice、阴性块误报、160 水渍 FP 与级联 Dice；单看 Val 或单看 Test 都会把版本排序推向相反方向。</p>
+
+      <h2 id="calibration">OOF 校准权衡</h2>
+
+      <h3>数据现象</h3>
+      <p>v4_oof 使用 5 折整帧分组 OOF 拟合 Platt 校准，像素阈值与 tile 阈值联合搜索后冻结为 <code>pix=0.40, tile=0.10</code>。Val 校准后 Dice 59.54%、Precision 59.89%、Recall 59.20%；Test 校准后 Dice 46.33%、Precision 42.24%、Recall 51.31%。像素阈值从 0.5 调到 0.40 提高 Recall，tile 阈值从 0 调到 0.10 压掉低存在概率的整块输出。v3_oof 的 <code>tile=0.30</code> 得到 Val 阴性误报块 10/257、Test 5/132，但 Val Dice 56.99%、Test 47.88%，Val 低于 v4_oof 2.55 个百分点。</p>
+
+      <h3>机理归因</h3>
+      <p>像素阈值控制哪些像素进入掩膜，tile 阈值控制整块是否存在裂缝。v3_oof 提高 tile 阈值后，阴性块被更强地压掉，Val 误报块降到 3.9%；代价是部分低置信阳性块被整块截断，Val Recall 55.07% 低于 v4_oof 的 59.20%。v4_oof 把像素阈值提高到 0.40、tile 阈值降到 0.10，保留更多细裂纹像素，同时用像素级阈值压掉低置信背景；Val Recall 提升 4.13 个百分点，阴性误报块从 10/257 回升到 40/257。</p>
+
+      <h3>失败模式与边界</h3>
+      <p>v4_oof 在 Test 的 160 水渍 FP 为 0，Test 只有 2 个水渍阴性块，水渍治理的更广背景稳定性需由新增独立数据评价。Val 的 40/257 阴性误报块高于 v2、v3_oof；纯 0 背景 FP 11,650 px 高于 v1 的 8,960 px。极细桶 Test Precision 9.52%，说明像素阈值放松后，背景保留仍然明显。</p>
+
+      <h3>工程决策</h3>
+      <p>部署主档固定 v4_oof 的 <code>pix=0.40, tile=0.10</code>；v3_oof 的 <code>tile=0.30</code> 作为低阴性误报对照。阈值变更必须同时报告 Val/Test 独立 Dice、极细桶 Dice、阴性误报块与 160 水渍 FP，避免只优化整块跳过率而损失细裂纹 Recall。</p>
+
+      <h2 id="latency">算力与导出一致性</h2>
+
+      <h3>数据现象</h3>
+      <p>独立 eager FP32（允许 TF32）推理在 bs=1 / 2 / 6 / 12 时均值为 9.69 / 12.24 / 27.08 / 58.31 ms，峰值显存为 198 / 1,430 / 1,874 / 2,543 MB。TorchScript 按 bs=1 / 2 / 6 保存重载后，最大绝对差均为 0.0，掩膜一致率为 1.0，输出全部有限。BF16 掩膜一致率为 1.0，最大绝对差 1.1428。预加载端到端 Val 均值 89.63 ms、P95 101.85 ms；Test 均值 94.43 ms、P95 104.55 ms。</p>
+
+      <h3>机理归因</h3>
+      <p>bs=1 的显存接近单块推理基线，bs=2 与 bs=6 的峰值显存跃升来自批内特征与中间激活的保留。bs=12 已进入接近全 12 路 Stage 2 的算力量级，均值为 58.31 ms；级联在 Val 只送 1.64 路、Test 送 2.15 路，Stage 2 均值降到 12.09 / 15.49 ms，节省主要来自选中路数减少。端到端仍受 PNG 解码约 57–59 ms 的固定项约束，级联总均值节省 Val 24.09%、Test 21.07%。</p>
+
+      <h3>失败模式与边界</h3>
+      <p>端到端测量在 RTX 5070 Ti Laptop、CUDA 12.8、Python 3.12.14 上完成，输入为预加载 PNG 字节，排除本地文件读取、网络获取、标注 I/O、评分、模型加载与进程启动。FP16 导出尚未验收；BF16 最大绝对差 1.1428，掩膜一致率 1.0 只说明当前阈值下输出掩膜相同。级联时延的 Stage 2 项包含选中路数变化，与独立 bs=1 延迟分表读取。</p>
+
+      <h3>工程决策</h3>
+      <p>部署验收使用 TorchScript 批量输出与掩膜一致性作为导出门槛，保留 FP32 + TF32 作为质量基线；端到端性能按预加载字节、固定 <code>v10_oof + v4_oof</code> 配置测量。显存规划以 bs=6 的 1,874 MB 为参考，bs=12 的 2,543 MB 用于全量对照。</p>
+
+      <h2 id="boundary">失败边界与工程结论</h2>
+      <p>Val 的 257 个阴性块包含 227 个纯 0 背景与 30 个 160/200 干扰块，v4_oof 在两组上的误报块为 30/227 与 10/30。Test 开发集的 132 个阴性块包含 130 个纯 0 与 2 个干扰块，13 组画面全为阳性。水渍治理的强证据来自 Val；Test 的 160 FP 为 0，只有 2 个相关阴性块，更大背景误报率由新增独立数据评价。</p>
+      <p>当前主档的工程结论是：v4_oof 以 Val Dice 59.54%、Val 级联 Dice 62.74% 和极细桶 Val Dice 24.36% 作为质量依据；v1 以 Test 级联 Dice 52.11% 作为对照；v3_oof 以 Val 阴性误报块 10/257 作为零阴性档。三个版本的用途分栏记录，独立指标与级联指标不互相替代。</p>
+
+      <h2 id="reproduce">复现命令与证据路径</h2>
+      <pre><code># 1. 训练 v4_oof：5 折整帧分组 OOF 校准 + 全量 90 帧 45 轮 EMA
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts\stage2\train_stage2.py `
+  --model crack_hybrid --output outputs\runs\stage2\stage2_crack_hybrid_v4_oof `
+  --oof-folds 5 --epochs 45 --rotation-augment `
+  --neg-to-pos 1.0 --ohem-weight 0.20 --pos-bce-weight 0.35 `
+  --distractor-boost 2.0 --distractor-tile-boost 3.0 --distractor-aux-weight 0.60 `
+  --tversky-alpha 0.40 --tversky-beta 0.60 --ema-decay 0.99
+
+# 2. 独立分层评测、算力与 TorchScript 一致性
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts\stage2\benchmark_stage2.py `
+  --checkpoint outputs\runs\stage2\stage2_crack_hybrid_v4_oof\last_ema.pt `
+  --output outputs\reports\stage2\stage2_crack_hybrid_v4_oof_bench.json
+
+# 3. 挂接冻结 v10_oof 执行级联评测
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts\cascade\benchmark_camera_cascade.py `
+  --checkpoint outputs\runs\stage1\cross_camera_ranker_v10_oof\last_ema.pt `
+  --segmenter-checkpoint outputs\runs\stage2\stage2_crack_hybrid_v4_oof\last_ema.pt `
+  --output outputs\reports\cascade\camera_cascade_v10_crack_hybrid_v4_oof.json
+</code></pre>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>模型实现</td><td><code>src/stage2/crack_segmenter.py</code></td></tr>
+            <tr><td>训练入口</td><td><code>scripts/stage2/train_stage2.py</code></td></tr>
+            <tr><td>独立评测与导出</td><td><code>scripts/stage2/benchmark_stage2.py</code></td></tr>
+            <tr><td>v4_oof 独立指标</td><td><code>outputs/reports/stage2/stage2_crack_hybrid_v4_oof_bench.json</code></td></tr>
+            <tr><td>v3_oof 独立指标</td><td><code>outputs/runs/stage2/stage2_crack_hybrid_v3_oof/metrics.json</code></td></tr>
+            <tr><td>v1 / v2 独立指标</td><td><code>outputs/reports/stage2/stage2_crack_hybrid_v1_bench.json</code>、<code>outputs/reports/stage2/stage2_crack_hybrid_v2_bench.json</code></td></tr>
+            <tr><td>v10_oof 级联指标</td><td><code>outputs/reports/cascade/camera_cascade_v10_crack_hybrid_v1.json</code>、<code>v2.json</code>、<code>v3_oof.json</code>、<code>v4_oof.json</code></td></tr>
+            <tr><td>预加载端到端时延</td><td><code>outputs/reports/cascade/cascade_latency_v10_p030_stage2_v4_20261208_preloaded.json</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

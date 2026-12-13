@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>迭代计划</title>
+  <meta name="description" content="v10 主线、v11 轻量选型、困难集 v3 人工复核和端到端时延优化计划">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html" aria-current="page">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+
+      <p class="eyebrow">总览 · 下一阶段证据闭环</p>
+      <h1>迭代计划</h1>
+      <p class="lead">当前主线固定为 <code>v10_oof</code> 动态选路与 <code>CrackHybridUNet v4_oof</code> 二级分割。下一阶段的优先级由两类证据决定：困难集 v3 仍显示低像素量、贴边和跨块代理集中出现；预加载端到端基准显示约 57–59 ms 的解码与 CPU 张量构建构成主要固定成本。计划依次补齐人工复核、独立数据、验收约束，再决定模型适配与设备验证。</p>
+      <div class="meta"><span>计划基准：2026-12-14</span><span>质量主档：v10_oof + v4_oof</span><span>轻量备选：v11_shufflenet_x1_0</span><span>质量基线：eager FP32，允许 TF32</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">困难集 v3</div><div class="kpi-value">60 行 / 27 组</div><div class="kpi-note">Val 36 行，Test 开发集 24 行</div></div>
+        <div class="kpi-card"><div class="kpi-label">贴边与跨块代理</div><div class="kpi-value">56 / 46 行</div><div class="kpi-note">同一行可同时带多个标签</div></div>
+        <div class="kpi-card"><div class="kpi-label">Val 解码固定项</div><div class="kpi-value">57.32 ms</div><div class="kpi-note">级联总均值 89.63 ms</div></div>
+        <div class="kpi-card"><div class="kpi-label">Test 解码固定项</div><div class="kpi-value">59.49 ms</div><div class="kpi-note">级联总均值 94.43 ms</div></div>
+      </div>
+
+      <div class="callout">
+        <p><strong>执行约束。</strong>P0 工作完成前不启动新一轮结构训练。困难集的自动代理标签只用于排队复核；13 组 Test 开发集已参与多轮迭代，后续泛化与阴性误报验收使用新增独立留出隧道数据。</p>
+      </div>
+
+      <div class="toc">
+        <strong>页面结构</strong>
+        <ol>
+          <li><a href="#difficulty-evidence">困难集结构与联合失败</a></li>
+          <li><a href="#difficulty-priority">困难样本复核的优先级</a></li>
+          <li><a href="#latency-evidence">端到端时延的结构</a></li>
+          <li><a href="#latency-priority">解码与模型优化的顺序</a></li>
+          <li><a href="#model-line">主线保留与轻量备选</a></li>
+          <li><a href="#release-gates">验收门槛与执行顺序</a></li>
+          <li><a href="#evidence-paths">证据路径</a></li>
+        </ol>
+      </div>
+
+      <h2 id="difficulty-evidence">困难集结构与联合失败</h2>
+      <p>困难集 v3 生成 60 行自动代理清单，覆盖 27 个完整画面。以下按标签结构、复核顺序和端到端成本安排下一阶段工作。</p>
+      <figure class="figure-wide">
+        <img src="assets/charts/fig08_difficulty_v3_cooccurrence_and_error.svg" alt="困难集 v3 的六类标签共现矩阵与逐块裂缝像素量和二级 Recall 散点">
+        <figcaption>Fig 8。困难集 v3 的多标签共现与逐块误差。面板 (a) 显示 60 行复合难例的标签结构，面板 (b) 区分一级命中、一级漏选与贴边样本的二级 Recall。</figcaption>
+      </figure>
+
+      <h3>数据现象</h3>
+      <p>60 行困难样本覆盖 27 个完整画面，其中贴边代理 56 行、跨块代理 46 行、低像素量 37 行、二级低召回 19 行、排序器分歧 10 行、排序器漏选 8 行。每行至少带两个标签的有 55 行；按裂缝像素量分层，301–1000 px 共 32 行，占困难集一半以上。</p>
+
+      <h3>机理归因</h3>
+      <p>低像素量样本把裂纹证据压缩到少量像素，一级分类分数和二级逐像素损失都更易受背景纹理影响。贴边与跨块代理来自 512×512 分块边界：裂纹跨越接缝时，两侧块的局部上下文不完整，固定网格还把“是否选中接缝两侧”转化为离散决策。46 行跨块代理与 8 行一级漏选的重叠表明，部分误差发生在一级候选覆盖，二级模型没有机会处理原始裂纹。</p>
+
+      <h3>失败模式与边界</h3>
+      <p><code>TB_Camera9_001684_N</code> 只有 568 个裂纹像素，二级 Dice 4.8%、Recall 2.5%，同时带低像素量、贴边、跨块和一级漏选标签。<code>TB_Camera3_001738_M</code> 有 339 个像素，一级漏选后二级 Dice 与 Recall 均为 0。<code>TB_Camera6_000020_I</code> 的 708 个像素被一级漏选，标签争议和真实跨块归属仍需原分辨率复核。现有自动标签只能说明误差聚集位置；人工真值尚未建立。</p>
+
+      <h3>工程决策</h3>
+      <p>P0 复核先处理 301–1000 px 的 32 行和低像素量组，逐项记录裂纹形态、是否真实跨块、边界像素归属、标签争议、审阅者与规则版本。一级漏选样本与一级命中但二级低召回样本分开评价；前者检查候选覆盖和排序，后者检查原图证据、细化结构与标注。复核完成前不据此更换主干、增加局部池化分支或重设损失权重。</p>
+
+      <h3>数据现象</h3>
+      <p>困难集按标签重叠和裂缝像素量共同排序：低像素量 37 行，301–1000 px 32 行，两者交叠使低像素组全部落在该区间；一级漏选 8 行，二级低召回 19 行。27 个完整画面中有 60 个阳性块进入候选，人工复核尚未开始。</p>
+      <h3>机理归因</h3>
+      <p>同一行可同时属于低像素量、贴边和跨块代理，误差类型需要结合多个标签与送入状态区分。一级漏选与二级低召回分别对应候选覆盖与细化能力，必须按送入状态拆开。</p>
+      <h3>失败模式与边界</h3>
+      <p>自动代理从标签、接缝距离和现有模型输出生成，尚未形成人审形态真值。困难帧的标签争议会改变监督目标，直接按代理标签训练会把标注问题带入模型。</p>
+      <h3>工程决策</h3>
+      <p>复核顺序按低像素量与一级漏选先行，随后处理二级低召回和贴边连续性。每条记录保留审阅者、规则版本、原图与掩膜引用，复核完成后再决定监督或结构改动。</p>
+
+      <h2 id="difficulty-priority">困难样本复核的优先级</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>优先级</th><th>样本组</th><th>本轮要回答的问题</th><th>完成标准</th></tr></thead>
+          <tbody>
+            <tr><td>P0-A</td><td>低像素量与 301–1000 px</td><td>标签是否完整，裂缝是否真实跨块，低 Recall 来自漏选、细化还是标注</td><td>每行有形态记录、归属结论和证据截图</td></tr>
+            <tr><td>P0-B</td><td>一级漏选 8 行</td><td>固定网格是否缺失必要位置，排序分数为何压低真实阳性路</td><td>逐行给出漏选阶段、候选可行性与对照结果</td></tr>
+            <tr><td>P0-C</td><td>二级低召回 19 行</td><td>一级已送入时，误差集中在极细裂缝、低对比、接缝干扰或标签边界</td><td>误差类型可复核，失败样例与标签版本绑定</td></tr>
+            <tr><td>P1</td><td>贴边与跨块代理</td><td>裂纹连续性是否因分块与后处理断开，接缝两侧是否应合并评价</td><td>明确坐标、容差和连续性评价口径</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>复核表应保留原图、掩膜、一级选中状态、二级概率与阈值版本文本字段。人工结论写入独立审计文件，避免覆盖自动清单。P0-A 至 P0-C 完成后再确定下一轮适配对象；新的监督实验必须绑定具体失败样本、冻结对照和停止条件。</p>
+
+      <h2 id="latency-evidence">端到端时延的结构</h2>
+      <figure class="figure-wide">
+        <img src="assets/charts/fig07_e2e_latency_amdahl_and_scaling.svg" alt="v10_oof 与 v4_oof 级联在 Val、Test 的分段时延以及逐帧延迟随选中路数变化">
+        <figcaption>Fig 7。预加载端到端时延与选中路数缩放。固定 <code>prob_03_gap</code>、<code>max_cameras=6</code>；Val/Test 各 25/13 帧，每帧 5 次重复，交替比较全 12 路与级联。</figcaption>
+      </figure>
+
+      <h3>数据现象</h3>
+      <p>Val 级联平均 89.63 ms、P95 101.85 ms，Test 平均 94.43 ms、P95 104.55 ms。Val 的解码与 CPU 张量构建平均 57.32 ms，Stage 1 为 17.82 ms，选中 Stage 2 为 12.09 ms；Test 的对应项为 59.49、17.08 与 15.49 ms。选中路数从固定 12 路下降到 Val 1.64 路、Test 2.15 路后，级联总均值相对全 12 路只节省 Val 24.09%、Test 21.07%。</p>
+
+      <h3>机理归因</h3>
+      <p>解码每帧固定读取 12 张 PNG，减少二级路数不会改变这一部分。级联的路由与掩膜回传均不足 1 ms，Stage 1 仍是 12 路全量编码，二级只占 Val 总时延 13.5%、Test 16.4%。调用次数下降能够削去 Stage 2 的大部分计算，固定解码与一级前向限制了总时延上限。</p>
+
+      <h3>失败模式与边界</h3>
+      <p>把平均窗数继续压低会先触发质量约束：<code>prob_03_gap</code> 在 Val 已有 1/20 阳性帧漏选，Test 开发集为 1/13。端到端测试输入为预加载 PNG 字节，排除了本地文件读取、网络获取、评分、模型加载与进程启动；目标设备、服务并发和存储解码方式尚未验收。</p>
+
+      <h3>工程决策</h3>
+      <p>优化顺序从输入链路开始：验证解码后驻留、批内复用、并行解码与零拷贝张量构建，把 58 ms 固定项拆成可独立归因的 I/O、PNG 解码和 CPU 预处理。随后评估 Stage 1 的 12 路基线能否借助格式变化减少搬运。只有固定项下降且质量不变，才进入二级结构与量化试验。</p>
+
+      <h3>数据现象</h3>
+      <p>端到端全 12 路在 Val/Test 平均 118.07/119.64 ms，级联 89.63/94.43 ms。固定解码项在 Test 高于 Val，预加载字节的解码与 CPU 张量构建构成批次差异。</p>
+      <h3>机理归因</h3>
+      <p>级联只在 Stage 2 分段减少计算，Stage 1 仍处理 12 路，路由不足 1 ms。解码、CPU 张量构建与 H2D 先于路由执行，不会随后续送检减少。</p>
+      <h3>失败模式与边界</h3>
+      <p>只压缩模型会把收益限制在 13.5%–16.4% 的 Stage 2 份额内；只改输入缓存需要验证部署接口、并发读取与内存峰值。两项收益需分别测量。</p>
+      <h3>工程决策</h3>
+      <p>先测量解码后驻留、并行解码与批量预处理，再评估 Stage 1 轻量主干。质量门槛固定在 <code>prob_03_gap</code> 的覆盖与漏帧上，固定项降低后才进入 Stage 2 精度或融合算子试验。</p>
+
+      <h2 id="latency-priority">解码与模型优化的顺序</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>顺序</th><th>工作</th><th>依据</th><th>完成标准</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>输入缓存与解码分解</td><td>Val/Test 解码与 CPU 张量构建平均 57.32/59.49 ms</td><td>分别报告读取、解码、张量构建和 H2D 时间</td></tr>
+            <tr><td>2</td><td>并行解码与驻留策略</td><td>12 张原图共同进入 Stage 1</td><td>同质量下降低均值与 P95，内存峰值可核算</td></tr>
+            <tr><td>3</td><td>Stage 1 轻量化选型</td><td>v11_shufflenet Stage 1 均值 12.45 ms，但 Test 漏帧 3/13</td><td>固定 <code>prob_03_gap</code> 口径比较覆盖、漏帧和时延</td></tr>
+            <tr><td>4</td><td>Stage 2 计算路径</td><td>选中二级仅占级联总时延 13.5%–16.4%</td><td>质量不变时再比较批处理、融合算子与精度</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="model-line">主线保留与轻量备选</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>质量主档</h3>
+          <p><code>v10_oof</code> 的参数为 1,062,122，<code>prob_03_gap</code>（<code>p≥0.30, gap=5.0</code>）在 Val 平均送检 1.64 路、覆盖 90.32%、漏帧 1/20；Test 开发集平均 2.15 路、覆盖 94.25%、漏帧 1/13。挂接 <code>v4_oof</code> 后 Val/Test 级联 Dice 为 62.74%/47.56%。</p>
+        </div>
+        <div class="card">
+          <h3>轻量备选</h3>
+          <p><code>v11_shufflenet_x1_0</code> 的参数为 549,406，Stage 1 均值/P95 为 12.45/13.51 ms。<code>prob_03_gap</code> 在 Val 平均 1.96 路、覆盖 68.85%、漏帧 2/20；Test 开发集平均 1.77 路、覆盖 88.85%、漏帧 3/13。该档用于固定二级口径下的轻量对照，当前不替换质量主档。</p>
+        </div>
+      </div>
+      <p>Stage 1 横向比较统一挂接旧 <code>MobileNetV3LargeRefineUNet</code>。<code>v10_oof + RefineUNet</code> 的 Val/Test Dice 为 55.84%/47.63%；<code>v11_large/small/shufflenet + RefineUNet</code> 的 Test Dice 为 49.11%/40.78%/48.53%。<code>v10_oof + CrackHybridUNet v4_oof</code> 的 62.74%/47.56% 单独列为实际二级级联结果。v11 在 <code>prob_03_gap</code> 下的 Val 漏帧为 3/20、4/20、2/20，Test 漏帧为 3/13、5/13、3/13；质量替换暂不启动。</p>
+
+      <h2 id="release-gates">验收门槛与执行顺序</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>优先级</th><th>工作</th><th>完成标准</th><th>当前状态</th></tr></thead>
+          <tbody>
+            <tr><td>P0</td><td>困难集原分辨率人工复核</td><td>形态、真实跨块、标签争议、审阅者与规则版本逐项记录</td><td>60 行自动代理已生成，均待人工复核</td></tr>
+            <tr><td>P0</td><td>独立阴性与外部留出数据</td><td>来源、权限、标签与场景隔离明确，冻结后不参与调参</td><td>数据未取得</td></tr>
+            <tr><td>P0</td><td>验收约束</td><td>最低 Recall、最小关注宽度、几何容差、设备、平均/P95 与内存预算确定</td><td>待确定</td></tr>
+            <tr><td>P1</td><td>下一轮模型适配</td><td>由已复核失败样本选择监督或结构改动，冻结基线并写明停止条件</td><td>等待 P0 证据</td></tr>
+            <tr><td>P1</td><td>导出一致性排查</td><td>独立模型、保存重载、多输入、多 batch、真实正负样本严格比较</td><td>CUDA 多输入严格一致性未通过</td></tr>
+            <tr><td>P2</td><td>目标设备级联验证</td><td>统一精度、数据、批处理与后端，报告均值/P95、内存与可测能耗</td><td>未启动</td></tr>
+            <tr><td>P2</td><td>几何保真与论文结果</td><td>宽度、长度、连通性参考与容差明确；无标定只报告像素尺度</td><td>未完成</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>执行纪律保持冻结对照和失败留档。同一路径最多三轮有明确假设的尝试；无收益可提前停止。FP16、TorchScript 与目标后端未通过完整验收前，eager FP32 继续作为质量基线。产生新证据时更新对应章节和任务状态，不在多个页面尾部复制同一结论。</p>
+
+      <h2 id="evidence-paths">证据路径</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>困难集 v3 清单</td><td><code>outputs/reports/data_audit/difficulty_set_v3/manifest.json</code></td></tr>
+            <tr><td>图 7 时延数据</td><td><code>outputs/reports/cascade/cascade_latency_v10_p030_stage2_v4_20261208_preloaded.json</code></td></tr>
+            <tr><td>v10 选路与门控</td><td><code>outputs/runs/stage1/cross_camera_ranker_v10_oof/comparison.json</code>、<code>oof_calibration.json</code></td></tr>
+            <tr><td>v10 冻结二级级联</td><td><code>outputs/reports/cascade/camera_cascade_v10_oof.json</code></td></tr>
+            <tr><td>v11 正式级联</td><td><code>outputs/reports/cascade/camera_cascade_v11_large_p9_oof.json</code>、<code>camera_cascade_v11_small_p9_oof.json</code>、<code>camera_cascade_v11_shufflenet_x1_0_oof.json</code></td></tr>
+            <tr><td>实际二级级联</td><td><code>outputs/reports/cascade/camera_cascade_v10_crack_hybrid_v4_oof.json</code></td></tr>
+            <tr><td>迭代源文</td><td><code>docs/iteration_plan.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

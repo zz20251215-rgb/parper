@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动态窗口实验结果</title>
+  <meta name="description" content="动态窗口 v1/v2 在 Tunnel B 与 Tunnel A/C 的 Dice、Recall、覆盖、窗口数与停线原因">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html" aria-current="page">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">历史实验 · 拼接图动态窗口 v2</p>
+      <h1>动态窗口实验结果</h1>
+      <p class="lead">本页归档拼接图上的移动窗口实验，记录 v2 如何把固定 6 窗的选择改为按空间证据逐窗选送，以及在同域门槛与 Tunnel A/C 跨域压力测试中为何停止。结论以真实逐帧 JSON 为准：B Val 风险头平均 3.36 窗，候选覆盖 78.87%；剩余分数阈值平均 4.16 窗、覆盖 94.36%。A/C 冻结后风险头 Dice 34.52%、Recall 38.07%，10/81 个阳性帧整帧漏选。</p>
+      <div class="meta"><span>状态：历史归档</span><span>数据：B Val 25 / B Test 13 / A/C 100 帧</span><span>二级：MobileNetV3LargeRefineUNet</span><span>当前主线：v10_oof + v4_oof</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">B Val 最小窗数</div><div class="kpi-value">3.36</div><div class="kpi-note">风险头；覆盖 78.87%</div></div>
+        <div class="kpi-card"><div class="kpi-label">B Val 最高 Dice</div><div class="kpi-value">51.44%</div><div class="kpi-note">剩余分数阈值；4.16 窗</div></div>
+        <div class="kpi-card"><div class="kpi-label">A/C 风险头 Dice</div><div class="kpi-value">34.52%</div><div class="kpi-note">冻结 B 权重；较 B Val −14.58 pt</div></div>
+        <div class="kpi-card"><div class="kpi-label">A/C 整帧漏选</div><div class="kpi-value">10/81</div><div class="kpi-note">风险头与阈值策略相同</div></div>
+      </div>
+
+      <div class="callout">
+        <p><strong>口径。</strong>Tunnel B 同域结果用于判断 v2 能否替换 grid top-6；Tunnel A/C 只用于冻结策略的跨隧道压力测试。所有比较沿用同一 <code>MobileNetV3LargeRefineUNet</code>、原像素 512×512 输入与 0.5 概率阈值。A/C 报告中的 <code>split=test</code> 是脚本分组名，评价对象为 100 张 A/C 图像。</p>
+      </div>
+
+      <div class="toc">
+        <strong>页面结构</strong>
+        <ol>
+          <li><a href="#mechanism">问题来源与候选机制</a></li>
+          <li><a href="#tunnel-b">Tunnel B 同域结果</a></li>
+          <li><a href="#acceptance-result">开发门槛判断</a></li>
+          <li><a href="#window-stop">窗口停选与空间定位</a></li>
+          <li><a href="#cross-tunnel">Tunnel A/C 跨域退化</a></li>
+          <li><a href="#stop">停线结论与主线转折</a></li>
+          <li><a href="#reproduce">复现命令与证据路径</a></li>
+        </ol>
+      </div>
+
+      <h2 id="mechanism">问题来源与候选机制</h2>
+      <h3>数据现象</h3>
+      <p>B Val 有 25 帧、20 帧含裂纹。原 grid top-6 每帧固定送 6 个 512×512 窗口，150 次调用中 113 次与裂纹交集为零；其中 83 个空窗来自阳性帧。真值阳性路全部送入平均只需 1.72 个窗口，固定四路的真值选择可覆盖全部 Val 裂纹。</p>
+      <h3>机理归因</h3>
+      <p>固定 grid 按块评分排序，窗口位置与数量同时被预算锁定。阳性裂纹稀疏时，同一帧内少量窗口已能覆盖主要证据，其余预算进入管道、接缝与水渍背景。v2 把 12 个固定块扩展为 64 像素步长的 425 个平移窗口，用共享 MobileNetV3-Small 特征构造 3×4 证据图，以窗口新增真值覆盖作为监督，并在推理时按已覆盖区域去重。</p>
+      <h3>失败模式与边界</h3>
+      <p>候选几何增加后，选择问题从“块分数排序”变成“空间定位、新增覆盖与停止时机”的联合决策。证据图分辨率、跨块卷积和训练目标都会影响窗口顺序；窗口评分高不保证二级最终分割质量，重叠区域还可能引入新的切边误差。</p>
+      <h3>工程决策</h3>
+      <p>开发门槛固定为平均窗数 ≤4、候选覆盖 ≥96.52%、阳性帧完全漏选 0/20、最终 Recall 相对 grid top-6 的降幅不超过 1 个百分点。P95 时延在质量门槛通过后比较。逐帧保存选窗坐标、覆盖增量、空窗数、重复面积和最终 TP/FP/FN。</p>
+
+      <h2 id="tunnel-b">Tunnel B 同域结果</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>数据</th><th>策略</th><th class="num">平均窗数</th><th class="num">候选覆盖</th><th class="num">最终 Recall</th><th class="num">最终 Dice</th><th class="num">整帧漏选/阳性帧</th><th class="num">均值/P95 ms</th></tr></thead>
+          <tbody>
+            <tr><td>B Val</td><td>grid top-6</td><td class="num">6.00</td><td class="num">96.52%</td><td class="num">55.79%</td><td class="num">50.48%</td><td class="num">0/20</td><td class="num">99.0/109.1</td></tr>
+            <tr><td>B Val</td><td>全覆盖</td><td class="num">12.00</td><td class="num">100.00%</td><td class="num">57.19%</td><td class="num">46.63%</td><td class="num">0/20</td><td class="num">125.3/139.0</td></tr>
+            <tr><td>B Val</td><td>固定三窗</td><td class="num">3.00</td><td class="num">77.99%</td><td class="num">49.78%</td><td class="num">50.97%</td><td class="num">0/20</td><td class="num">73.8/82.9</td></tr>
+            <tr><td>B Val</td><td>固定六窗</td><td class="num">6.00</td><td class="num">96.87%</td><td class="num">56.11%</td><td class="num">50.56%</td><td class="num">0/20</td><td class="num">86.5/100.3</td></tr>
+            <tr><td>B Val</td><td>平移三窗</td><td class="num">3.00</td><td class="num">78.23%</td><td class="num">48.62%</td><td class="num">51.39%</td><td class="num">0/20</td><td class="num">69.3/78.8</td></tr>
+            <tr><td>B Val</td><td>平移六窗</td><td class="num">6.00</td><td class="num">96.27%</td><td class="num">57.12%</td><td class="num">50.83%</td><td class="num">0/20</td><td class="num">84.6/93.5</td></tr>
+            <tr><td>B Val</td><td>风险头停选</td><td class="num">3.36</td><td class="num">78.87%</td><td class="num">49.14%</td><td class="num">49.10%</td><td class="num">0/20</td><td class="num">71.4/82.1</td></tr>
+            <tr><td>B Val</td><td>剩余分数阈值</td><td class="num">4.16</td><td class="num">94.36%</td><td class="num">56.06%</td><td class="num">51.44%</td><td class="num">0/20</td><td class="num">75.1/87.6</td></tr>
+            <tr><td>B Test</td><td>grid top-6</td><td class="num">6.00</td><td class="num">96.79%</td><td class="num">48.24%</td><td class="num">44.85%</td><td class="num">1/13</td><td class="num">99.1/106.6</td></tr>
+            <tr><td>B Test</td><td>风险头停选</td><td class="num">3.31</td><td class="num">90.80%</td><td class="num">50.07%</td><td class="num">47.94%</td><td class="num">0/13</td><td class="num">72.3/83.5</td></tr>
+            <tr><td>B Test</td><td>剩余分数阈值</td><td class="num">3.77</td><td class="num">92.29%</td><td class="num">50.41%</td><td class="num">45.77%</td><td class="num">0/13</td><td class="num">74.4/87.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>数据现象</h3>
+      <p>B Val 上，风险头把平均窗数降到 3.36，最终 Recall 49.14%、Dice 49.10%；阈值策略用 4.16 窗取得 56.06% Recall、51.44% Dice。B Test 的 13 帧全为阳性，风险头 3.31 窗、Dice 47.94%，阈值策略 3.77 窗、Dice 45.77%。</p>
+      <h3>机理归因</h3>
+      <p>风险头与阈值策略使用同一组空间证据，差异在停止规则。风险头在 12 张校准帧与阈值策略同为 3.58 窗，覆盖 95.14% 与 94.44%；进入 Val 后窗数分开到 3.36 与 4.16，说明校准组学到的停止边界没有稳定迁移到困难阳性帧。阈值策略多保留的 0.8 个窗口主要用于后续裂纹位置，覆盖与 Recall 随之接近 grid。</p>
+      <h3>失败模式与边界</h3>
+      <p>B Val 的 5 张阴性帧中，grid、风险头均 5/5 输出阳性像素，阈值策略 4/5。风险头与阈值策略的整帧漏选均为 0/20，分类阈值的差异体现在覆盖和最终 Recall。B Test 没有阴性帧，阴性误报评价使用 B Val 的 5 张阴性帧。B Val 的整帧漏选记录为 0；风险头有 15/20 张阳性帧候选覆盖达到 95%，尾部仍拉低总体覆盖。</p>
+      <h3>工程决策</h3>
+      <p>同域替换需要同时满足窗数、覆盖和 Recall 三项。风险头达到窗数门槛，候选覆盖与 Recall 未达；阈值策略改善 Dice 与 Recall 点估计，平均窗数 4.16、覆盖 94.36% 仍未过门槛。grid top-6 因此继续作为同域默认方案。</p>
+
+      <h2 id="acceptance-result">开发门槛判断</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tunnel B Val 条件</th><th>门槛</th><th class="num">剩余分数阈值</th><th class="num">风险头停选</th></tr></thead>
+          <tbody>
+            <tr><td>平均二级窗数</td><td>≤4.00</td><td class="num">4.16，未达</td><td class="num">3.36，达到</td></tr>
+            <tr><td>裂纹像素候选覆盖</td><td>≥96.52%</td><td class="num">94.36%，未达</td><td class="num">78.87%，未达</td></tr>
+            <tr><td>阳性帧完全漏选</td><td>0/20</td><td class="num">0/20</td><td class="num">0/20</td></tr>
+            <tr><td>最终 Recall 相对 grid</td><td>降幅≤1 pt</td><td class="num">+0.28 pt，区间跨线</td><td class="num">−6.65 pt，未达</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>阈值策略的 Recall 差为 +0.28 个百分点，按源帧配对重采样 95% 区间 −3.91 至 +4.85，非劣性未建立。风险头差 −6.65 个百分点，区间 −8.68 至 −4.62。两项门槛都以冻结策略在 Val 的结果判断，未用 B Test 反向调参。</p>
+
+      <h2 id="window-stop">窗口停选与空间定位</h2>
+      <h3>数据现象</h3>
+      <p>风险头在 <code>TB_Camera4_000035</code> 选 4 窗即停，漏掉 16,061/44,432 个裂纹像素；继续选窗能解决其中大部分。Val 风险头的窗口空窗率为 61.90%，阈值策略为 67.31%，减少的窗口主要落在无裂纹区域。该帧的裂纹分布跨越多个区域，前 4 窗已覆盖区域与剩余裂纹分布差异较大。<code>TB_Camera9_001644</code> 在平移三窗与阈值五窗下都只覆盖 478/1,857 像素，原 grid top-6 覆盖 1,654 像素。<code>TB_Camera3_000211</code> 的原 grid 6 窗中 3 个空窗，但后续 3 窗承担了剩余裂纹证据。</p>
+      <h3>机理归因</h3>
+      <p>停止头把“当前已覆盖区域”和“剩余证据”压缩成窗口级特征。困难帧的前几窗若集中在一条显著裂纹，剩余空间证据被局部强响应压低，停止概率提前升高。空间定位错误发生在另一条路径：平移候选的证据图更偏向局部纹理，真实细裂纹在 64 像素平移后的上下文变化中失去分数，后选窗口偏离裂纹位置。</p>
+      <h3>失败模式与边界</h3>
+      <p>停选过早表现为窗口数少、覆盖低、整帧漏选可能仍为 0；定位不足表现为继续选窗也覆盖不到真实裂纹，最终 Recall 直接下降。两类误差在平均窗数上不可区分，必须查看逐帧新增覆盖、空窗率和最差覆盖。<code>TB_Camera9_001644</code> 的前四名全空，第五、第六名才覆盖 1,654/1,857 像素，说明固定预算截断会丢掉后序证据。</p>
+      <h3>工程决策</h3>
+      <p>停选策略未进入主线。后续若重启动态窗口，先固定 K 验证空间定位，再校准停止头；训练状态需加入模型自身误选后的覆盖分布，停止标签同时约束剩余真值占比与漏掉的独立裂纹区域。平均窗数只在质量门槛通过后用于比较成本。</p>
+
+      <h2 id="cross-tunnel">Tunnel A/C 跨域退化</h2>
+      <figure class="figure-wide">
+        <img src="assets/charts/fig09_cross_tunnel_domain_shift.svg" alt="动态窗口 v2 从 Tunnel B 验证、测试开发集到 Tunnel A/C 的 Dice、Recall、Precision 衰减以及窗口预算与漏检率">
+        <figcaption>Fig 9。冻结 Tunnel B 权重与策略后的跨隧道退化。A/C 共 100 帧，A 37 帧含 6 张阴性，C 63 帧含 13 张阴性；每帧计时 3 次。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>策略</th><th class="num">平均窗数</th><th class="num">候选覆盖</th><th class="num">Recall</th><th class="num">Dice</th><th class="num">Precision</th><th class="num">漏选阳性帧/81</th><th class="num">误报阴性帧/19</th><th class="num">均值/P95 ms</th></tr></thead>
+          <tbody>
+            <tr><td>grid top-6</td><td class="num">6.00</td><td class="num">80.35%</td><td class="num">43.31%</td><td class="num">36.10%</td><td class="num">30.95%</td><td class="num">5</td><td class="num">19</td><td class="num">102.5/110.4</td></tr>
+            <tr><td>全覆盖</td><td class="num">12.00</td><td class="num">100.00%</td><td class="num">49.50%</td><td class="num">31.36%</td><td class="num">22.96%</td><td class="num">0</td><td class="num">19</td><td class="num">126.4/136.6</td></tr>
+            <tr><td>固定六窗</td><td class="num">6.00</td><td class="num">85.84%</td><td class="num">44.73%</td><td class="num">34.16%</td><td class="num">27.63%</td><td class="num">1</td><td class="num">19</td><td class="num">88.0/97.0</td></tr>
+            <tr><td>平移六窗</td><td class="num">6.00</td><td class="num">82.96%</td><td class="num">44.93%</td><td class="num">34.00%</td><td class="num">27.35%</td><td class="num">2</td><td class="num">19</td><td class="num">88.1/95.5</td></tr>
+            <tr><td>风险头停选</td><td class="num">3.35</td><td class="num">67.37%</td><td class="num">38.07%</td><td class="num">34.52%</td><td class="num">31.58%</td><td class="num">10</td><td class="num">18</td><td class="num">74.6/85.0</td></tr>
+            <tr><td>剩余分数阈值</td><td class="num">4.09</td><td class="num">78.42%</td><td class="num">42.14%</td><td class="num">35.35%</td><td class="num">30.45%</td><td class="num">10</td><td class="num">18</td><td class="num">77.7/93.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>数据现象</h3>
+      <p>A/C 的 grid top-6 已降到 Dice 36.10%、Recall 43.31%、覆盖 80.35%。风险头进一步降到 Dice 34.52%、Recall 38.07%、覆盖 67.37%，整帧漏选 10/81；阈值策略 Dice 35.35%、Recall 42.14%、覆盖 78.42%，漏选同为 10/81。相对 B Val，A/C 风险头 Dice 下降 14.58 个百分点、Recall 下降 11.06 个百分点、Precision 下降 17.48 个百分点；相对 B Test，Dice 下降 13.42 个百分点、Recall 下降 12.00 个百分点。候选覆盖由 B Test 的 90.80% 降到 67.37%，整帧漏选由 0/13 升到 10/81。</p>
+      <h3>机理归因</h3>
+      <p>跨域变化同时作用于两级：一级空间证据在 A/C 底纹、接缝与采集场景上排序失真，候选覆盖先下降；二级 RefineUNet 在 A/C 阴性背景与不同裂纹形态上产生更多 FP，Precision 降至 30% 附近。冻结策略减少窗数时，一级已丢失的裂纹不会进入后续细分，整帧漏选集中上升。</p>
+      <h3>失败模式与边界</h3>
+      <p>A/C 的 19 张阴性帧中，风险头与阈值策略均误报 18/19；阈值策略误报像素 76,220，高于 grid 的 69,689。两种策略的 8/50 个 C 隧道阳性漏选相同，说明差异主要在总体候选覆盖，停选规则未解决跨域底纹偏移。A/C 的 100 帧与 B 的 13 张测试开发图独立，整图 RGB 哈希无重复。</p>
+      <h3>工程决策</h3>
+      <p>A/C 结果关闭“以窗数下降证明跨域泛化”的路线。跨隧道评价以冻结权重和冻结策略执行，不参与阈值、风险头或二级模型选择。后续跨域验收要求候选覆盖、最终 Recall、阴性误报和整帧漏选同时报告，并与同域冻结基线比较。</p>
+
+      <h2 id="stop">停线结论与主线转折</h2>
+      <ul>
+        <li>B Val 两种停选策略均未同时满足平均窗数、候选覆盖与 Recall 门槛。</li>
+        <li>风险头在困难帧出现停选过早，在细裂纹帧出现后续候选定位不足。</li>
+        <li>A/C 冻结结果出现 10/81 整帧漏选和 18/19 阴性误报，窗口数下降没有形成稳定质量收益。</li>
+        <li>当前采集契约是一帧 12 路独立相机原图，拼接图平移窗口与主链路输入不一致。</li>
+      </ul>
+      <p>主线随后回到原图相机选择。固定 grid top-6 保留为同口径基线，单路分类器与动态窗口保留在 <code>src/legacy/</code>、<code>scripts/legacy/</code>、<code>outputs/runs/legacy/</code>。当前 <code>v10_oof</code> 在联合 12 路证据上把 Val/Test 平均送检降到 1.64/2.15 路，Test 覆盖 94.25%、漏帧 1/13；<code>v10_oof + v4_oof</code> 的级联 Dice 为 62.74%/47.56%。</p>
+
+      <h2 id="reproduce">复现命令与证据路径</h2>
+      <pre><code>$env:TORCH_HOME = Join-Path (Get-Location) 'tmp/torch'
+$trial = 'outputs\runs\legacy\dynamic_windows_reproduction'
+.venv/Scripts/python.exe scripts/legacy/train_dynamic_windows.py --context --epochs 32 --output $trial
+.venv/Scripts/python.exe scripts/legacy/calibrate_dynamic_windows.py --checkpoint "$trial/best.pt" --output "$trial/policies.json"
+.venv/Scripts/python.exe scripts/legacy/benchmark_dynamic_windows.py --checkpoint "$trial/best.pt" --policies "$trial/policies.json" --split val --output tmp/dynamic_windows_b_val_reproduction.json
+.venv/Scripts/python.exe scripts/legacy/benchmark_dynamic_windows.py --checkpoint "$trial/best.pt" --policies "$trial/policies.json" --split test --output tmp/dynamic_windows_b_test_reproduction.json</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>模型实现</td><td><code>src/legacy/dynamic_windows.py</code></td></tr>
+            <tr><td>训练入口</td><td><code>scripts/legacy/train_dynamic_windows.py</code></td></tr>
+            <tr><td>策略校准</td><td><code>scripts/legacy/calibrate_dynamic_windows.py</code></td></tr>
+            <tr><td>配对基准</td><td><code>scripts/legacy/benchmark_dynamic_windows.py</code></td></tr>
+            <tr><td>A/C 数据准备</td><td><code>scripts/legacy/prepare_dynamic_windows_external.py</code></td></tr>
+            <tr><td>B Val 逐帧结果</td><td><code>outputs/reports/legacy/dynamic_windows_v2_val.json</code></td></tr>
+            <tr><td>B Test 逐帧结果</td><td><code>outputs/reports/legacy/dynamic_windows_v2_test.json</code></td></tr>
+            <tr><td>A/C 逐帧结果</td><td><code>outputs/reports/legacy/dynamic_windows_v2_tunnel_ac.json</code></td></tr>
+            <tr><td>存档权重与策略</td><td><code>outputs/runs/legacy/dynamic_windows_spatial_v2/best.pt</code>、<code>policies.json</code></td></tr>
+            <tr><td>原始实验记录</td><td><code>docs/legacy/dynamic_window_results.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

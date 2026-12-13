@@ -76,26 +76,26 @@
 ## 5. 复现与评测命令手册
 
 ```powershell
-# 1. 全量单元测试（27 项）
+# 1. 全量单元测试
 $env:PYTHONPATH=".venv\Lib\site-packages"
 & "C:\Users\zz\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" -m unittest discover -s tests -v
 
-# 2. 训练 v4_oof（5 折整帧分组 OOF 校准 + 全量 90 帧 45 轮 EMA）
-& "C:\Users\zz\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" scripts\train_stage2.py `
-  --model crack_hybrid --output outputs\runs\stage2_crack_hybrid_v4_oof `
+# 2. 训练 v4_oof：5 折整帧分组 OOF 校准 + 全量 90 帧 45 轮 EMA
+& "C:\Users\zz\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" scripts\stage2\train_stage2.py `
+  --model crack_hybrid --output outputs\runs\stage2\stage2_crack_hybrid_v4_oof `
   --oof-folds 5 --epochs 45 --rotation-augment `
   --neg-to-pos 1.0 --ohem-weight 0.20 --pos-bce-weight 0.35 `
   --distractor-boost 2.0 --distractor-tile-boost 3.0 --distractor-aux-weight 0.60 `
   --tversky-alpha 0.40 --tversky-beta 0.60 --ema-decay 0.99
 
 # 3. 独立二级分层评测 + 算力与 TorchScript 一致性体检
-& "C:\Users\zz\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" scripts\benchmark_stage2.py `
-  --checkpoint outputs\runs\stage2_crack_hybrid_v4_oof\last_ema.pt `
-  --output outputs\reports\stage2_crack_hybrid_v4_oof_bench.json
+& "C:\Users\zz\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" scripts\stage2\benchmark_stage2.py `
+  --checkpoint outputs\runs\stage2\stage2_crack_hybrid_v4_oof\last_ema.pt `
+  --output outputs\reports\stage2\stage2_crack_hybrid_v4_oof_bench.json
 
-# 4. 挂接冻结 v10_oof 一级执行端到端级联基准
-& "C:\Users\zz\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" scripts\benchmark_camera_cascade.py `
-  --checkpoint outputs\runs\cross_camera_ranker_v10_oof\last_ema.pt `
-  --segmenter-checkpoint outputs\runs\stage2_crack_hybrid_v4_oof\last_ema.pt `
-  --output outputs\reports\camera_cascade_v10_crack_hybrid_v4_oof.json
+# 4. 挂接冻结 v10_oof 一级执行完整级联基准
+& "C:\Users\zz\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" scripts\cascade\benchmark_camera_cascade.py `
+  --checkpoint outputs\runs\stage1\cross_camera_ranker_v10_oof\last_ema.pt `
+  --segmenter-checkpoint outputs\runs\stage2\stage2_crack_hybrid_v4_oof\last_ema.pt `
+  --output outputs\reports\cascade\camera_cascade_v10_crack_hybrid_v4_oof.json
 ```
