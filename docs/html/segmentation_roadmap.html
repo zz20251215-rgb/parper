@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分割技术路线</title>
+  <meta name="description" content="当前 Stage 1 v10_oof、v11 轻量主干、Stage 2 CrackHybridUNet v4_oof、历史路线与验收门槛">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html" aria-current="page">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">技术路线 · 当前两级级联</p>
+      <h1>分割技术路线</h1>
+      <p class="lead">当前主线采用两级级联：Stage 1 由 v10_oof 输出概率与排序证据，按 <code>p≥0.30, gap=5.0</code> 选出候选相机；Stage 2 对选中原图运行 CrackHybridUNet v4_oof，并以相机 ID 返回掩膜。v11_shufflenet 作为轻量备选，保留同一级联接口。历史 grid、单路分类、拼接图动态窗口等路线保留作对照，主链路以 v10/v4 的实测结果为准。</p>
+      <div class="meta"><span>更新时间：2026-12-13</span><span>质量基线：eager FP32，启用 TF32</span><span>体数据：Tunnel B 12 路同步相机输入</span><span>验收状态：主机实验与预加载时延完成，独立盲测未完成</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">v10_oof Test Win Rate</div><div class="kpi-value">96.15%</div><div class="kpi-note">5 折 OOF + 65 轮 EMA</div></div>
+        <div class="kpi-card"><div class="kpi-label">推荐档 Val 送检</div><div class="kpi-value">1.64 路</div><div class="kpi-note">覆盖 90.32%，漏帧 1/20</div></div>
+        <div class="kpi-card"><div class="kpi-label">v4_oof 独立 Val Dice</div><div class="kpi-value">59.54%</div><div class="kpi-note">2,032,956 参数</div></div>
+        <div class="kpi-card"><div class="kpi-label">级联 Val Dice</div><div class="kpi-value">62.74%</div><div class="kpi-note">v10_oof + Stage 2 v4</div></div>
+        <div class="kpi-card"><div class="kpi-label">预加载端到端 Val</div><div class="kpi-value">89.63 ms</div><div class="kpi-note">P95 101.85 ms，11.16 FPS</div></div>
+      </div>
+
+      <h2 id="current-mainline">主线接口与历史固定网格基线</h2>
+      <figure>
+        <img src="assets/images/cascade_audit_v2_architecture.png" alt="历史固定网格级联架构基线（cascade_audit_v2），含 MobileNetV3-Small grid ranker 与 MobileNetV3-Large U-Net">
+        <figcaption>历史固定网格级联架构基线（cascade_audit_v2）。一级 MobileNetV3-Small grid ranker 在 3×4 RGB tile grid 上选择 Top-6，二级 MobileNetV3-Large U-Net 对选中块输出 512×512 logits。该图用于对照早期固定网格两级级联；当前 Stage 1 为 v10_oof 证据排序，Stage 2 为 CrackHybridUNet v4_oof，接口仍由选中相机列表和原坐标掩膜衔接。</figcaption>
+      </figure>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Stage 1：v10_oof 选路</h3>
+          <p>输入 [B,12,3,512,512]，共享单相机 LocalCrackEncoder 提取 1/4、1/8、1/16 多尺度特征，StripContext 汇总 dilated + H/V strip 与粗上下文；Rank Head 输出跨相机排序分数，训练期 Distractor Head（干扰抑制头）抑制背景干扰，独立概率分支输出每路存在概率。推荐门控 <code>p≥0.30, gap=5.0</code> 在 Val 平均送检 1.64 路，覆盖 90.32%，漏帧 1/20；Test 平均 2.15 路，覆盖 94.25%，漏帧 1/13。质量优先档保留 <code>p≥0.03, gap=5.0</code> 的零漏帧对照。</p>
+        </div>
+        <div class="card">
+          <h3>Stage 2：CrackHybridUNet v4_oof</h3>
+          <p>输入 512×512 原图，输出同尺寸裂缝掩膜。v4 使用 <code>pix=0.40, tile=0.10</code>，独立 Val Dice 59.54%、Test Dice 46.33%。挂接 v10_oof 后，验证级联 Dice 62.74%、Recall 58.46%；Test 级联 Dice 47.56%、Recall 50.89%。</p>
+        </div>
+      </div>
+
+      <h2 id="routes">路线演进与对照</h2>
+      <figure>
+        <img src="assets/charts/stage1_routes_comparison.svg" alt="单路分类器、动态窗口、grid top-6 与 v10_oof 级联的 Dice、Recall 和平均调用量">
+        <figcaption>历史路线与当前级联对比。单路分类器平均送入 7.40 路，动态窗口风险头平均 3.36 个窗口，grid top-6 固定 6.00 路；v10_oof p030 在 Val/Test 分别平均 1.64/2.15 路。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>阶段</th><th>方案</th><th>主要结果</th><th>决策</th></tr></thead>
+          <tbody>
+            <tr><td>早期</td><td>ResNet34-U-Net、MobileNetV3-U-Net、Refine-U-Net 切块</td><td>Test Dice 41.64%、40.95%、41.76%</td><td>保留切块与 refine 基线，证明极稀疏前景可训练</td></tr>
+            <tr><td>整图与粗掩膜</td><td>单总框、低分辨率粗掩膜</td><td>单总框 Test IoU 0；粗掩膜 30 轮 Test Dice 约 0.30%</td><td>停止；无法表示多裂缝空间分布</td></tr>
+            <tr><td>固定网格</td><td>MobileNetV3-Small grid 选块</td><td>Test 块级 Recall 50.0%，Precision 70.6%；top-6 整图 Recall 48.25%</td><td>保留安全回退与对照</td></tr>
+            <tr><td>单路分类</td><td>MobileNetV3-Small 384/512、ShuffleNetV2 0.5×</td><td>95% 校准点平均送入 7.40–8.08 路；测试开发漏选仍存在</td><td>因送路多与水渍误报，未替换 grid</td></tr>
+            <tr><td>动态窗口</td><td>v1/v2 拼接图平移窗与风险头停选</td><td>Tunnel B 测试开发 v2 风险头 Dice 47.94%，跨隧道 A/C Dice 34.52%</td><td>跨隧道退化，停止作为主线</td></tr>
+            <tr><td>跨相机排序</td><td>v7/v8 单头关系排序、v9 双头、v10_oof</td><td>v10_oof Test Win Rate 96.15%，推荐档 Test Dice 47.63%</td><td>当前 Stage 1 主档</td></tr>
+            <tr><td>轻量消融</td><td>v11_large/small/shufflenet</td><td>Stage 1 均值 16.66/7.99/12.45 ms；Test Win Rate 92.74%/86.75%/93.16%</td><td>v11_shufflenet 作为轻量备选</td></tr>
+            <tr><td>二级分割</td><td>CrackHybridUNet v1–v4</td><td>v4 独立 Val Dice 59.54%；级联 Val Dice 62.74%</td><td>当前 Stage 2 主档</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="evolution">Stage 1 从 v1 到 v11</h2>
+      <figure>
+        <img src="assets/charts/stage1_v1_v11_evolution.svg" alt="Stage 1 v1 至 v11 的 Val/Test 胜率和 k=4 像素覆盖率">
+        <figcaption>Stage 1 演进。v7/v8 将 Test Win Rate 提升到 93.59%/94.02%；v9 引入双头后，v10_oof 达到 96.15%。v11 三主干用较低时延保持不同覆盖水平。</figcaption>
+      </figure>
+      <p>v10_oof 的增益主要来自双头解耦：概率头负责背景抑制，排序头负责相对顺序；OOF 校准把阈值拟合与验证评估拆开。v11 保持结构不变，仅替换主干。v11_large 参数 396,826、Stage 1 均值 16.66 ms；v11_small 参数 458,042、均值 7.99 ms；v11_shufflenet 参数 549,406、均值 12.45 ms。shufflenet 的 Test 覆盖 88.85%，比 small 高 19.68 个百分点，作为轻量备选更合适。</p>
+
+      <h2 id="data-contract">数据契约与坐标</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>集合</th><th class="num">源图组</th><th class="num">切块</th><th class="num">阳性/阴性块</th><th class="num">阳性/阴性整帧</th></tr></thead>
+          <tbody>
+            <tr><td>训练</td><td class="num">90</td><td class="num">1,080</td><td class="num">196/884</td><td class="num">82/8</td></tr>
+            <tr><td>验证</td><td class="num">25</td><td class="num">300</td><td class="num">43/257</td><td class="num">20/5</td></tr>
+            <tr><td>测试开发</td><td class="num">13</td><td class="num">156</td><td class="num">24/132</td><td class="num">13/0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>1,536 张 512×512 原图按 A B C D / E F G H / I L M N 组成 128 组同步画面，拼接尺寸 2,048×1,536。一级处理 12 路相机，二级只处理选中原图；未选区域填背景，一级漏检计入最终 FN。原始标注值为 40 的像素为裂缝，0/160/200 为背景。测试开发集已参与多轮开发，最终泛化使用独立盲测集。</p>
+
+      <h2 id="gate-and-cost">门控与计算成本</h2>
+      <p>推荐档 p≥0.30 在 Val 跳过 4/5 纯阴性帧，平均 1.64 路；p≥0.03 在 Val 跳过 0/5，平均 3.04 路、漏帧 0/20。级联相对全 12 路处理的预加载均值节省为 Val 28.44 ms（24.09%）、Test 25.21 ms（21.07%）。解码与 CPU 张量构建约 57–59 ms，是总时延的主要固定项；Stage 2 计算节省 78.97%/73.74%。</p>
+      <div class="callout warning">
+        <p><strong>历史固定网格级联架构基线</strong>：<code>cascade_audit_v2_architecture.png</code> 与 <code>benchmark_roi_cascade.py</code> 描述固定网格 MobileNetV3-Small/Large U-Net 两级级联审计路径。当前主线入口为 <code>src/camera_ranker.py</code>、<code>src/camera_cascade.py</code> 与 <code>src/crack_segmenter.py</code>；两者共用的接口是相机 ID 列表和原坐标掩膜。</p>
+      </div>
+
+      <h2 id="gates">验收门槛与后续</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>当前证据</th><th>后续门槛</th></tr></thead>
+          <tbody>
+            <tr><td>独立泛化</td><td>测试开发集全阳性且反复用于开发</td><td>独立同域时段、外部场景与阴性整帧盲测</td></tr>
+            <tr><td>困难样本</td><td>困难集 v3 共 60 行、27 组；自动标签与视觉抽样完成</td><td>逐项人工形态、真实跨块、争议与规则版本记录</td></tr>
+            <tr><td>导出一致性</td><td>FP32 CPU 检查、TorchScript 分批一致性完成；CUDA 多输入严格一致性未通过</td><td>独立加载、保存重载、多 batch、真实负样本严格比较</td></tr>
+            <tr><td>几何评价</td><td>当前以像素 Dice/Recall 为主</td><td>补宽度、长度、连通性标定与容差</td></tr>
+            <tr><td>设备性能</td><td>预加载主机端时延完成</td><td>目标设备平均/P95、FPS、内存与能耗验收</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

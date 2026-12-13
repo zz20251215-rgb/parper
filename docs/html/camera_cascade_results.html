@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 路相机级联</title>
+  <meta name="description" content="12 路相机级联的早期阈值实验、v10_oof 默认门控、v11 轻量备选和端到端时延">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html" aria-current="page">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">Stage 1 · 路由策略与实验结果</p>
+      <h1>12 路相机级联</h1>
+      <p class="lead">12 路相机级联保留早期 top-k 与固定阈值实验，用于解释动态路由的必要性。当前默认推荐策略为 v10_oof <code>p≥0.30, gap=5.0</code>：Val 平均 1.64 路、候选覆盖 90.32%、漏帧 1/20，Test 平均 2.15 路、覆盖 94.25%、漏帧 1/13。v11_shufflenet_x1_0 作为轻量备选，Stage 1 均值 12.45 ms，Test 覆盖 88.85%、Dice 48.53%。</p>
+      <div class="meta"><span>输入：同帧 12×512×512 RGB</span><span>顺序：A B C D / E F G H / I L M N</span><span>默认门控：p≥0.30，gap=5.0</span><span>二级：CrackHybridUNet v4_oof</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">默认策略 Val 覆盖率</div><div class="kpi-value">90.32%</div><div class="kpi-note">1.64 路，漏帧 1/20</div></div>
+        <div class="kpi-card"><div class="kpi-label">默认策略 Test 覆盖率</div><div class="kpi-value">94.25%</div><div class="kpi-note">2.15 路，漏帧 1/13</div></div>
+        <div class="kpi-card"><div class="kpi-label">轻量备选 Test Win Rate</div><div class="kpi-value">93.16%</div><div class="kpi-note">v11_shufflenet，12.45 ms</div></div>
+        <div class="kpi-card"><div class="kpi-label">端到端 Val 均值</div><div class="kpi-value">89.63 ms</div><div class="kpi-note">v10_oof + Stage 2 v4</div></div>
+      </div>
+
+      <h2 id="early-experiments">早期 12 路级联实验</h2>
+      <p>早期版本复用 MobileNetV3-Small 网格排序器和冻结 refine 二级模型，比较 top-6、动态分数阈值与全 12 路参考。阈值在验证集上按整帧漏选最少、裂缝像素覆盖最高选择，再原样应用到测试开发集。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>集合</th><th>策略</th><th class="num">平均相机数</th><th class="num">候选像素覆盖</th><th class="num">最终 Recall</th><th class="num">阳性整帧漏选</th></tr></thead>
+          <tbody>
+            <tr><td>B 验证</td><td>top-6</td><td class="num">6.00</td><td class="num">95.87%</td><td class="num">55.56%</td><td class="num">0/20</td></tr>
+            <tr><td>B 验证</td><td>动态阈值</td><td class="num">3.92</td><td class="num">92.29%</td><td class="num">54.32%</td><td class="num">1/20</td></tr>
+            <tr><td>B 验证</td><td>全 12 路</td><td class="num">12.00</td><td class="num">100.00%</td><td class="num">57.21%</td><td class="num">0/20</td></tr>
+            <tr><td>B 测试开发</td><td>top-6</td><td class="num">6.00</td><td class="num">96.79%</td><td class="num">48.25%</td><td class="num">1/13</td></tr>
+            <tr><td>B 测试开发</td><td>动态阈值</td><td class="num">3.46</td><td class="num">83.09%</td><td class="num">43.84%</td><td class="num">2/13</td></tr>
+            <tr><td>B 测试开发</td><td>全 12 路</td><td class="num">12.00</td><td class="num">100.00%</td><td class="num">49.38%</td><td class="num">0/13</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>固定分数阈值把平均路数降到 3.46–3.92，但测试开发集漏选升到 2/13，最终 Recall 降到 43.84%。top-6 保留 96% 左右候选覆盖，每帧固定送入 6 路二级计算。早期结论要求一级训练直接使用原图掩膜监督裂缝存在与漏选代价，随后进入跨相机排序阶段。</p>
+
+      <h2 id="current-policy">当前默认策略</h2>
+      <p>v10_oof 使用概率头与排序头。概率头过滤背景相机，排序头决定候选顺序，gap=5.0 截断与头部分数差距过大的尾部相机。推荐档 p≥0.30 在 Val 跳过 4/5 个纯阴性帧；零漏帧档 p≥0.03 在 Val 跳过 0/5，但平均送检增至 3.04 路。两档均为概率与 gap 联合策略。</p>
+      <figure>
+        <img src="assets/charts/v9_v11_gating_comparison.svg" alt="v9 到 v11 的候选覆盖率与 Dice 门控对比">
+        <figcaption>门控对比。v10_oof 的 Val/Test 覆盖率分别为 90.32% 与 94.25%，Test Dice 47.63%；v11_shufflenet 的 Test 覆盖率 88.85%、Dice 48.53%。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>策略</th><th>集合</th><th class="num">平均路数</th><th class="num">候选覆盖</th><th class="num">漏帧</th><th class="num">Dice</th></tr></thead>
+          <tbody>
+            <tr><td>v10_oof p≥0.30, gap=5.0</td><td>Val</td><td class="num">1.64</td><td class="num">90.32%</td><td class="num">1/20</td><td class="num">55.84%</td></tr>
+            <tr><td>v10_oof p≥0.30, gap=5.0</td><td>Test</td><td class="num">2.15</td><td class="num">94.25%</td><td class="num">1/13</td><td class="num">47.63%</td></tr>
+            <tr><td>v10_oof p≥0.03, gap=5.0</td><td>Val</td><td class="num">3.04</td><td class="num">91.28%</td><td class="num">0/20</td><td class="num">54.60%</td></tr>
+            <tr><td>v11_shufflenet prob_03_gap</td><td>Val</td><td class="num">1.96</td><td class="num">68.85%</td><td class="num">2/20</td><td class="num">45.46%</td></tr>
+            <tr><td>v11_shufflenet prob_03_gap</td><td>Test</td><td class="num">1.77</td><td class="num">88.85%</td><td class="num">3/13</td><td class="num">48.53%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="lightweight-option">v11 轻量备选</h2>
+      <p>v11_shufflenet 参数 549,406，较 v10 减少 48.3%；Stage 1 均值/P95 为 12.45/13.51 ms，较 v10 的 19.78/24.32 ms 分别降低 37.0% 与 44.4%。Test Win Rate 93.16%，prob_03_gap 覆盖 88.85%、漏帧 3/13、Dice 48.53%。Val 端覆盖率 68.85%，低于 Test 端表现，部署前应以目标场景验证集复核。</p>
+      <div class="callout success">
+        <p><strong>选型结论</strong>：默认业务路径使用 v10_oof p≥0.30 + gap=5.0。计算资源受限时使用 v11_shufflenet，并保留 p≥0.03 的零漏帧对照。v11_small 的 Val/Test prob_03_gap 覆盖为 69.03%/69.17%，漏帧 4/20 与 5/13，暂不进入默认路径。</p>
+      </div>
+
+      <h2 id="latency">端到端时延</h2>
+      <figure>
+        <img src="assets/charts/cascade_latency_breakdown.svg" alt="12 路全处理与 v10 门控级联的端到端时延分解">
+        <figcaption>预加载端到端时延。v10_oof p030 + Stage 2 v4 的 Val 均值 89.63 ms、Test 94.43 ms；全 12 路分别为 118.07 ms 与 119.64 ms。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>阶段</th><th class="num">Val 全 12 路</th><th class="num">Val 级联</th><th class="num">Test 全 12 路</th><th class="num">Test 级联</th></tr></thead>
+          <tbody>
+            <tr><td>解码与 CPU 张量</td><td class="num">58.02 ms</td><td class="num">57.32 ms</td><td class="num">58.27 ms</td><td class="num">59.49 ms</td></tr>
+            <tr><td>H2D/预处理</td><td class="num">1.87 ms</td><td class="num">1.82 ms</td><td class="num">1.73 ms</td><td class="num">1.76 ms</td></tr>
+            <tr><td>Stage 1</td><td class="num">0</td><td class="num">17.82 ms</td><td class="num">0</td><td class="num">17.08 ms</td></tr>
+            <tr><td>路由</td><td class="num">0</td><td class="num">0.46 ms</td><td class="num">0</td><td class="num">0.46 ms</td></tr>
+            <tr><td>Stage 2</td><td class="num">57.51 ms</td><td class="num">12.09 ms</td><td class="num">59.00 ms</td><td class="num">15.49 ms</td></tr>
+            <tr><td>掩膜回传</td><td class="num">0.67 ms</td><td class="num">0.12 ms</td><td class="num">0.64 ms</td><td class="num">0.15 ms</td></tr>
+            <tr><td>总计</td><td class="num">118.07 ms</td><td class="num">89.63 ms</td><td class="num">119.64 ms</td><td class="num">94.43 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="historical-context">实验脉络</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>阶段</th><th>策略</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr><td>早期</td><td>top-4 / top-6 / 动态分数阈值</td><td>固定路数降低计算的收益有限；分数阈值提高漏选</td></tr>
+            <tr><td>grid 对照</td><td>12 块固定分类</td><td>确立原图输入与块级排序基线</td></tr>
+            <tr><td>动态窗口</td><td>v7/v8 单头关系排序</td><td>Test Win Rate 93.59% / 94.02%，证明多帧上下文与时序关系有效</td></tr>
+            <tr><td>v9</td><td>双头排序 + prob_gap</td><td>排序头成立，概率门控过强导致覆盖下降</td></tr>
+            <tr><td>v10</td><td>OOF 校准 + 概率/比例联合策略</td><td>默认 p≥0.30；零漏帧档 p≥0.03</td></tr>
+            <tr><td>v11</td><td>三主干消融</td><td>shufflenet 作为轻量备选，small_p9 保留低时延实验档</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="artifacts">报告文件</h2>
+      <ul>
+        <li><code>outputs/reports/camera_cascade_threshold_b.json</code>：早期 top-6 与动态阈值实验。</li>
+        <li><code>outputs/reports/camera_cascade_v10_oof.json</code>：v10 一级级联参考。</li>
+        <li><code>outputs/reports/camera_cascade_v11_shufflenet_x1_0_oof.json</code>：v11 轻量备选正式级联结果。</li>
+        <li><code>outputs/reports/cascade_latency_v10_p030_stage2_v4_20261208_preloaded.json</code>：预加载端到端时延。</li>
+      </ul>
+    </main>
+  </div>
+</body>
+</html>

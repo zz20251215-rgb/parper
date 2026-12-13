@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首轮相机筛选</title>
+  <meta name="description" content="Tunnel B 一级动态筛选第一轮，原版第 31 轮、浅层版第 52 轮与 5 路上限的历史实测记录">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html" aria-current="page">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">历史阶段归档 · 第 31/52 轮与 5 路上限</p>
+      <h1>首轮相机筛选</h1>
+      <p class="lead">本页归档 Tunnel B 一级动态筛选第一轮。实验以完整 MobileNetV3-Small 主干加步幅 8 局部池化头，逐图输出裂纹分数，统一阈值选路并限制每帧最多 5 路。验证集最佳为原版第 31 轮，18/25 帧通过；测试开发冻结该权重后 7/13 帧通过，5/24 张阳性图命中，8/20 整帧漏选。5 路上限未设为项目默认。</p>
+      <div class="meta"><span>状态：历史阶段归档</span><span>每帧最多 5 路</span><span>最佳验证权重：原版第 31 轮</span><span>当前主线：v10_oof / v11</span></div>
+
+      <div class="callout">
+        <p><strong>归档口径</strong>：本页结果来自第一轮单路分类选路，当前 Stage 1 已由 v10_oof 双头证据排序替代。当前推荐档与 v11 轻量备选见 <a href="cross_camera_v10_technical_report.html">v10 技术报告</a> 与 <a href="cross_camera_v11_technical_report.html">v11 技术报告</a>。</p>
+      </div>
+
+      <h2 id="setup">训练与冻结</h2>
+      <p>保留完整 MobileNetV3-Small 主干，在全局平均与最大池化之外加入步幅 8 的局部平均/最大池化，仍只做图级二分类。复用 70/20/25/13 帧划分、12 路输入、ImageNet 初始化和种子 42。浅层版跑满 80 轮，与原版第 80 轮直接对照；每份权重仅用 20 张校准帧确定阈值，依次最大化逐帧通过数、减少整帧漏选、提高阳性图命中并减少误送。验证集通过数最高的为原版第 31 轮，权重哈希与阈值确定后才评估 13 张测试开发帧。</p>
+
+      <h2 id="results">31/52 轮与 5 路上限</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>划分与权重</th><th class="num">通过帧</th><th class="num">阳性图命中</th><th class="num">整帧漏选</th><th class="num">一级 P95</th></tr></thead>
+          <tbody>
+            <tr><td>验证，原版第 80 轮</td><td class="num">16/25</td><td class="num">20/43</td><td class="num">7/20</td><td class="num">6.40 ms</td></tr>
+            <tr><td>验证，浅层版第 80 轮</td><td class="num">16/25</td><td class="num">12/43</td><td class="num">8/20</td><td class="num">6.51 ms</td></tr>
+            <tr><td>验证，原版第 31 轮</td><td class="num">18/25</td><td class="num">17/43</td><td class="num">8/20</td><td class="num">6.62 ms</td></tr>
+            <tr><td>验证，浅层版第 52 轮</td><td class="num">17/25</td><td class="num">16/43</td><td class="num">6/20</td><td class="num">6.56 ms</td></tr>
+            <tr><td>测试开发，冻结原版第 31 轮</td><td class="num">7/13</td><td class="num">5/24</td><td class="num">8/13</td><td class="num">6.00 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>同为第 80 轮，浅层版没有增加通过帧，少送 8 张阳性图。原版第 31 轮在验证集通过帧最多，但阳性命中与整帧漏选仍偏弱。测试开发 7 个通过帧里，有 2 帧漏掉全部阳性图；只看容错通过率会高估效果。实验使用每帧最多 5 路的上限，验证和测试分别在该上限内按分数选路，超过时按分数排序截断，允许零候选。</p>
+
+      <h2 id="diagnosis">上限诊断</h2>
+      <p>验证后仅用验证帧真值枚举每帧分数排序的前 0–5 张。即使给原版第 31 轮每帧选择最合适的数量，也只能通过 21/25；浅层版第 52 轮的同口径上限为 19/25。调整送入张数无法弥补当前模型的排序错误。两版均未达到目标，每帧最多 5 路的筛选上限作为可调用实验路径保留，未设为项目默认。</p>
+
+      <h2 id="why-archive">停止原因</h2>
+      <ul>
+        <li>阳性图命中不足：原版第 31 轮验证 17/43，测试开发仅 5/24。</li>
+        <li>整帧漏选高：验证 8/20，测试开发 8/13；单阳性帧尤其容易漏掉。</li>
+        <li>5 路上限本身无法修复排序错误，验证集理想上限 21/25，仍低于目标。</li>
+        <li>单路分数缺少同帧相机间的联合关系，后续转向跨相机证据排序。</li>
+      </ul>
+
+      <h2 id="reproduction">复现入口</h2>
+      <pre><code>.venv/Scripts/python.exe scripts/audit_camera_labels.py --output tmp/camera_label_audit_reproduction
+$env:TORCH_HOME = Join-Path (Get-Location) 'tmp/torch'
+.venv/Scripts/python.exe scripts/train_camera_classifier.py --architecture mobile_shallow --size 512 --seed 42 --epochs 80 --output tmp/camera_shallow_reproduction
+.venv/Scripts/python.exe scripts/evaluate_camera_selection.py --checkpoint outputs/runs/camera_classifier_mobile_512_s42/last.pt tmp/camera_shallow_reproduction/last.pt outputs/runs/camera_classifier_mobile_512_s42/best.pt tmp/camera_shallow_reproduction/best.pt --output tmp/camera_selection_val_reproduction.json
+.venv/Scripts/python.exe scripts/evaluate_camera_selection.py --split test --checkpoint outputs/runs/camera_classifier_mobile_512_s42/best.pt --frozen tmp/camera_selection_val_reproduction.json --output tmp/camera_selection_test_reproduction.json</code></pre>
+
+      <h2 id="current-link">与当前主线的关系</h2>
+      <p>v10_oof 将 12 路相机联合编码，双头分别输出背景概率和相对排序；推荐档 <code>p≥0.30, gap=5.0</code> 在 Val 平均 1.64 路、覆盖 90.32%、漏帧 1/20，Test 平均 2.15 路、覆盖 94.25%、漏帧 1/13。v11_shufflenet 以 12.45 ms Stage 1 均值提供轻量备选。</p>
+    </main>
+  </div>
+</body>
+</html>

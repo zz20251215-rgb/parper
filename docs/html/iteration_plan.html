@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>迭代计划</title>
+  <meta name="description" content="v10 主线、v11 轻量选型、困难集 v3 人工复核和端到端时延优化计划">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html" aria-current="page">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">总览 · 主线、困难集与端到端优化</p>
+      <h1>迭代计划</h1>
+      <p class="lead">当前技术主线为 v10_oof 选路 + CrackHybridUNet v4_oof 分割，v11 提供三档轻量主干备选。下一阶段围绕困难集 v3 人工复核、独立阴性/外部数据验收、导出与目标设备一致性、端到端时延优化推进。端到端优化优先处理约 57–59 ms 的解码固定项，再评估 Stage 1 轻量化与 Stage 2 计算路径。</p>
+      <div class="meta"><span>计划更新：2026-12-13</span><span>主线：v10_oof + v4_oof</span><span>轻量备选：v11_shufflenet</span><span>当前质量基线：eager FP32</span></div>
+
+      <h2 id="current-choice">当前技术选型</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>质量主档</h3>
+          <p>v10_oof p≥0.30、gap=5.0。Val 平均 1.64 路、覆盖 90.32%、漏帧 1/20；Test 平均 2.15 路、覆盖 94.25%、漏帧 1/13。Stage 2 使用 CrackHybridUNet v4_oof，验证级联 Dice 62.74%，预加载端到端 Val 均值 89.63 ms。</p>
+        </div>
+        <div class="card">
+          <h3>轻量备选</h3>
+          <p>v11_shufflenet_x1_0。参数 549,406，Stage 1 均值/P95 12.45/13.51 ms；prob_03_gap Val 1.96 路、覆盖 68.85%、漏帧 2/20、Dice 45.46%，Test 1.77 路、覆盖 88.85%、漏帧 3/13、Dice 48.53%。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>端到端优化边界</strong>：解码与 CPU 张量构建约 57–59 ms，占 Val/Test 级联总时延 61%–63%。Stage 1 与 Stage 2 继续压缩的收益受该固定项限制；输入格式、并行解码与零拷贝路径需要单独立项验证。</p>
+      </div>
+
+      <h2 id="difficulty-v3">困难集 v3 攻坚</h2>
+      <p>困难集 v3 共 60 行、27 组，Val 36 行、Test 24 行。标签允许重叠：跨块代理 46 行（76.7%）、贴边代理 56 行（93.3%）、低像素量 37 行（61.7%）、排序器分歧 10 行（16.7%）、排序器漏选 8 行（13.3%）、二级低召回 19 行（31.7%）。</p>
+      <figure>
+        <img src="assets/charts/difficulty_set_v3_distribution.svg" alt="困难集 v3 六类标签的样本数和占比">
+        <figcaption>困难集 v3 分布。多标签重叠意味着同一行可同时进入贴边、低像素量和二级低召回组。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>优先级</th><th>工作</th><th>完成标准</th><th>当前状态</th></tr></thead>
+          <tbody>
+            <tr><td>P0</td><td>困难集原分辨率人工复核</td><td>逐项记录形态、真实跨块、标签争议、审阅者与规则版本</td><td>自动标签和视觉抽样完成，逐项复核未完成</td></tr>
+            <tr><td>P0</td><td>独立阴性完整画面</td><td>来源、使用权限、标签与场景隔离明确；不参与调参</td><td>缺少独立数据</td></tr>
+            <tr><td>P0</td><td>验收约束</td><td>明确最低 Recall、最小关注裂缝宽度、几何容差、目标设备、平均/P95 延迟与内存预算</td><td>数值待确定</td></tr>
+            <tr><td>P1</td><td>下一轮模型适配决策</td><td>基于已复核失败样例选择监督或二级结构，固定基线与停止条件</td><td>待 P0 证据</td></tr>
+            <tr><td>P1</td><td>导出一致性排查</td><td>独立模型、明确后端、多输入/多 batch、真实负样本、保存重载后严格比较</td><td>CUDA 多输入严格一致性未通过</td></tr>
+            <tr><td>P2</td><td>目标设备级联验证</td><td>统一精度、数据、批处理测平均/P95、内存与能耗</td><td>未启动</td></tr>
+            <tr><td>P2</td><td>几何保真与论文结果</td><td>定义宽度/长度/连通性参考与容差；报告 Recall 效率和失败范围</td><td>未完成</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="model-selection">v10 主线与 v11 轻量选型</h2>
+      <figure>
+        <img src="assets/charts/v10_v11_pareto_tradeoff.svg" alt="v10 与 v11 三主干的速度、胜率、参数和 Dice 权衡">
+        <figcaption>v10_oof 保持质量主档；v11_shufflenet 提供较低 Stage 1 时延和可接受 Test 覆盖；v11_small 作为低时延实验档保留。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模型</th><th class="num">参数</th><th class="num">Stage 1 均值/P95</th><th class="num">Test 覆盖</th><th class="num">Test 漏帧</th><th class="num">Test Dice</th><th>计划用途</th></tr></thead>
+          <tbody>
+            <tr><td>v10_oof p030</td><td class="num">1,062,122</td><td class="num">19.78/24.32 ms</td><td class="num">94.25%</td><td class="num">1/13</td><td class="num">47.63%</td><td>业务质量主档</td></tr>
+            <tr><td>v11_large_p9</td><td class="num">396,826</td><td class="num">16.66/19.49 ms</td><td class="num">87.05%</td><td class="num">3/13</td><td class="num">49.11%</td><td>内存最紧档</td></tr>
+            <tr><td>v11_shufflenet</td><td class="num">549,406</td><td class="num">12.45/13.51 ms</td><td class="num">88.85%</td><td class="num">3/13</td><td class="num">48.53%</td><td>轻量备选</td></tr>
+            <tr><td>v11_small_p9</td><td class="num">458,042</td><td class="num">7.99/9.39 ms</td><td class="num">69.17%</td><td class="num">5/13</td><td class="num">40.78%</td><td>实验档</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>v11 选型的判断顺序为漏帧、候选覆盖、Stage 1 时延、参数规模。v11_small 虽然时延最低，但 Test 漏帧 5/13，不能直接替换 v10。v11_large 与 shufflenet 的 Test 漏帧均为 3/13；shufflenet 的候选覆盖高 1.80 个百分点，Stage 1 少 4.21 ms，作为轻量备选优先于 large_p9。</p>
+
+      <h2 id="latency-plan">端到端优化计划</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>优化项</th><th>当前证据</th><th>目标</th><th>验证约束</th></tr></thead>
+          <tbody>
+            <tr><td>解码与 CPU 张量构建</td><td>Val/Test 约 57.32–59.49 ms</td><td>并行解码、复用缓冲区、评估直接张量输入</td><td>保持像素一致与 RGB 顺序；单独记录磁盘/网络边界</td></tr>
+            <tr><td>Stage 1 门控</td><td>v10 Stage 1 17.08–17.82 ms</td><td>在漏帧不增加的前提下测试 v11_shufflenet</td><td>使用相同阈值、相机顺序、OOF 与级联脚本</td></tr>
+            <tr><td>Stage 2 计算</td><td>级联 12.09–15.49 ms，已节省 73.74%–78.97%</td><td>批处理、算子融合、目标后端</td><td>保存重载、多输入/多 batch、真实负样本严格一致</td></tr>
+            <tr><td>掩膜回传</td><td>0.12–0.15 ms</td><td>保持当前路径</td><td>输出坐标与相机 ID 映射不变</td></tr>
+            <tr><td>整链路</td><td>Val 89.63 ms、Test 94.43 ms</td><td>以平均/P95 与 FPS 同步验收</td><td>区分预加载、在线读取与设备端三类协议</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="release-gates">发布门槛</h2>
+      <ul>
+        <li>独立测试集：不与训练/OOF/阈值拟合重叠，不使用测试开发集反复调参后的结果替代盲测。</li>
+        <li>质量：明确最低整帧 Recall、最小裂缝宽度、候选覆盖率、漏帧数和几何容差。</li>
+        <li>性能：固定设备、精度、输入格式、预热次数、重复次数，报告平均、P95、FPS、内存与能耗。</li>
+        <li>导出：独立加载、多输入/多 batch、保存重载、清理缓存后严格一致；FP32 质量基线先通过，再评估 FP16/目标后端。</li>
+        <li>数据：外部场景、独立阴性、采集端网络与文件边界分别验收，避免把预加载结果写成在线端到端指标。</li>
+      </ul>
+
+      <h2 id="next-order">执行顺序</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>顺序</th><th>任务</th><th>依赖</th><th>产出</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>完成困难集 v3 人工复核与争议记录</td><td>原分辨率图、标签、审阅规则</td><td>可追溯困难清单与失败分类</td></tr>
+            <tr><td>2</td><td>补充独立阴性与外部场景</td><td>数据权限与场景隔离</td><td>独立验收集</td></tr>
+            <tr><td>3</td><td>固定验收指标与目标设备</td><td>业务阈值、设备预算</td><td>冻结验收协议</td></tr>
+            <tr><td>4</td><td>选择下一轮 Stage 2 监督或结构适配</td><td>困难集失败证据</td><td>单一对照实验与停止标准</td></tr>
+            <tr><td>5</td><td>完成导出与目标设备一致性</td><td>后端与精度方案</td><td>可复现部署包</td></tr>
+            <tr><td>6</td><td>端到端在线时延与资源验收</td><td>部署包、真实采集链路</td><td>设备级性能报告</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>同一路径最多三轮；无收益可提前停止。失败实验保留权重、日志、指标和样本，不以换名重跑作为新思路。模型可按数据重构，但先写明针对的误差、改变的环节、冻结的对照以及成功/停止条件。</p>
+    </main>
+  </div>
+</body>
+</html>

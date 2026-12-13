@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨相机 v10 技术报告</title>
+  <meta name="description" content="跨相机 v10_oof 架构、选路门控、v11 联动、Stage 2 v4 与端到端时延">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
+  <nav aria-label="主导航">
+    <div class="nav-group">
+      <span class="nav-label">总览</span>
+      <ul>
+        <li><a href="index.html">工作空间总门户</a></li>
+        <li><a href="project_status.html">项目状态与证据</a></li>
+        <li><a href="experiment_log.html">实验迭代记录</a></li>
+        <li><a href="iteration_plan.html">迭代计划</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 1</span>
+      <ul>
+        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
+        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
+        <li><a href="cross_camera_v10_technical_report.html" aria-current="page">跨相机 v10 技术报告</a></li>
+        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">历史专题</span>
+      <ul>
+        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
+        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
+        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
+        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Stage 2</span>
+      <ul>
+        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">附加文档</span>
+      <ul>
+        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
+        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <div class="page">
+    <main class="content">
+      <p class="eyebrow">Stage 1 · 共享编码、条带上下文与排序/干扰双头</p>
+      <h1>跨相机 v10 技术报告</h1>
+      <p class="lead">v10_oof 使用共享单相机 LocalCrackEncoder 提取条带上下文，Rank Head 输出跨相机排序分数，训练期 Distractor Head（干扰抑制头）抑制背景干扰，独立概率分支输出存在概率。概率阈值和 gap 截断选出候选相机后，交给原分辨率二级分割器。Val/Test Pairwise Win Rate 为 89.92% / 96.15%；推荐档 p≥0.30、gap=5.0 的 Val 平均 1.64 路、Test 2.15 路。挂接 CrackHybridUNet v4_oof 后，验证级联 Dice 62.74%，预加载端到端 Val 均值 89.63 ms。</p>
+      <div class="meta"><span>模型：CrossCameraEvidenceRanker</span><span>参数量：1,062,122</span><span>训练：5 折 OOF，65 轮 EMA</span><span>当前二级：CrackHybridUNet v4_oof</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Val Win Rate</div><div class="kpi-value">89.92%</div><div class="kpi-note">387 对排序样本</div></div>
+        <div class="kpi-card"><div class="kpi-label">Test Win Rate</div><div class="kpi-value">96.15%</div><div class="kpi-note">234 对排序样本</div></div>
+        <div class="kpi-card"><div class="kpi-label">推荐档 Val 送检</div><div class="kpi-value">1.64 路</div><div class="kpi-note">覆盖 90.32%，漏帧 1/20</div></div>
+        <div class="kpi-card"><div class="kpi-label">推荐档 Test 送检</div><div class="kpi-value">2.15 路</div><div class="kpi-note">覆盖 94.25%，漏帧 1/13</div></div>
+      </div>
+
+      <h2 id="architecture">架构与输入</h2>
+      <figure>
+        <img src="assets/images/cross_camera_ranker_v10_architecture.png" alt="CrossCameraEvidenceRanker v10 的共享单相机 LocalCrackEncoder、StripContext、Rank Head 与 Distractor Head（干扰抑制头）架构">
+        <figcaption>CrossCameraEvidenceRanker v10 架构。12 路同步原图由共享单相机 LocalCrackEncoder（Shared Per-Camera LocalCrackEncoder）独立编码；MobileNetV3-Large 主干与多尺度 FPN 提取 1/4、1/8、1/16 特征，dilated + H/V strip 模块和粗上下文汇聚组成 StripContext 条带上下文。融合特征形成 Presence/Density 密集裂缝证据与 14 维证据状态，经跨相机 token 化和 2 个 CrossCameraBlock 进入 Rank Head；训练期 Distractor Head（干扰抑制头）辅助抑制背景干扰。独立概率分支经 Platt 校准输出每路存在概率，与排序分数共同驱动级联门控。</figcaption>
+      </figure>
+      <p>输入张量形状为 [B, 12, 3, 512, 512]，相机顺序固定为 A B C D / E F G H / I L M N。LocalCrackEncoder 对每路图执行同一套 MobileNetV3-Large 特征提取，保留 1/4、1/8、1/16 三个阶段；dilated + H/V strip 与粗上下文经 1×1 lateral、上采样和拼接形成 StripContext。Dense Crack Evidence Head 输出 Presence（P）、Density（D）与训练期辅助的 Distractor Head；空间池化与 14 维证据状态组装相机 token，2 个 CrossCameraBlock 后由 Rank Head 输出 1 维分数。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模块</th><th>输入</th><th>输出</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>共享单相机 LocalCrackEncoder</td><td>12×3×512×512</td><td>1/4、1/8、1/16 多尺度 FPN 特征</td><td>12 路复用同一编码器，输出按相机独立排列</td></tr>
+            <tr><td>StripContext 条带上下文</td><td>1/16 特征与粗上下文</td><td>融合 FPN 1/4 特征 [12,72,128×128]</td><td>dilated + H/V strip 保留水平、垂直细裂缝响应</td></tr>
+            <tr><td>Dense Crack Evidence Head</td><td>融合 FPN 特征</td><td>Presence/Density 与 Distractor 辅助输出</td><td>提供密集裂缝证据并抑制背景干扰</td></tr>
+            <tr><td>证据聚合</td><td>融合特征与 14 维状态</td><td>216 维空间池化、230 维相机 token</td><td>GAP/GMP/注意力与 Top-k 统计形成跨相机输入</td></tr>
+            <tr><td>Rank Head</td><td>2× CrossCameraBlock 输出</td><td>每路 1 维排序分数</td><td>确定候选顺序与 gap 截断位置</td></tr>
+            <tr><td>Prob MLP + Platt</td><td>每路相机 token</td><td>校准存在概率</td><td>为纯背景帧提供跳过条件</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="comparison">关键对照</h2>
+      <figure>
+        <img src="assets/charts/stage1_v1_v11_evolution.svg" alt="Stage 1 各版本验证与测试胜率、k=4 覆盖率演进">
+        <figcaption>v10_oof 在 Test Pairwise Win Rate 上达到 96.15%；其后续 v11 使用相同训练口径做主干消融。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>方案</th><th class="num">参数</th><th class="num">Val/Test Win Rate</th><th class="num">Val 路数/覆盖/漏帧</th><th class="num">Val/Test Dice</th></tr></thead>
+          <tbody>
+            <tr><td>全 12 路</td><td class="num">—</td><td class="num">—</td><td class="num">12.00 / 100% / 0/20</td><td class="num">46.62% / 41.80%</td></tr>
+            <tr><td>grid top-4</td><td class="num">1,297,761</td><td class="num">86.05% / 86.75%</td><td class="num">4.00 / 91.62% / 1/20</td><td class="num">53.44% / 43.28%</td></tr>
+            <tr><td>grid top-6</td><td class="num">1,297,761</td><td class="num">86.05% / 86.75%</td><td class="num">6.00 / 95.87% / 0/20</td><td class="num">50.33% / 44.87%</td></tr>
+            <tr><td>v8 dynamic</td><td class="num">1,057,210</td><td class="num">91.47% / 94.02%</td><td class="num">3.60 / 94.16% / 0/20</td><td class="num">49.72% / 46.22%</td></tr>
+            <tr><td>v9_oof</td><td class="num">1,062,122</td><td class="num">83.20% / 88.46%</td><td class="num">2.40 / 86.44% / 3/20</td><td class="num">53.23% / 42.22%</td></tr>
+            <tr><td>v10_oof p≥0.03</td><td class="num">1,062,122</td><td class="num">89.92% / 96.15%</td><td class="num">3.04 / 91.28% / 0/20</td><td class="num">54.60% / 47.63%</td></tr>
+            <tr><td>v10_oof p≥0.30</td><td class="num">1,062,122</td><td class="num">89.92% / 96.15%</td><td class="num">1.64 / 90.32% / 1/20</td><td class="num">55.84% / 47.63%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="gating">选路门控</h2>
+      <figure>
+        <img src="assets/charts/v9_v11_gating_comparison.svg" alt="v9 到 v11 的门控覆盖率与 Dice 对比">
+        <figcaption>v10_oof 将候选覆盖率稳定在 Val 90.32%、Test 94.25%；v11 三主干体现不同主干容量下的覆盖与 Dice 取舍。</figcaption>
+      </figure>
+      <p>概率阈值过滤纯背景相机，gap 截断按排序分数切掉尾部。p≥0.03 低于正常背景概率基线 0.08–0.10，在纯阴性帧上退化为 gap 截断，但所有阳性帧仍保留候选；p≥0.30 将 Val 5 个纯阴性帧中的 4 个降为 0 路，代价是 1 个漏帧。推荐业务档采用 p≥0.30，质量验收同时记录 p≥0.03 的零漏帧结果。</p>
+      <p>OOF 校准使用训练集 5 折分组，验证集不参与阈值拟合。表中 p≥0.30 与 p≥0.03 的 Win Rate 相同，原因是阈值与 gap 只改变候选集合，排序头本身的成对比较指标保持不变。</p>
+
+      <h2 id="v11">与 v11 的联动口径</h2>
+      <p>v11 保持相同 OOF 与 EMA 训练设置，改变视觉主干。三主干参数分别为 large_p9 396,826、small_p9 458,042、shufflenet_x1_0 549,406。Stage 1 均值/P95 时延分别为 16.66/19.49、7.99/9.39、12.45/13.51 ms。v10 主线不更换，v11 依据部署资源在候选质量与时延间选择。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模型</th><th class="num">Val/Test Win Rate</th><th class="num">prob_03_gap Val</th><th class="num">prob_03_gap Test</th><th class="num">推荐用途</th></tr></thead>
+          <tbody>
+            <tr><td>v10_oof</td><td class="num">89.92% / 96.15%</td><td class="num">1.64 / 90.32% / 1/20 / 55.84%</td><td class="num">2.15 / 94.25% / 1/13 / 47.63%</td><td>质量主档</td></tr>
+            <tr><td>v11_large_p9</td><td class="num">86.56% / 92.74%</td><td class="num">1.76 / 80.91% / 3/20 / 48.66%</td><td class="num">1.69 / 87.05% / 3/13 / 49.11%</td><td>最小参数档</td></tr>
+            <tr><td>v11_small_p9</td><td class="num">79.33% / 86.75%</td><td class="num">1.88 / 69.03% / 4/20 / 50.84%</td><td class="num">1.54 / 69.17% / 5/13 / 40.78%</td><td>最低时延实验档</td></tr>
+            <tr><td>v11_shufflenet_x1_0</td><td class="num">86.30% / 93.16%</td><td class="num">1.96 / 68.85% / 2/20 / 45.46%</td><td class="num">1.77 / 88.85% / 3/13 / 48.53%</td><td>轻量备选</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="stage2-v4">Stage 2 v4 联动</h2>
+      <p>CrackHybridUNet v4_oof 独立 Val Dice 59.54%、Test Dice 46.33%。在同一 v10_oof p≥0.30 门控下，验证级联 Dice 62.74%、Recall 58.46%；Test 级联 Dice 47.56%、Recall 50.89%。二级与一级的组合指标用于业务验收，独立分割指标用于定位二级模型变化。</p>
+      <p>预加载端到端包含解码、CPU 张量构建、H2D、Stage 1、路由、选中 Stage 2、掩膜回传和编排。v10_oof + v4 的 Val 均值 89.63 ms、P95 101.85 ms、11.16 FPS；Test 均值 94.43 ms、P95 104.55 ms、10.59 FPS。相对全 12 路，Val 节省 24.09%，Test 节省 21.07%。</p>
+      <figure>
+        <img src="assets/charts/cascade_latency_breakdown.svg" alt="v10_oof 与 Stage 2 v4 的端到端时延分解">
+        <figcaption>预加载端到端时延。Stage 2 计算节省 78.97% / 73.74%，但解码约 57–59 ms 限制了总时延的继续下降。</figcaption>
+      </figure>
+
+      <h2 id="artifacts">证据与复现</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>模型实现</td><td><code>src/camera_ranker.py</code></td></tr>
+            <tr><td>门控实现</td><td><code>src/camera_cascade.py</code></td></tr>
+            <tr><td>训练入口</td><td><code>scripts/train_cross_camera_ranker.py</code></td></tr>
+            <tr><td>权重指标</td><td><code>outputs/runs/cross_camera_ranker_v10_oof/comparison.json</code></td></tr>
+            <tr><td>级联指标</td><td><code>outputs/reports/camera_cascade_v10_crack_hybrid_v4_oof.json</code></td></tr>
+            <tr><td>端到端时延</td><td><code>outputs/reports/cascade_latency_v10_p030_stage2_v4_20261208_preloaded.json</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
