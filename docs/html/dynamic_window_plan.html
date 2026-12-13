@@ -55,35 +55,38 @@
 </aside>
   <div class="page">
     <main class="content">
-      <p class="eyebrow">历史探索归档 · 一级动态选框</p>
+      <p class="eyebrow">历史归档 · 拼接图动态窗口实验计划</p>
       <h1>动态窗口计划</h1>
-      <p class="lead">本页归档一级动态选框实验方案。方案面向拼接后的完整画面，在 512×512 平移窗口中动态选择二级处理区域，核心是固定与平移候选的统一评分、证据去重、风险头停选和逐帧预算。该设计已由 v1/v2 实测收敛，结果见 <a href="dynamic_window_results.html">动态窗口实验结果</a>。当前采集契约已改为每帧 12 张独立相机原图，一级选择相机 ID，二级处理选中原图。</p>
-      <div class="meta"><span>状态：历史探索归档</span><span>实验日期：2026-11-29</span><span>当前主线：v10_oof + v4_oof</span><span>归档对象：拼接图平移窗口</span></div>
+      <p class="lead">本页保留拼接图动态窗口方案的设计前提、候选几何与开发门槛，并补充方案在 Tunnel B 同域和 Tunnel A/C 跨域压力测试后的停用结论。方案假设证据图可以同时解决空间定位与停止时机，用少于 6 个 512×512 窗口覆盖旧 grid 的裂纹候选；实测风险头覆盖 78.87%、阈值覆盖 94.36%，均低于 96.52% 门槛，A/C 冻结后整帧漏选 10/81。</p>
+      <div class="meta"><span>状态：历史归档</span><span>输入：2048×1536 拼接图</span><span>候选：12 固定块 + 425 平移窗</span><span>后续：12 路原图联合证据选路</span></div>
 
-      <div class="callout warning">
-        <p><strong>方案边界</strong>：本页的窗口坐标属于 2,048×1,536 拼接图，当前在线输入为 12 路 512×512 相机原图。平移窗结果用于解释历史路线与失败原因，现行选路入口为 <code>src/camera_cascade.py</code>。</p>
+      <div class="callout">
+        <p><strong>方案定位。</strong>该计划针对拼接图上的固定网格预算冗余，目标是在同域质量不降的前提下减少二级窗口调用。完整实验、逐帧失败与跨隧道结果见 <a href="dynamic_window_results.html">动态窗口实验结果</a>；本页说明原始假设与停止原因。风险头平均窗数降至 3.36，但候选覆盖 78.87%；A/C 冻结后整帧漏选 10/81，拼接口径与当前主链路不一致，方案停用。</p>
       </div>
 
-      <h2 id="baseline">基线与问题</h2>
-      <p>历史 grid 对 12 个原分辨率块逐块运行 MobileNetV3-Small，池化后在 3×4 网格上融合邻域和位置，输出 12 个分数。训练目标为块内是否存在裂缝的加权 BCE。该结构已能驱动二级 refine，但训练标签与输出都没有描述裂纹在块内的位置，固定网格在 5 路时仍有 1/20 整帧漏选，6 路时达到 96.52% 覆盖。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>每帧框数</th><th class="num">命中阳性块</th><th class="num">空块/已选</th><th class="num">裂纹像素覆盖</th><th class="num">整帧漏选/阳性帧</th></tr></thead>
-          <tbody>
-            <tr><td>2</td><td class="num">25/43</td><td class="num">25/50</td><td class="num">71.44%</td><td class="num">1/20</td></tr>
-            <tr><td>3</td><td class="num">28/43</td><td class="num">47/75</td><td class="num">76.14%</td><td class="num">1/20</td></tr>
-            <tr><td>4</td><td class="num">32/43</td><td class="num">68/100</td><td class="num">91.62%</td><td class="num">1/20</td></tr>
-            <tr><td>5</td><td class="num">34/43</td><td class="num">91/125</td><td class="num">93.47%</td><td class="num">0/20</td></tr>
-            <tr><td>6</td><td class="num">37/43</td><td class="num">113/150</td><td class="num">96.52%</td><td class="num">0/20</td></tr>
-          </tbody>
-        </table>
+      <div class="toc">
+        <strong>页面结构</strong>
+        <ol>
+          <li><a href="#baseline">问题来源与基线</a></li>
+          <li><a href="#geometry">候选空间与几何上限</a></li>
+          <li><a href="#architecture">证据网络与评分</a></li>
+          <li><a href="#policy">动态选窗与停选策略</a></li>
+          <li><a href="#acceptance">开发门槛</a></li>
+          <li><a href="#result-link">实测结果与停用结论</a></li>
+          <li><a href="#paths">复现路径</a></li>
+        </ol>
       </div>
 
-      <h2 id="geometry">几何空间与上限</h2>
-      <p>验证集 2,048×1,536 拼接图有 12 个互不重叠的 512×512 固定窗口，按 64 像素步长可放置 425 个平移窗口。对每个窗口统计覆盖的裂缝像素，删除被另一窗口完全包含的集合，再按每帧预算枚举最大覆盖数。下述理想上限用于判断位置自由度，不代表模型可直接达到。</p>
+      <h2 id="baseline">问题来源与基线</h2>
+      <p>Tunnel B 验证集有 25 帧、20 帧含裂纹。原 grid top-6 每帧固定选 6 个 512×512 块，150 次调用中 113 次与裂纹交集为零，83 个空窗来自阳性帧。真值阳性路全部送入平均只需 1.72 路，固定四路的真值选择可覆盖全部 Val 裂纹。</p>
+      <p>问题包含两个部分：块级排序能否把真实裂纹位置排在前面，以及策略能否在证据足够时停止。固定预算同时承担召回与成本，任一帧选择过少就出现漏选，选择过多则保留阴性调用。计划以旧 grid top-6 为质量基线，以平均窗数、候选覆盖、最终 Recall 和端到端时延共同判定。</p>
+      <h3>数据边界</h3>
+      <p>拼接图由 12 张原图无缩放组成，2048×1536 坐标为历史评估契约。阳性切块裂纹稀疏，训练集中存在极小面积标注；低误触发率验收需要新增独立阴性帧。Test 开发集 13 帧全为阳性，跨隧道 A/C 另行下载并冻结评估。</p>
+
+      <h2 id="geometry">候选空间与几何上限</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>每帧预算</th><th class="num">当前预测</th><th class="num">理想固定网格</th><th class="num">理想平移窗口</th></tr></thead>
+          <thead><tr><th>每帧预算</th><th class="num">原模型预测</th><th class="num">理想固定网格</th><th class="num">理想平移窗口</th></tr></thead>
           <tbody>
             <tr><td>1</td><td class="num">—</td><td class="num">53.02%</td><td class="num">58.08%</td></tr>
             <tr><td>2</td><td class="num">71.44%</td><td class="num">79.40%</td><td class="num">84.02%</td></tr>
@@ -92,49 +95,77 @@
           </tbody>
         </table>
       </div>
+      <p>12 个固定块按 64 像素步长平移可放置 425 个候选。对每个窗口统计覆盖裂纹像素，删除被另一窗口完全包含的集合，再按每帧预算枚举最大覆盖。3 窗时原模型覆盖 76.14%，真值最优固定窗 96.08%、平移窗 97.38%，空间选择差距约 19.94 个百分点。几何上限说明位置自由度足够，模型排序是主要瓶颈。</p>
 
       <h2 id="architecture">证据网络与评分</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>模块</th><th>张量/操作</th><th>作用</th></tr></thead>
           <tbody>
-            <tr><td>共享编码器</td><td>12 块展开为 12B，MobileNetV3-Small，512 输入末端 576×16×16</td><td>共享参数与 ImageNet V1 预训练</td></tr>
-            <tr><td>全局证据</td><td>avg 与 max 各 576 维，拼接 1152 维</td><td>保留整体纹理与局部强响应</td></tr>
+            <tr><td>共享编码器</td><td>12 块展开为 12B，MobileNetV3-Small，512 输入末端 576×16×16</td><td>共享参数与 ImageNet 初始化</td></tr>
+            <tr><td>全局证据</td><td>平均与最大池化各 576 维，拼接 1152 维</td><td>保留整体纹理与局部强响应</td></tr>
             <tr><td>块投影</td><td>Linear 1152→128，ReLU，Dropout 0.1</td><td>每块 128 维表示</td></tr>
-            <tr><td>网格恢复</td><td>128×3×4，加可学习位置编码</td><td>保留块位置</td></tr>
-            <tr><td>邻域上下文</td><td>3×3 卷积 128→128、128→64，BN/ReLU</td><td>含对角邻域的两层上下文</td></tr>
-            <tr><td>候选头</td><td>1×1 卷积 64→1</td><td>输出块分数，不输出任意框</td></tr>
+            <tr><td>网格恢复</td><td>128×3×4 + 可学习位置编码</td><td>保留块位置与邻域</td></tr>
+            <tr><td>邻域上下文</td><td>3×3 卷积 128→128、128→64，BN/ReLU</td><td>覆盖对角邻域的两层上下文</td></tr>
+            <tr><td>候选头</td><td>1×1 卷积 64→1</td><td>输出块分数</td></tr>
           </tbody>
         </table>
       </div>
+      <p>v1 交替训练固定与平移候选，把新增真值效用的平方根归一化成分布后做交叉熵，权重 0.2。v2 每次同时监督固定与平移候选，最小化评分分布对归一化覆盖缺口的期望，两路各乘 0.4，并加入粗网格上下文与余弦学习率衰减。</p>
 
-      <h2 id="policy">动态策略设计</h2>
+      <h2 id="policy">动态选窗与停选策略</h2>
       <ul>
-        <li>固定候选：12 个 512×512 网格窗口；平移候选：64 像素步长滑动窗口。</li>
-        <li>窗口证据按积分图快速求和，重叠候选按新增证据去重，避免同一裂纹被重复计分。</li>
-        <li>v1 交替训练固定与平移候选，新增真值效用的平方根归一化成分布后做交叉熵，权重 0.2。</li>
-        <li>v2 每次同时监督固定与平移候选，最小化评分分布对归一化覆盖缺口的期望，两路各乘 0.4；加入粗网格上下文，学习率余弦衰减到 0.0001。</li>
-        <li>风险头以窗口级特征拟合逻辑回归，逐窗输出停止概率；剩余分数阈值作为对照策略。</li>
-        <li>兜底：全部候选低于阈值时返回固定栅格中覆盖证据最高的窗口，避免零窗口。</li>
+        <li>窗口证据按积分图求和，重叠候选按新增证据去重，避免重复计算同一裂纹。</li>
+        <li>风险头以窗口级特征拟合逻辑回归，逐窗输出停止概率；剩余分数阈值作为对照。</li>
+        <li>全部候选低于阈值时返回固定栅格中覆盖证据最高的窗口，避免零窗口。</li>
+        <li>训练状态覆盖空集、真值贪心前缀与模型自身前缀，推理每选一窗就更新已覆盖区域。</li>
+        <li>停止标签使用图外剩余真值占比与是否仍有独立裂纹区域，首轮至少选一窗。</li>
       </ul>
+      <p>评价按固定 K=2、3、4、6 报告候选并集覆盖、最差帧、完全漏选与覆盖 95% 的达标帧。每一窗记录新增真值覆盖、空窗率、重复处理面积和兜底率。质量比较固定二级、硬件、输入与阈值后，再比较平均/P95 延迟。</p>
 
       <h2 id="acceptance">开发门槛</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Tunnel B 验证条件</th><th>门槛</th><th>说明</th></tr></thead>
+          <thead><tr><th>Tunnel B 验证条件</th><th>门槛</th><th>依据</th></tr></thead>
           <tbody>
             <tr><td>平均二级窗口数</td><td>≤4.00</td><td>低于固定 6 窗</td></tr>
             <tr><td>裂纹像素候选覆盖</td><td>≥96.52%</td><td>不低于同机旧 top-6</td></tr>
-            <tr><td>完全漏选阳性帧</td><td>0/20</td><td>阳性帧至少一个窗口进入二级</td></tr>
-            <tr><td>最终 Recall 相对基线</td><td>降幅 ≤1 个百分点</td><td>按源帧配对重采样比较</td></tr>
+            <tr><td>阳性帧完全漏选</td><td>0/20</td><td>阳性帧至少一个窗口进入二级</td></tr>
+            <tr><td>最终 Recall 相对基线</td><td>降幅≤1 pt</td><td>按源帧配对重采样比较</td></tr>
             <tr><td>P95 时延</td><td>质量门槛通过后比较</td><td>目标设备确定前只做本机相对对照</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2 id="result-link">结果与后续</h2>
-      <p>v2 风险头在 Tunnel B 验证平均 3.36 个窗口，达到调用量门槛，但候选覆盖降到 78.87%，最终 Recall 比基线低 6.65 个百分点。v2 剩余分数阈值平均 4.16 个单位，覆盖 94.36%，最终 Recall 点估计高 0.28 个百分点，覆盖率低 2.16 个百分点。Tunnel A/C 跨隧道压力测试出现更大退化，实验停线，详见 <a href="dynamic_window_results.html">动态结果页</a>。</p>
-      <p>当前主线把窗口选择改为相机选择：v10_oof 使用 12 路联合证据、概率头与排序头，推荐档 Val/Test 平均送检 1.64/2.15 路。v11_shufflenet 作为轻量备选，Stage 1 均值 12.45 ms。拼接图平移窗逻辑保留源码与结果归档，不再作为现行采集契约下的默认路线。</p>
+      <h2 id="result-link">实测结果与停用结论</h2>
+      <p>B Val 风险头平均 3.36 窗，候选覆盖 78.87%，最终 Recall 49.14%，比 grid 低 6.65 个百分点；剩余分数阈值平均 4.16 窗，覆盖 94.36%，Recall 56.06%，点估计高 0.28 个百分点，配对区间未建立非劣性。两种策略均未同时满足窗数、覆盖与 Recall 门槛。</p>
+      <h3>跨域退化</h3>
+      <p>A/C 冻结后，风险头 Dice 34.52%、Recall 38.07%、覆盖 67.37%，整帧漏选 10/81；阈值策略 Dice 35.35%、Recall 42.14%、覆盖 78.42%，漏选同为 10/81。19 张阴性帧中两种策略均误报 18/19，窗口数下降没有形成稳定质量收益。</p>
+      <h3>停用原因</h3>
+      <p>风险头在 <code>TB_Camera4_000035</code> 提前停止，漏掉 16,061/44,432 个裂纹像素；<code>TB_Camera9_001644</code> 在平移与阈值路径下只覆盖 478/1,857 像素。停选与定位误差在平均窗数上呈现相同方向。当前采集契约又是一帧 12 路原图，拼接图平移窗口与主链路输入不一致。</p>
+      <h3>方案替换</h3>
+      <p>后续一级改为 12 路原图联合证据评分。<code>v10_oof</code> 的概率头控制背景进入，排序头提供同帧相对次序，断崖门控限制近分候选。推荐档 <code>prob_03_gap</code>（<code>p≥0.30, gap=5.0</code>）在 Val 平均送检 1.64 路、覆盖 90.32%、漏帧 1/20；Test 开发集平均 2.15 路、覆盖 94.25%、漏帧 1/13。</p>
+
+      <h2 id="paths">复现路径</h2>
+      <pre><code>$env:TORCH_HOME = Join-Path (Get-Location) 'tmp/torch'
+$trial = 'outputs\runs\legacy\dynamic_windows_reproduction'
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts\legacy\train_dynamic_windows.py --context --epochs 32 --output $trial
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts\legacy\calibrate_dynamic_windows.py --checkpoint "$trial/best.pt" --output "$trial/policies.json"</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>模型实现</td><td><code>src/legacy/dynamic_windows.py</code></td></tr>
+            <tr><td>训练入口</td><td><code>scripts/legacy/train_dynamic_windows.py</code></td></tr>
+            <tr><td>策略校准</td><td><code>scripts/legacy/calibrate_dynamic_windows.py</code></td></tr>
+            <tr><td>配对基准</td><td><code>scripts/legacy/benchmark_dynamic_windows.py</code></td></tr>
+            <tr><td>A/C 数据准备</td><td><code>scripts/legacy/prepare_dynamic_windows_external.py</code></td></tr>
+            <tr><td>原始计划</td><td><code>docs/legacy/dynamic_window_plan.md</code></td></tr>
+            <tr><td>实验结果</td><td><code>docs/legacy/dynamic_window_results.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
     </main>
   </div>
 </body>

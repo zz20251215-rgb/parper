@@ -55,53 +55,110 @@
 </aside>
   <div class="page">
     <main class="content">
-      <p class="eyebrow">历史阶段归档 · 第 31/52 轮与 5 路上限</p>
+      <p class="eyebrow">历史实验 · 一级动态筛选首轮</p>
       <h1>首轮相机筛选</h1>
-      <p class="lead">本页归档 Tunnel B 一级动态筛选第一轮。实验以完整 MobileNetV3-Small 主干加步幅 8 局部池化头，逐图输出裂纹分数，统一阈值选路并限制每帧最多 5 路。验证集最佳为原版第 31 轮，18/25 帧通过；测试开发冻结该权重后 7/13 帧通过，5/24 张阳性图命中，8/20 整帧漏选。5 路上限未设为项目默认。</p>
-      <div class="meta"><span>状态：历史阶段归档</span><span>每帧最多 5 路</span><span>最佳验证权重：原版第 31 轮</span><span>当前主线：v10_oof / v11</span></div>
+      <p class="lead">本轮验证逐路二分类能否承担一级动态筛选。原版 MobileNetV3-Small 第 31 轮在 Val 取得 18/25 通过帧，但阳性相机只命中 17/43，仍有 8/20 帧完整漏选；冻结到 Test 开发集后仅 7/13 帧通过，漏掉 8/13 个阳性帧，阳性相机命中 5/24。浅层版没有改善图级排序，验后按真值选择每帧最佳路数也只能把原版上限推到 21/25。该轮暴露的核心误差在帧内排序，后续路线转向同帧跨相机联合评分。</p>
+      <div class="meta"><span>状态：历史归档</span><span>一级：MobileNetV3-Small 图级二分类</span><span>路由：最多 5 路，允许 0 路</span><span>当前主线：v10_oof</span></div>
 
-      <div class="callout">
-        <p><strong>归档口径</strong>：本页结果来自第一轮单路分类选路，当前 Stage 1 已由 v10_oof 双头证据排序替代。当前推荐档与 v11 轻量备选见 <a href="cross_camera_v10_technical_report.html">v10 技术报告</a> 与 <a href="cross_camera_v11_technical_report.html">v11 技术报告</a>。</p>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Val 最高通过帧</div><div class="kpi-value">18/25</div><div class="kpi-note">原版第 31 轮</div></div>
+        <div class="kpi-card"><div class="kpi-label">Val 阳性相机命中</div><div class="kpi-value">17/43</div><div class="kpi-note">原版第 31 轮</div></div>
+        <div class="kpi-card"><div class="kpi-label">Val 完整漏选</div><div class="kpi-value">8/20</div><div class="kpi-note">原版第 31 轮</div></div>
+        <div class="kpi-card"><div class="kpi-label">Test 冻结结果</div><div class="kpi-value">7/13</div><div class="kpi-note">阳性相机 5/24，漏选 8/13</div></div>
       </div>
 
-      <h2 id="setup">训练与冻结</h2>
-      <p>保留完整 MobileNetV3-Small 主干，在全局平均与最大池化之外加入步幅 8 的局部平均/最大池化，仍只做图级二分类。复用 70/20/25/13 帧划分、12 路输入、ImageNet 初始化和种子 42。浅层版跑满 80 轮，与原版第 80 轮直接对照；每份权重仅用 20 张校准帧确定阈值，依次最大化逐帧通过数、减少整帧漏选、提高阳性图命中并减少误送。验证集通过数最高的为原版第 31 轮，权重哈希与阈值确定后才评估 13 张测试开发帧。</p>
+      <div class="callout">
+        <p><strong>读数约束。</strong>通过帧允许漏送与误送合计不超过 1 张，整帧漏选另行计数。该容错条件使通过帧高于完整漏选表现，二者必须并列。首轮只比较一级路由，不评价二级最终 Dice；后续与 grid top-6 的同口径级联结果分列在相机分类结果与级联页。</p>
+      </div>
 
-      <h2 id="results">31/52 轮与 5 路上限</h2>
+      <div class="toc">
+        <strong>页面结构</strong>
+        <ol>
+          <li><a href="#setup">训练、校准与冻结</a></li>
+          <li><a href="#results">首轮结果</a></li>
+          <li><a href="#diagnosis">失败机理</a></li>
+          <li><a href="#upper-bound">路数上限诊断</a></li>
+          <li><a href="#why-archive">停用结论与转折意义</a></li>
+          <li><a href="#reproduce">复现命令与证据路径</a></li>
+        </ol>
+      </div>
+
+      <h2 id="setup">训练、校准与冻结</h2>
+      <p>实验假设是逐图分数能在统一阈值下同时区分裂纹与阴性纹理，并用 0–5 路上限压低二级调用。评价单位覆盖完整帧、阳性相机图和单阳性帧。</p>
+      <h3>数据现象</h3>
+      <p>B Val 有 25 帧、20 帧含裂纹，43 张阳性相机图中 11 张阳性帧只有一路阳性；Test 开发集 13 帧、24 张阳性相机图，其中 5 张阳性帧只有一路阳性。</p>
+      <h3>机理归因</h3>
+      <p>图级分数需要同时决定阈值与路数。阳性图占全体相机的比例低，校准目标偏向通过帧时会压低送检，唯一阳性路一旦排到阈值下便造成整帧漏选。</p>
+      <p>每帧输入 12 张 512×512 相机原图。一级逐图输出分数，候选需达到统一阈值；超过 5 路时保留分数最高的 5 路，允许零候选，同分按相机清单顺序。训练沿用 70/20/25/13 帧划分、512 输入、ImageNet 初始化、种子 42 与相同训练设置。完整 MobileNetV3-Small 与原版第 80 轮直接对照；浅层版在全局平均与最大池化之外拼入步幅 8 的平均与最大池化，仍输出图级二分类。</p>
+      <p>每个权重只用 20 张校准帧确定阈值，依次最大化逐帧通过数、减少整帧漏选、提高阳性图命中并减少误送。验证集通过数最高的是原版第 31 轮，权重哈希与阈值冻结后才评估 13 张 Test 开发帧。本机时延只含 GPU 上 12 张原图的前向与候选选择，排除解码、传输原图与二级。</p>
+      <h3>失败模式与边界</h3>
+      <p>校准目标以通过帧为先，可能偏好低送检的保守阈值。图像复核未确认足以翻转图级标签的错误，两组使用同一份原始标签。自动局部框产生大量碎片与重复上下文，本轮未训练检测器。验证集 11 张阳性帧只有一路阳性，单路漏送会直接变成整帧漏选。</p>
+      <h3>工程决策</h3>
+      <p>验证阶段保留原版与浅层版的最佳/末轮权重，按校准组冻结阈值后再比较。Test 开发集只用于冻结配置复核，不回到阈值选择。该轮目标限定为一级动态筛选，固定二级与完整级联留给后续同口径实验。</p>
+
+      <h2 id="results">首轮结果</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>划分与权重</th><th class="num">通过帧</th><th class="num">阳性图命中</th><th class="num">整帧漏选</th><th class="num">一级 P95</th></tr></thead>
+          <thead><tr><th>划分与权重</th><th class="num">通过帧</th><th class="num">阳性相机命中</th><th class="num">整帧漏选</th><th class="num">平均送检路数</th><th class="num">一级 P95</th></tr></thead>
           <tbody>
-            <tr><td>验证，原版第 80 轮</td><td class="num">16/25</td><td class="num">20/43</td><td class="num">7/20</td><td class="num">6.40 ms</td></tr>
-            <tr><td>验证，浅层版第 80 轮</td><td class="num">16/25</td><td class="num">12/43</td><td class="num">8/20</td><td class="num">6.51 ms</td></tr>
-            <tr><td>验证，原版第 31 轮</td><td class="num">18/25</td><td class="num">17/43</td><td class="num">8/20</td><td class="num">6.62 ms</td></tr>
-            <tr><td>验证，浅层版第 52 轮</td><td class="num">17/25</td><td class="num">16/43</td><td class="num">6/20</td><td class="num">6.56 ms</td></tr>
-            <tr><td>测试开发，冻结原版第 31 轮</td><td class="num">7/13</td><td class="num">5/24</td><td class="num">8/13</td><td class="num">6.00 ms</td></tr>
+            <tr><td>Val，原版第 80 轮</td><td class="num">16/25</td><td class="num">20/43</td><td class="num">7/20</td><td class="num">1.20</td><td class="num">6.40 ms</td></tr>
+            <tr><td>Val，浅层版第 80 轮</td><td class="num">16/25</td><td class="num">12/43</td><td class="num">8/20</td><td class="num">0.64</td><td class="num">6.51 ms</td></tr>
+            <tr><td>Val，原版第 31 轮</td><td class="num">18/25</td><td class="num">17/43</td><td class="num">8/20</td><td class="num">0.88</td><td class="num">6.62 ms</td></tr>
+            <tr><td>Val，浅层版第 52 轮</td><td class="num">17/25</td><td class="num">16/43</td><td class="num">6/20</td><td class="num">0.76</td><td class="num">6.56 ms</td></tr>
+            <tr><td>Test，冻结原版第 31 轮</td><td class="num">7/13</td><td class="num">5/24</td><td class="num">8/13</td><td class="num">0.54</td><td class="num">6.00 ms</td></tr>
           </tbody>
         </table>
       </div>
-      <p>同为第 80 轮，浅层版没有增加通过帧，少送 8 张阳性图。原版第 31 轮在验证集通过帧最多，但阳性命中与整帧漏选仍偏弱。测试开发 7 个通过帧里，有 2 帧漏掉全部阳性图；只看容错通过率会高估效果。实验使用每帧最多 5 路的上限，验证和测试分别在该上限内按分数选路，超过时按分数排序截断，允许零候选。</p>
+      <h3>数据现象</h3>
+      <p>原版第 31 轮以平均 0.88 路取得 18/25 通过帧，低于第 80 轮的 1.20 路和 16/25 通过。浅层版第 52 轮完整漏选降到 6/20，阳性命中 16/43，低于原版第 31 轮的 17/43。Test 上通过 7/13，完整漏选 8/13，阳性命中 5/24；7 个通过帧中有 2 帧仍漏掉全部阳性图。</p>
+      <h3>机理归因</h3>
+      <p>阈值与 5 路上限都依赖逐图分数。裂纹只占单幅图像的少量像素，全局池化特征把阳性证据与管道、接缝纹理压到相近分数区间；同一帧其他相机的阴性证据没有参与判断。通过帧指标允许一张误差，因此低送检策略可以提高通过数，同时把唯一阳性路漏掉。整帧漏选与阳性命中的差异直接暴露该问题。</p>
+      <h3>失败模式与边界</h3>
+      <p>浅层 pooling 增加局部信息后，阳性命中反而下降，说明单纯增加浅层纹理汇总没有形成帧内判别。原版第 31 轮的 Val 通过数最高，Test 仍有 8/13 整帧漏选。一级 P95 约 6 ms，但送检路数不足导致质量失败，时延优势没有进入级联收益。</p>
+      <h3>工程决策</h3>
+      <p>本轮不设默认路由。原版第 31 轮作为冻结 Test 的配置留档，浅层版作为结构对照。下一轮把一级输入从单图判断改为同帧 12 路联合评分，直接优化帧内候选排序；固定 top-k 作为候选覆盖基线。</p>
 
-      <h2 id="diagnosis">上限诊断</h2>
-      <p>验证后仅用验证帧真值枚举每帧分数排序的前 0–5 张。即使给原版第 31 轮每帧选择最合适的数量，也只能通过 21/25；浅层版第 52 轮的同口径上限为 19/25。调整送入张数无法弥补当前模型的排序错误。两版均未达到目标，每帧最多 5 路的筛选上限作为可调用实验路径保留，未设为项目默认。</p>
+      <h2 id="diagnosis">失败机理</h2>
+      <p>误差分为三类：阳性路分数低于阈值，导致完全漏选；阈值通过的路数不足，后续裂纹位置未进入候选；阴性路分数过高，占用 5 路预算并增加二级误送。第一轮 JSON 中，原版第 31 轮在 Val 只选 17/43 张阳性图，平均 0.88 路，说明大量帧以零路或单路保守输出。Test 平均 0.54 路，完整漏选 8/13，保守路由在分布变化后进一步收缩。</p>
+      <p>逐图二分类的校准对象是“这张图是否存在裂纹”，路由目标是“同一帧哪些图应进入二级”。两个目标共享 logit，但阈值优化不改变帧内相对顺序。高召回要求把更多单图推过阈值，低送检要求压低路数；在缺少相对证据时，两个目标在同一分数轴上直接冲突。</p>
 
-      <h2 id="why-archive">停止原因</h2>
-      <ul>
-        <li>阳性图命中不足：原版第 31 轮验证 17/43，测试开发仅 5/24。</li>
-        <li>整帧漏选高：验证 8/20，测试开发 8/13；单阳性帧尤其容易漏掉。</li>
-        <li>5 路上限本身无法修复排序错误，验证集理想上限 21/25，仍低于目标。</li>
-        <li>单路分数缺少同帧相机间的联合关系，后续转向跨相机证据排序。</li>
-      </ul>
+      <h2 id="upper-bound">路数上限诊断</h2>
+      <h3>数据现象</h3>
+      <p>验后仅用验证帧真值枚举每帧分数排序的前 0–5 张，即使给原版第 31 轮每帧选择最合适的数量，也只能通过 21/25；浅层版第 52 轮同口径上限为 19/25。</p>
+      <h3>机理归因</h3>
+      <p>逐图分数排序中已经存在不可由阈值修复的错误。某个阳性路排在 5 名之外或零候选阈值排除了唯一阳性图时，调整送检数量仍保留该排序错误。上限诊断把“路数选择”与“图级排序”分开，显示剩余误差主要落在后者。</p>
+      <h3>失败模式与边界</h3>
+      <p>21/25 与 19/25 是验证帧验后枚举的上限，使用真值选择路数，不构成可部署结果。它只回答当前排序下改变阈值或预算还能改善多少，不评价新结构、同帧上下文或重新训练。</p>
+      <h3>工程决策</h3>
+      <p>停止在阈值、路数上限与浅层 pooling 上继续调参。下一轮固定同一帧 12 路输入，联合建模空间位置与相对证据；评价先看候选覆盖和整帧漏选，再看平均路数。</p>
 
-      <h2 id="reproduction">复现入口</h2>
-      <pre><code>.venv/Scripts/python.exe scripts/audit_camera_labels.py --output tmp/camera_label_audit_reproduction
+      <h2 id="why-archive">停用结论与转折意义</h2>
+      <p>首轮筛选确立了三条后续约束。第一，阳性帧完整漏选与容错通过率并列报告。第二，一级输出需要同帧相对次序，单图 logit 阈值在高召回与低送检之间形成冲突。第三，单阳性帧必须单列评价，验证集 11 张、Test 开发集 5 张，任何单路漏送都会造成整帧零覆盖。</p>
+      <p>该轮未形成默认路由，五张上限的路径作为可调用历史实验保留。后续固定 grid top-6 提供 96.52% 的 Val 候选覆盖，再演进到 <code>v10_oof</code> 的双头联合证据。首轮的意义在于把问题从“分类器阈值是否合适”定位到“帧内证据如何比较”。</p>
+
+      <h2 id="reproduce">复现命令与证据路径</h2>
+      <pre><code>&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts/data/audit_camera_labels.py --output tmp/camera_label_audit_reproduction
 $env:TORCH_HOME = Join-Path (Get-Location) 'tmp/torch'
-.venv/Scripts/python.exe scripts/train_camera_classifier.py --architecture mobile_shallow --size 512 --seed 42 --epochs 80 --output tmp/camera_shallow_reproduction
-.venv/Scripts/python.exe scripts/evaluate_camera_selection.py --checkpoint outputs/runs/camera_classifier_mobile_512_s42/last.pt tmp/camera_shallow_reproduction/last.pt outputs/runs/camera_classifier_mobile_512_s42/best.pt tmp/camera_shallow_reproduction/best.pt --output tmp/camera_selection_val_reproduction.json
-.venv/Scripts/python.exe scripts/evaluate_camera_selection.py --split test --checkpoint outputs/runs/camera_classifier_mobile_512_s42/best.pt --frozen tmp/camera_selection_val_reproduction.json --output tmp/camera_selection_test_reproduction.json</code></pre>
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts/legacy/train_camera_classifier.py --architecture mobile_shallow --size 512 --seed 42 --epochs 80 --output tmp/camera_shallow_reproduction
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts/stage1/evaluate_camera_selection.py --checkpoint outputs/runs/legacy/camera_classifier_mobile_512_s42/last.pt tmp/camera_shallow_reproduction/last.pt outputs/runs/legacy/camera_classifier_mobile_512_s42/best.pt tmp/camera_shallow_reproduction/best.pt --output tmp/camera_selection_val_reproduction.json
+&amp; "D:\Desktop\Tunnel\writeparper\.venv\Scripts\python.exe" scripts/stage1/evaluate_camera_selection.py --split test --checkpoint outputs/runs/legacy/camera_classifier_mobile_512_s42/best.pt --frozen tmp/camera_selection_val_reproduction.json --output tmp/camera_selection_test_reproduction.json</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>路由与级联接口</td><td><code>src/cascade/camera_cascade.py</code></td></tr>
+            <tr><td>分类器实现</td><td><code>src/legacy/camera_classifier.py</code></td></tr>
+            <tr><td>训练入口</td><td><code>scripts/legacy/train_camera_classifier.py</code></td></tr>
+            <tr><td>选路评价</td><td><code>scripts/stage1/evaluate_camera_selection.py</code></td></tr>
+            <tr><td>标注审计</td><td><code>scripts/data/audit_camera_labels.py</code></td></tr>
+            <tr><td>Val 明细</td><td><code>outputs/reports/stage1/camera_selection_val.json</code></td></tr>
+            <tr><td>Test 明细</td><td><code>outputs/reports/stage1/camera_selection_test.json</code></td></tr>
+            <tr><td>原始训练产物</td><td><code>outputs/runs/legacy/camera_classifier_mobile_512_s42/</code>、<code>camera_classifier_mobile_shallow_512_s42/</code></td></tr>
+            <tr><td>原始记录</td><td><code>docs/legacy/camera_selection_round1.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h2 id="current-link">与当前主线的关系</h2>
-      <p>v10_oof 将 12 路相机联合编码，双头分别输出背景概率和相对排序；推荐档 <code>p≥0.30, gap=5.0</code> 在 Val 平均 1.64 路、覆盖 90.32%、漏帧 1/20，Test 平均 2.15 路、覆盖 94.25%、漏帧 1/13。v11_shufflenet 以 12.45 ms Stage 1 均值提供轻量备选。</p>
     </main>
   </div>
 </body>
