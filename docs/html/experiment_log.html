@@ -4,161 +4,113 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>实验迭代记录</title>
-  <meta name="description" content="Stage 1 v1 到 v11、Stage 2 v1 到 v4、门控口径和预加载端到端时延实验记录">
+  <meta name="description" content="隧道裂缝识别项目的阶段演进、路线淘汰、指标审计修正、训练稳定性和端到端时延复盘">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <aside class="sidebar">
   <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
   <nav aria-label="主导航">
-    <div class="nav-group">
-      <span class="nav-label">总览</span>
-      <ul>
-        <li><a href="index.html">工作空间总门户</a></li>
-        <li><a href="project_status.html">项目状态与证据</a></li>
-        <li><a href="experiment_log.html" aria-current="page">实验迭代记录</a></li>
-        <li><a href="iteration_plan.html">迭代计划</a></li>
-      </ul>
-    </div>
-    <div class="nav-group">
-      <span class="nav-label">Stage 1</span>
-      <ul>
-        <li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li>
-        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
-        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
-        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
-      </ul>
-    </div>
-    <div class="nav-group">
-      <span class="nav-label">历史专题</span>
-      <ul>
-        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
-        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
-        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
-        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
-      </ul>
-    </div>
-    <div class="nav-group">
-      <span class="nav-label">Stage 2</span>
-      <ul>
-        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
-      </ul>
-    </div>
-    <div class="nav-group">
-      <span class="nav-label">附加文档</span>
-      <ul>
-        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
-        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
-      </ul>
-    </div>
+    <div class="nav-group"><span class="nav-label">总览</span><ul><li><a href="index.html">工作空间总门户</a></li><li><a href="project_status.html">项目状态与证据</a></li><li><a href="experiment_log.html" aria-current="page">实验迭代记录</a></li><li><a href="iteration_plan.html">迭代计划</a></li></ul></div>
+    <div class="nav-group"><span class="nav-label">Stage 1</span><ul><li><a href="stage1_feishu_guide.html">Stage 1 技术讲解</a></li><li><a href="camera_cascade_results.html">12 路相机级联</a></li><li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li><li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li></ul></div>
+    <div class="nav-group"><span class="nav-label">历史专题</span><ul><li><a href="segmentation_roadmap.html">分割技术路线</a></li><li><a href="dynamic_window_results.html">动态窗口实验结果</a></li><li><a href="camera_classifier_results.html">相机分类实验结果</a></li><li><a href="camera_selection_round1.html">首轮相机筛选</a></li></ul></div>
+    <div class="nav-group"><span class="nav-label">Stage 2</span><ul><li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li></ul></div>
+    <div class="nav-group"><span class="nav-label">附加文档</span><ul><li><a href="camera_classifier_plan.html">相机分类实验计划</a></li><li><a href="dynamic_window_plan.html">动态窗口计划</a></li></ul></div>
   </nav>
 </aside>
-  <div class="page">
-    <main class="content">
-      <p class="eyebrow">总览 · v1–v11 与 Stage 2 v1–v4</p>
-      <h1>实验迭代记录</h1>
-      <p class="lead">实验顺序从 U-Net 切块基线、整图检测与低分辨率掩膜失败，推进到固定网格门控、动态 ROI、跨相机 v1–v11、Stage 2 v1–v4 和预加载端到端时延。当前主线为 v10_oof + CrackHybridUNet v4_oof；v11 为轻量主干消融。测试开发集已参与多轮开发，最终泛化结论使用独立盲测集。</p>
-      <div class="meta"><span>记录日期：2026-12-13</span><span>覆盖：v1–v11、Stage 2 v1–v4</span><span>时延协议：预加载端到端 v1</span></div>
+<div class="page"><main class="content">
+<p class="eyebrow">实验总览 · 阶段演进、审计修正与淘汰复盘</p>
+<h1>实验迭代记录</h1>
+<p class="lead">实验顺序从切块分割基线、整图检测与粗掩膜失败，推进到固定网格门控、跨相机空间排序、v9–v10_oof 双头校准、Stage 2 v1–v4_oof 与预加载端到端时延。页面按阶段记录结果、转向原因与审计修正，指标口径以当前数据和 JSON 字段为准。</p>
+<div class="meta"><span>核对日期：2026-12-08</span><span>覆盖：Stage 1 v1–v11，Stage 2 v1–v4_oof</span><span>时延协议：preloaded-bytes v1</span></div>
+<div class="toc"><strong>页面结构</strong><ol><li><a href="#data">数据适配证据</a></li><li><a href="#eliminated">路线淘汰复盘</a></li><li><a href="#stage1">Stage 1 演进</a></li><li><a href="#stability">训练稳定性</a></li><li><a href="#stage2">Stage 2 演进</a></li><li><a href="#latency">端到端时延</a></li><li><a href="#audit">审计修正</a></li></ol></div>
 
-      <h2 id="data">数据与适配证据</h2>
-      <ul>
-        <li>128 组完整画面按 3×4 布局拼接为 2,048×1,536；Stage 2 使用 512×512 原始块训练。</li>
-        <li>完整画面阳性/阴性为训练 82/8、验证 20/5、测试开发 13/0。</li>
-        <li>每组阳性块数为 1–6；139 组仅 1 个阳性块，23 组有 2 个，21 组有 3 个，17 组有 4 个。</li>
-        <li>阳性块裂缝像素范围 2–19,238，中位数 731；训练集裂缝像素占比 0.0884%。</li>
-        <li>灰度与方向增强保留 0/90/180/270 旋转；普通单块与动态 ROI 增强曾破坏逐块连续性，已修正或禁用。</li>
-      </ul>
+<h2 id="data">数据适配证据</h2>
+<h3>数据现象</h3>
+<p>128 组完整画面按 3×4 布局拼接为 2,048×1,536；二级分割使用 512×512 切块。完整画面阳性/阴性为训练 82/8、验证 20/5、测试开发 13/0。每组阳性路数为 1–6：39 组 1 路，33 组 2 路，21 组 3 路，17 组 4 路，少量 5–6 路；13 组无阳性相机。阳性切块裂纹像素量 2–19,238 px，中位数 731 px。</p>
+<h3>机理归因</h3>
+<p>裂纹前景占比约 0.0884%，低分辨率整图热图与末端平均池化会把局部响应压到背景以下。固定 12 块布局保留了可解释的相机坐标，也使每帧阳性路数成为候选构造的核心变量。39 组单路阳性画面说明固定 top-6 在多数稀疏帧上承担冗余 Stage 2 计算；4 路阳性画面又否定固定 top-3。</p>
+<h3>失败模式与边界</h3>
+<p>困难集 60 行中，低像素量 37 行、贴边代理 56 行、跨块代理 46 行，代理标签同时出现时，单靠切块内部的全局分类很难区分裂纹与结构接缝。困难集的 <code>review_status</code> 保持 <code>needs_manual_review</code>，自动类别只用于筛选。</p>
+<h3>工程决策</h3>
+<p>保留 512×512 原分辨率输入与 12 路同帧联合处理。Stage 1 候选数允许 0–6 路，Stage 2 只处理选中相机。数据契约和困难集复核入口见 <a href="project_status.html">项目状态与证据</a>。</p>
 
-      <h2 id="baseline">基线路线与停止原因</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>路径</th><th>结果</th><th>决策</th></tr></thead>
-          <tbody>
-            <tr><td>ResNet34-U-Net 切块基线</td><td>Test Dice 41.64%，Recall 52.10%</td><td>保留为效果基线，证明数据可训练</td></tr>
-            <tr><td>MobileNetV3-Large-U-Net 切块</td><td>Test Dice 40.95%，Recall 49.34%，约 1.28M 参数</td><td>保留为轻量二级候选，停止扩大模型</td></tr>
-            <tr><td>MobileNetV3-Large-Refine-U-Net</td><td>Test Dice 41.76%，Recall 49.36%，约 1.28M 参数</td><td>保留为早期二级候选；全分辨率细化块</td></tr>
-            <tr><td>整图单总框识别</td><td>验证最佳框 IoU 约 0.029，测试框 IoU 0</td><td>停止；单个总框无法表示多裂缝空间分布</td></tr>
-            <tr><td>整图低分辨率粗掩膜</td><td>30 轮后 Test Dice 约 0.30%</td><td>停止；低分辨率热图不适合极稀疏前景</td></tr>
-            <tr><td>固定 12 块 MobileNetV3-Small 门控</td><td>Test 块级 Recall 50.0%，Precision 70.6%</td><td>保留为安全回退与基线</td></tr>
-            <tr><td>标注阳性块上限</td><td>平均处理 1.85/12 块，整图 Dice 48.51%</td><td>证明局部处理有潜力，不是可部署结果</td></tr>
-          </tbody>
-        </table>
-      </div>
+<h2 id="eliminated">路线淘汰复盘</h2>
+<figure class="figure-wide"><img src="assets/charts/fig05_historical_routes_elimination.svg" alt="历史路线在统一冻结 RefineUNet 下的送检占比与候选覆盖平面，以及同口径级联 Dice 与 Recall 对比"><figcaption>历史路线淘汰。面板 (a) 比较全 12 路、单路分类器、固定 grid top-k、单阈值扫描、v8 与 v10_oof 的送检占比和候选覆盖；面板 (b) 给出同口径 Dice/Recall，并隔离旧 RefineUNet 与 CrackHybridUNet v4 的评估空间。</figcaption></figure>
+<h3>数据现象</h3>
+<p>ResNet34-UNet 切块基线 Test Dice 41.64%、Recall 52.10%。MobileNetV3-Large-UNet 为 40.95% / 49.34%，MobileNetV3-Large-Refine-UNet 为 41.76% / 49.36%。整图单总框最佳验证框 IoU 约 0.029，Test IoU 为 0；低分辨率粗掩膜 30 轮后 Test 像素 Dice 约 0.30%。固定 12 块全平均池化门控的 Test 块 Recall 50.0%、Precision 70.6%。</p>
+<h3>机理归因</h3>
+<p>整图缩放到 512×384 后，1–2 px 裂纹在输入阶段已经丢失；单总框把多裂纹空间分布压成一个框，无法表示同帧多相机。低分辨率粗掩膜把稀疏前景与大面积背景混合，像素误报面积过大。固定块分类只读单块，缺少同帧相机间的相对证据，单块接缝与裂纹的纹理差异难以稳定判别。</p>
+<h3>失败模式与边界</h3>
+<p>适配版固定块门控加入 avg/max 双池化后，Test 块 Recall 66.67%、Precision 55.17%，F1 60.38%。按验证目标 Recall 90%/95%/100% 冻结阈值，Test 平均送检 7.38/9.08/11.92 块，整图 Dice 43.33%/41.25%/40.99%，Recall 48.36%/48.35%/49.32%。高召回目标接近全覆盖，低预算目标增加整帧漏选，路线完成三轮比较后停止。</p>
+<p>动态 ROI 的 mass、utility、pairwise、context、evidence 分支在冻结二级下未超过 grid。evidence V1.1 正式 30 轮后块 Recall 83.72%/75.00%，grid 为 86.05%/91.67%；级联 Dice 50.43%/42.23%，候选覆盖 90.34%/85.13%。该路线停止的原因是相对 grid 无增益，平均时延与显存没有成为主因。</p>
+<h3>工程决策</h3>
+<p>停止单总框、粗掩膜、固定块二分类、动态 ROI 局部池化分支与 evidence 路线，保留 grid、v7–v8 和当前双头主线作为对照。历史结果归档于 <code>outputs/reports/legacy/</code>，路线与当前接口的关系见 <a href="segmentation_roadmap.html">分割技术路线</a>。</p>
 
-      <h2 id="stage1-timeline">Stage 1 时间线</h2>
-      <figure>
-        <img src="assets/charts/stage1_v1_v11_evolution.svg" alt="Stage 1 v1 到 v11 的胜率与像素覆盖率演进">
-        <figcaption>Stage 1 各版本对比。v7/v8 的单头动态排序将 Test Win Rate 提升到 93.59%/94.02%；v9 切换双头后，v10_oof 达到 96.15%。</figcaption>
-      </figure>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>版本</th><th>主要改动</th><th class="num">Val/Test Win Rate</th><th class="num">Test k=4 覆盖</th><th>结论</th></tr></thead>
-          <tbody>
-            <tr><td>v1</td><td>单块分类与早期关系特征</td><td class="num">82.43% / 83.33%</td><td class="num">88.98%</td><td>建立相机级排序基线</td></tr>
-            <tr><td>v2</td><td>扩大输入与关系分支</td><td class="num">82.17% / 72.65%</td><td class="num">51.09%</td><td>Test 覆盖下降，停止该分支</td></tr>
-            <tr><td>v3</td><td>关系特征重构</td><td class="num">83.72% / 70.51%</td><td class="num">65.84%</td><td>Val/Test 不一致，保留归档</td></tr>
-            <tr><td>v4</td><td>动态上下文与局部池化</td><td class="num">72.61% / 73.93%</td><td class="num">81.14%</td><td>验证收益不足</td></tr>
-            <tr><td>v5</td><td>pairwise / mass / utility 分支</td><td class="num">80.88% / 79.91%</td><td class="num">79.94%</td><td>分支复杂度上升，未形成稳定收益</td></tr>
-            <tr><td>v6</td><td>上下文与邻接扩展</td><td class="num">76.49% / 72.65%</td><td class="num">72.90%</td><td>停止该路线</td></tr>
-            <tr><td>v7</td><td>动态窗口与单头关系排序</td><td class="num">91.47% / 93.59%</td><td class="num">96.40%</td><td>多帧上下文有效</td></tr>
-            <tr><td>v8</td><td>窗口与关系特征调整</td><td class="num">91.47% / 94.02%</td><td class="num">95.80%</td><td>Test Win Rate 继续提升</td></tr>
-            <tr><td>v9_oof</td><td>双头排序，prob_gap</td><td class="num">83.20% / 88.46%</td><td class="num">96.70%</td><td>排序头成立，门控覆盖下降</td></tr>
-            <tr><td>v10_oof</td><td>双头证据 + OOF 概率/排序门控</td><td class="num">89.92% / 96.15%</td><td class="num">96.64%</td><td>当前 Stage 1 主档</td></tr>
-            <tr><td>v11_large_p9</td><td>MobileNetV3-Large[:9]</td><td class="num">86.56% / 92.74%</td><td class="num">96.64%</td><td>最小参数档</td></tr>
-            <tr><td>v11_small_p9</td><td>MobileNetV3-Small[:9]</td><td class="num">79.33% / 86.75%</td><td class="num">95.80%</td><td>最低时延实验档</td></tr>
-            <tr><td>v11_shufflenet_x1_0</td><td>ShuffleNetV2 x1.0</td><td class="num">86.30% / 93.16%</td><td class="num">96.40%</td><td>轻量备选</td></tr>
-          </tbody>
-        </table>
-      </div>
+<h2 id="stage1">Stage 1 演进</h2>
+<figure class="figure-wide"><img src="assets/charts/fig02_stage1_evolution_and_stability.svg" alt="Stage 1 从 grid 到 v10_oof 的排序胜率与 k=4 覆盖轨迹，以及 v8 单帧训练和 v10_oof batch_frames=4 加 EMA 的末段波动对比"><figcaption>Stage 1 演进与稳定性。左面板给出 v1–v10_oof 的 Val/Test 胜率与 k=4 覆盖；右面板对比 v8 单帧训练和 v10_oof 的 <code>batch_frames=4</code> 加 EMA 的末段波动。</figcaption></figure>
+<h3>数据现象</h3>
+<p>v1 的 Val/Test Win Rate 为 82.43% / 83.33%；v2 为 82.17% / 72.65%；v3 为 83.72% / 70.51%；v4 为 72.61% / 73.93%；v5 为 80.88% / 79.91%；v6 为 76.49% / 72.65%。v7 为 91.47% / 93.59%，v8 为 91.47% / 94.02%，v9_oof 为 83.20% / 88.46%，v10_oof 为 89.92% / 96.15%。</p>
+<h3>机理归因</h3>
+<p>v1–v6 的局部池化与 pairwise/mass/utility/context 分支没有形成稳定的跨相机证据。v7–v8 使用 <code>Large[:13] + Dilated/StripContext + 160/200</code> 干扰物监督，对同一帧的 12 路相机做空间排序，Test 胜率提升到 93.59%/94.02%；v7–v8 不含动态窗口或多帧时序。v9 切换双头后，概率门控在 OOF 校准前过度收缩，覆盖下降。v10_oof 保留双头，完成 5 折 OOF、90 帧全量训练、<code>batch_frames=4</code> 与 EMA。</p>
+<h3>失败模式与边界</h3>
+<p>v7–v8 使用 70 个训练帧，单帧 BatchNorm 统计在末段漂移，纯阴性帧触发数与排序尺度不稳。v9_oof 的 Val 覆盖 86.44%，Test 覆盖 75.64%，概率门把真实候选排除。v10_oof 的 <code>prob_gap</code> 保留 0/20 漏帧，<code>prob_03_gap</code> 跳过 4/5 阴性帧但有 1/20 漏帧。</p>
+<h3>工程决策</h3>
+<p>主线固定 v10_oof。<code>prob_gap</code> 与 <code>prob_03_gap</code> 分别记录，前者为自动保守档，后者为推荐工程主档。历史细节见 <a href="stage1_feishu_guide.html">Stage 1 技术讲解</a>，v11 主干消融见 <a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a>。</p>
+<div class="table-wrap"><table><thead><tr><th>版本</th><th>关键改动</th><th class="num">Val/Test Win Rate</th><th>决策</th></tr></thead><tbody>
+<tr><td>v1–v6</td><td>局部池化、pairwise/mass/utility/context</td><td class="num">72.61%–83.72% / 70.51%–83.33%</td><td>收益不稳，停止</td></tr>
+<tr><td>v7–v8</td><td>单帧 12 路空间排序，Large[:13] + StripContext</td><td class="num">91.47% / 93.59%–94.02%</td><td>保留单帧基线</td></tr>
+<tr><td>v9_oof</td><td>双头，prob_gap</td><td class="num">83.20% / 88.46%</td><td>覆盖不足，停止</td></tr>
+<tr><td>v10_oof</td><td>双头 + 5 折 OOF + 90 帧 + 65 轮 EMA</td><td class="num">89.92% / 96.15%</td><td>当前主档</td></tr>
+<tr><td>v11_shufflenet</td><td>ShuffleNetV2 x1.0 主干</td><td class="num">86.30% / 93.16%</td><td>轻量备选</td></tr>
+</tbody></table></div>
 
-      <h2 id="stage1-gating">门控与选路实验</h2>
-      <p>v9 使用 prob_gap，Val 平均 2.40 路、覆盖 86.44%、漏帧 3/20。v10_oof p≥0.03 的 Val 平均 3.04 路、覆盖 91.28%、漏帧 0/20；p≥0.30 的 Val 平均 1.64 路、覆盖 90.32%、漏帧 1/20，并跳过 4/5 纯阴性帧。v11 的 prob_03_gap 以真实 JSON 为准：large Val/Test 覆盖 80.91%/87.05%，small 69.03%/69.17%，shufflenet 68.85%/88.85%。</p>
-      <div class="callout warning">
-        <p><strong>口径</strong>：prob_03_gap = 概率阈值 0.03 + gap=5.0；prob_gap = 仅 gap=5.0。事件记录与指标表分别标注策略名，不把两组数字拼接成同一结果。</p>
-      </div>
+<h2 id="stability">训练稳定性</h2>
+<h3>数据现象</h3>
+<p>v8 使用单帧训练，v10_oof 使用 <code>batch_frames=4</code>、65 轮与 EMA decay 0.97。第 50–65 轮 Val Win Rate 标准差稳定至 0.0027。v10_oof 的 Stage 1 均值/P95 为 19.78/24.32 ms；v8 为 15.15/17.15 ms。</p>
+<h3>机理归因</h3>
+<p>单帧训练每步只更新一次 BatchNorm 统计，帧间背景与照明差异造成运行均值漂移。四帧批量跨 48 张相机图统计特征，每步更新一次运行均值与方差；EMA 同步平滑参数与浮点 BN 缓冲区，降低末段验证波动。时延增加来自更宽主干与 65 轮训练配置下的最终权重，训练稳定性与推理时延分别记录。</p>
+<h3>失败模式与边界</h3>
+<p>多帧批量增加显存占用，RTX 5070 Ti 上 <code>batch_frames=4</code> 峰值显存约 6.59/12.82 GB。批量大小受显存限制，训练调度随之调整；该结论仅对当前 GPU 与输入分辨率成立。</p>
+<h3>工程决策</h3>
+<p>保留 <code>batch_frames=4</code>、65 轮 EMA 与 5 折 OOF 作为 v10_oof 训练配方。v8 保留为单帧训练基线，不把训练稳定性差异与模型容量差异合并成单一原因。</p>
 
-      <h2 id="stage2-timeline">Stage 2 v1–v4</h2>
-      <p>CrackHybridUNet 针对纯灰度、强光照跨度、1–2 px 细裂缝、水渍/析出物困难负样本和旧 BCE 损失梯度错配设计，参数量 2,032,956。v4_oof 使用 pix=0.40、tile=0.10，独立 Val Dice 59.54%、Test Dice 46.33%；TorchScript bs=1/2/6 输出最大差 0.0。</p>
-      <figure>
-        <img src="assets/charts/stage2_v1_v4_and_cascade.svg" alt="Stage 2 v1 至 v4 独立指标与 v10_oof 级联指标">
-        <figcaption>Stage 2 v1–v4 时间线。v1 的 Test Dice 最高 51.73%，v3 的阴性误报最低 5/132，v4 以独立 Val Dice 59.54%和级联 Val Dice 62.74%成为当前主档。</figcaption>
-      </figure>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>版本</th><th>关键设置</th><th class="num">Val Dice</th><th class="num">Test Dice</th><th class="num">Val/Test 阴性误报块</th></tr></thead>
-          <tbody>
-            <tr><td>v1</td><td>db=1.0，无 OOF 门控</td><td class="num">58.78%</td><td class="num">51.73%</td><td class="num">34/257，10/132</td></tr>
-            <tr><td>v2</td><td>db=2.0，提前头</td><td class="num">59.47%</td><td class="num">50.67%</td><td class="num">32/257，12/132</td></tr>
-            <tr><td>v3_oof</td><td>tile_th=0.30，零阴性档</td><td class="num">56.99%</td><td class="num">47.88%</td><td class="num">10/257，5/132</td></tr>
-            <tr><td>v4_oof</td><td>pix=0.40，tile=0.10</td><td class="num">59.54%</td><td class="num">46.33%</td><td class="num">40/257，12/132</td></tr>
-          </tbody>
-        </table>
-      </div>
+<h2 id="stage2">Stage 2 演进</h2>
+<figure class="figure-wide"><img src="assets/charts/fig08_difficulty_v3_cooccurrence_and_error.svg" alt="困难集 v3 的 6×6 标签共现矩阵，以及逐块裂缝像素数对数横轴与二级 Recall 散点，区分一级命中、漏选与贴边"><figcaption>困难集 v3 与二级误差。面板 (a) 统计 60 行复合难例的六类标签共现；面板 (b) 展示逐块像素量与二级 Recall，标出一级漏选、贴边代理与双阶段联合盲区。</figcaption></figure>
+<h3>数据现象</h3>
+<p>CrackHybridUNet v1 的 Test Dice 51.73%、Val Dice 58.78%；v2 为 50.67% / 59.47%；v3_oof 为 47.88% / 56.99%；v4_oof 为 46.33% / 59.54%。v1 的 Test 阴性误报块 10/132，v3_oof 为 5/132，v4_oof 为 12/132。v4_oof 的 Val 160 水渍误报像素 3,629，低于 v1 的 18,962。</p>
+<h3>机理归因</h3>
+<p>v1 的 Test Dice 优势来自阳性区域分割能力与阈值组合，v4_oof 的 Val 优势来自阳性区域与阴性干扰治理的平衡。v3_oof 以较高 OOF 阈值降低阴性误报，独立 Val Dice 56.99%，低于 v4_oof 的 59.54%。v4_oof 在 1–300 px 桶的 Val Dice 24.36%，说明极细裂缝仍是共性短板。</p>
+<h3>失败模式与边界</h3>
+<p>v3_oof 的独立指标必须从 <code>outputs/runs/stage2/stage2_crack_hybrid_v3_oof/metrics.json</code> 读取，Val/Test Dice 为 56.99%/47.88%；<code>v10 + v3</code> 的级联 Dice 59.77%/47.90% 只用于级联比较。v4_oof 的 Test Dice 46.33% 低于 v1，选择 v4_oof 依据 Val 独立与级联指标、阴性干扰治理及训练配方一致性。</p>
+<h3>工程决策</h3>
+<p>质量主档保留 v4_oof，零阴性误报倾向保留 v3_oof，v1 保留为 Test 独立指标最高的历史对照。模块、阈值与分桶细节见 <a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a>。</p>
+<div class="table-wrap"><table><thead><tr><th>版本</th><th>关键设置</th><th class="num">独立 Val Dice</th><th class="num">独立 Test Dice</th><th class="num">Val/Test 阴性误报块</th></tr></thead><tbody>
+<tr><td>v1</td><td>db=1.0，无 OOF 门控</td><td class="num">58.78%</td><td class="num">51.73%</td><td class="num">34/257，10/132</td></tr>
+<tr><td>v2</td><td>db=2.0，提前头</td><td class="num">59.47%</td><td class="num">50.67%</td><td class="num">32/257，12/132</td></tr>
+<tr><td>v3_oof</td><td>tile_th=0.30，零阴性倾向</td><td class="num">56.99%</td><td class="num">47.88%</td><td class="num">10/257，5/132</td></tr>
+<tr><td>v4_oof</td><td>pix=0.40，tile=0.10</td><td class="num">59.54%</td><td class="num">46.33%</td><td class="num">40/257，12/132</td></tr>
+</tbody></table></div>
 
-      <h2 id="end-to-end">端到端时延测试</h2>
-      <p>预加载模式排除本地文件读取和磁盘缓存影响，保留 PNG 字节解码、CPU 张量构建、H2D/预处理、Stage 1、路由、选中 Stage 2、掩膜回传和 Python 编排。Val 25 帧、Test 13 帧，逐帧交替全 12 路与级联顺序，重复 5 次。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>模式</th><th class="num">Val 均值/P95</th><th class="num">Val FPS</th><th class="num">Test 均值/P95</th><th class="num">Test FPS</th></tr></thead>
-          <tbody>
-            <tr><td>全 12 路</td><td class="num">118.07/126.12 ms</td><td class="num">8.47</td><td class="num">119.64/126.17 ms</td><td class="num">8.36</td></tr>
-            <tr><td>v10_oof p030 + Stage 2 v4</td><td class="num">89.63/101.85 ms</td><td class="num">11.16</td><td class="num">94.43/104.55 ms</td><td class="num">10.59</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <figure>
-        <img src="assets/charts/cascade_latency_breakdown.svg" alt="预加载端到端时延分解与节省比例">
-        <figcaption>级联相对全 12 路的均值节省为 Val 28.44 ms（24.09%）、Test 25.21 ms（21.07%）。</figcaption>
-      </figure>
+<h2 id="latency">端到端时延</h2>
+<h3>数据现象</h3>
+<p>预加载字节输入下，全 12 路 Val/Test 均值为 118.07/119.64 ms，级联为 89.63/94.43 ms，均值节省 28.44/25.21 ms，即 24.09%/21.07%。Val 解码 57.32 ms，占级联总时延 63.95%；Test 解码 59.49 ms，占 63.00%。全 12 路解码占比为 49.14%/48.70%。</p>
+<h3>机理归因</h3>
+<p>级联减少的是 Stage 2 与掩膜回传，PNG 解码仍固定处理 12 路。Val Stage 2 从 57.51 ms 降到 12.09 ms，加速 4.76×；整条链只从 118.07 ms 降到 89.63 ms，加速 1.32×。固定成本在分母缩小后占比上升，形成约 58 ms 的解码墙。</p>
+<h3>失败模式与边界</h3>
+<p>早期未预热延迟与当前预加载协议分表记录，不拼接为提速证据。Val 选中路数 0–5，<code>k=0</code> 均值 77.74 ms，<code>k=5</code> 为 102.01 ms；Test 出现 1/2/4 路。逐帧散点包含解码波动，中位线仅用于观察缩放趋势。</p>
+<h3>工程决策</h3>
+<p>时延验收固定预加载字节协议与 RTX 5070 Ti Laptop GPU 环境。下一轮优化转向并行解码、批量解码或端侧解码接口；继续压缩 Stage 2 的收益受到固定墙限制。分解与缩放见 <a href="camera_cascade_results.html">12 路相机级联</a>。</p>
 
-      <h2 id="audit">指标修正与文档审计</h2>
-      <ul>
-        <li>旧上下文验证选中率按逐块记录重算为 37/43（86.05%），原文档 26/43 已修正。</li>
-        <li>困难分析中的 TP/FP/FN 来自全覆盖二级诊断；未选块的诊断 Recall 只表示若运行二级的可恢复程度，未选区域真实联合 Recall 为 0。</li>
-        <li>FP16 尝试、CPU FP32 检查、CUDA 严格一致性分别记录；eager FP32 仍是质量基线。</li>
-        <li>v11 文档部分正文数值与 comparison.json 不一致，HTML 版本已按真实 JSON 修正。</li>
-      </ul>
-    </main>
-  </div>
+<h2 id="audit">审计修正</h2>
+<h3>数据现象</h3>
+<p>本轮核对修正了四类历史记录：<code>prob_03_gap</code> 的字段阈值为 0.30；仅 1 路阳性的完整画面为 39/128 组；v7–v8 为单帧 12 路空间排序；v11_shufflenet_x1_0 的排序损失为逐帧成对排序与排序 BCE。困难集旧文的 context 验证选中率按逐块记录重算为 37/43（86.05%），原文档 26/43 已修正。</p>
+<h3>机理归因</h3>
+<p>字段名称与数值、帧数统计层级、模型结构与评价口径分别对应不同数据源。旧文档在多次合并中把 field key、版本描述与 Markdown 转述混写，导致同一指标出现多个口径。当前以 JSON 字段和真实模型结构为唯一事实源。</p>
+<h3>失败模式与边界</h3>
+<p>困难分析的 TP/FP/FN 来自全覆盖二级诊断；未选块的诊断 Recall 只表示若运行二级的可恢复程度，未选区域真实联合 Recall 为 0。v11 正式级联报告挂接旧 RefineUNet，页面按报告文件名标注二级模型。v3_oof 的独立 Dice 取自 <code>metrics.json</code>，<code>v10 + v3</code> 的级联 Dice 只用于级联比较。</p>
+<h3>工程决策</h3>
+<p>页面统一采用当前数据字段与路径契约：Stage 1 产物在 <code>outputs/runs/stage1/</code>，Stage 2 产物在 <code>outputs/runs/stage2/</code>，级联报告在 <code>outputs/reports/cascade/</code>，数据审计在 <code>outputs/reports/data_audit/</code>。审计后的总账见 <a href="project_status.html">项目状态与证据</a>。</p>
+</main></div>
 </body>
 </html>
