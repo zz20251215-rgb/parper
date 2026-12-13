@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg: #f8fafc;
   --surface: #ffffff;
   --surface-muted: #f1f5f9;
@@ -595,6 +595,62 @@ pre code {
   border-radius: 50%;
 }
 
+.figure-wide {
+  width: min(100%, 1180px);
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.figure-wide img,
+.figure-wide svg {
+  width: 100%;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.8rem;
+  align-items: start;
+}
+
+.case-figure {
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.case-figure img {
+  padding: 0.35rem;
+}
+
+.case-figure figcaption {
+  padding: 0.65rem 0.8rem;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+}
+
+.analysis {
+  margin: 1rem 0 1.4rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 9px 9px 0;
+}
+
+.analysis h3 {
+  margin-top: 0;
+}
+
+.analysis p:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 900px) {
   .site-header {
     display: flex;
@@ -668,7 +724,8 @@ pre code {
   }
 
   .kpi-grid,
-  .grid-2 {
+  .grid-2,
+  .case-grid {
     grid-template-columns: 1fr;
   }
 
@@ -773,6 +830,25 @@ pre code {
   .table-wrap {
     border: 1px solid #d1d5db;
     box-shadow: none;
+  }
+
+  .figure-wide {
+    width: 100%;
+    max-width: none;
+  }
+
+  .case-grid {
+    gap: 0;
+  }
+
+  .case-figure,
+  .analysis {
+    break-inside: avoid;
+  }
+
+  .analysis {
+    background: #fff;
+    border-color: #d1d5db;
   }
 
   thead {

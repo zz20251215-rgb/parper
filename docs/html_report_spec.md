@@ -42,7 +42,7 @@
    - 历史淘汰基线 / 参考线 / 解码固定项：中性灰 `#64748B`（线条）与 `#CBD5E1`（填充）
    - 辅助强调 / 析出物或次级系列：靛紫 `#6D597A`、暖琥珀 `#D9822B`
 2. **排版与字体**：
-   - 中文字体栈：`['Noto Sans SC', 'Microsoft YaHei', 'SimHei', 'DejaVu Sans']`，`axes.unicode_minus = False`。
+   - 中文字体栈：`['Microsoft YaHei', 'SimHei', 'DejaVu Sans']`（Windows 上 `Noto Sans SC` 为 Variable Font，Matplotlib 会回退到 100 极细字重导致发虚，故首选固定字重饱满的 `Microsoft YaHei`），`axes.unicode_minus = False`。
    - 画布宽幅多面板（双栏 `12.0 × 4.8–5.4 in`、三栏 `13.5 × 4.6–5.0 in`、复合 `12.5 × 6.8 in`），适配 HTML 1040px 阅读容器；使用 `layout='constrained'` 或精确 `GridSpec` 留足面板间距与底注空间。
    - 关闭上、右坐标脊线（`spines.top/right = False`），仅保留极浅水平虚网格（`#E2E8F0`, `lw=0.7`）。
    - 字号阶梯：主标题 `13–14 pt` Bold（左对齐，直给诊断结论而非空泛名称）、副标题/口径说明 `9.5 pt` `#475569`、面板标题 `(a) ...` `10.5–11 pt` Bold、轴标题 `9.5–10 pt`、刻度与 Direct Label `8.5–9 pt`、数据来源底注 `8 pt` `#64748B`。
