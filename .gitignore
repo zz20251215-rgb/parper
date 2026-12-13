@@ -6,3 +6,4 @@ __pycache__/
 tmp/
 torchinductor_*/
 outputs/dashboard/
+data/external/
