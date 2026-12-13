@@ -4,159 +4,110 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stage 1 技术讲解</title>
-  <meta name="description" content="Stage 1 两级裂缝识别系统设计、v1 到 v10_oof 演进、v11 三主干取舍和 Stage 2 联动">
+  <meta name="description" content="Stage 1 的数据物理、跨相机双头结构、v1–v10_oof 演进、OOF 门控与 v11 轻量备选">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <aside class="sidebar">
   <a class="brand" href="index.html">隧道裂缝识别项目<small>Stage 1 / Stage 2 技术文档</small></a>
   <nav aria-label="主导航">
-    <div class="nav-group">
-      <span class="nav-label">总览</span>
-      <ul>
-        <li><a href="index.html">工作空间总门户</a></li>
-        <li><a href="project_status.html">项目状态与证据</a></li>
-        <li><a href="experiment_log.html">实验迭代记录</a></li>
-        <li><a href="iteration_plan.html">迭代计划</a></li>
-      </ul>
-    </div>
-    <div class="nav-group">
-      <span class="nav-label">Stage 1</span>
-      <ul>
-        <li><a href="stage1_feishu_guide.html" aria-current="page">Stage 1 技术讲解</a></li>
-        <li><a href="camera_cascade_results.html">12 路相机级联</a></li>
-        <li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li>
-        <li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li>
-      </ul>
-    </div>
-    <div class="nav-group">
-      <span class="nav-label">历史专题</span>
-      <ul>
-        <li><a href="segmentation_roadmap.html">分割技术路线</a></li>
-        <li><a href="dynamic_window_results.html">动态窗口实验结果</a></li>
-        <li><a href="camera_classifier_results.html">相机分类实验结果</a></li>
-        <li><a href="camera_selection_round1.html">首轮相机筛选</a></li>
-      </ul>
-    </div>
-    <div class="nav-group">
-      <span class="nav-label">Stage 2</span>
-      <ul>
-        <li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li>
-      </ul>
-    </div>
-    <div class="nav-group">
-      <span class="nav-label">附加文档</span>
-      <ul>
-        <li><a href="camera_classifier_plan.html">相机分类实验计划</a></li>
-        <li><a href="dynamic_window_plan.html">动态窗口计划</a></li>
-      </ul>
-    </div>
+    <div class="nav-group"><span class="nav-label">总览</span><ul><li><a href="index.html">工作空间总门户</a></li><li><a href="project_status.html">项目状态与证据</a></li><li><a href="experiment_log.html">实验迭代记录</a></li><li><a href="iteration_plan.html">迭代计划</a></li></ul></div>
+    <div class="nav-group"><span class="nav-label">Stage 1</span><ul><li><a href="stage1_feishu_guide.html" aria-current="page">Stage 1 技术讲解</a></li><li><a href="camera_cascade_results.html">12 路相机级联</a></li><li><a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a></li><li><a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a></li></ul></div>
+    <div class="nav-group"><span class="nav-label">历史专题</span><ul><li><a href="segmentation_roadmap.html">分割技术路线</a></li><li><a href="dynamic_window_results.html">动态窗口实验结果</a></li><li><a href="camera_classifier_results.html">相机分类实验结果</a></li><li><a href="camera_selection_round1.html">首轮相机筛选</a></li></ul></div>
+    <div class="nav-group"><span class="nav-label">Stage 2</span><ul><li><a href="stage2_crack_hybrid_technical_report.html">CrackHybridUNet 技术报告</a></li></ul></div>
+    <div class="nav-group"><span class="nav-label">附加文档</span><ul><li><a href="camera_classifier_plan.html">相机分类实验计划</a></li><li><a href="dynamic_window_plan.html">动态窗口计划</a></li></ul></div>
   </nav>
 </aside>
-  <div class="page">
-    <main class="content">
-      <p class="eyebrow">技术说明 · 从设计到 v11 轻量主干</p>
-      <h1>Stage 1 技术讲解</h1>
-      <p class="lead">系统每帧接收同一采集时刻的 12 张 512×512 相机原图，按 A B C D / E F G H / I L M N 排列。Stage 1 为 12 路输出存在性分数并执行概率门控与断层截断；Stage 2 只处理选中相机并输出原坐标裂缝掩膜。最终 Recall 由一级候选覆盖率与已覆盖区域分割 Recall 共同决定。</p>
-      <div class="meta"><span>设计跨度：v1–v11</span><span>当前主线：v10_oof</span><span>轻量备选：v11_shufflenet_x1_0</span><span>二级主档：CrackHybridUNet v4_oof</span></div>
+<div class="page"><main class="content">
+<p class="eyebrow">技术讲解 · 从数据物理到 v10_oof</p>
+<h1>Stage 1 技术讲解</h1>
+<p class="lead">每帧输入同一采集时刻的 12 张 512×512 相机原图，按 A B C D / E F G H / I L M N 排列。Stage 1 需要回答两个问题：哪些相机存在裂纹，以及同一帧内哪些相机应优先送检。v10_oof 用独立概率分支判断存在性，用跨相机排序头构造候选顺序，再由 OOF 校准后的概率阈值与排序断崖生成 0–6 路候选集合。</p>
+<div class="meta"><span>数据：128 组同步画面</span><span>划分：Train 90 / Val 25 / Test 开发集 13</span><span>当前主线：v10_oof + prob_03_gap</span><span>轻量备选：v11_shufflenet_x1_0_oof</span></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">Train 裂纹像素占比</div><div class="kpi-value">0.0884%</div><div class="kpi-note">阳性块中位 731 px，最少 2 px</div></div>
+<div class="kpi-card"><div class="kpi-label">仅 1 路阳性的完整画面</div><div class="kpi-value">39 / 128</div><div class="kpi-note">固定 top-k 在单裂纹帧浪费预算</div></div>
+<div class="kpi-card"><div class="kpi-label">prob_03_gap Val 平均送检</div><div class="kpi-value">1.64 路</div><div class="kpi-note">覆盖 90.32%，漏帧 1/20</div></div>
+<div class="kpi-card"><div class="kpi-label">v10_oof Test Win Rate</div><div class="kpi-value">96.15%</div><div class="kpi-note">同一帧内 234 对相机比较</div></div>
+</div>
+<div class="toc"><strong>页面结构</strong><ol><li><a href="#problem">数据物理与系统约束</a></li><li><a href="#architecture">双头结构与级联接口</a></li><li><a href="#evolution">v1–v10_oof 演进</a></li><li><a href="#gating">OOF 校准与断崖门控</a></li><li><a href="#v11">v10_oof 与 v11 取舍</a></li><li><a href="#boundary">失败边界与工程结论</a></li><li><a href="#files">关键文件</a></li></ol></div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">Train Crack Pixel Ratio</div><div class="kpi-value">0.0884%</div><div class="kpi-note">阳性块中位 731 px，最少 2 px</div></div>
-        <div class="kpi-card"><div class="kpi-label">固定 top-6 平均送检</div><div class="kpi-value">6.00 路</div><div class="kpi-note">Val 候选覆盖 95.87%</div></div>
-        <div class="kpi-card"><div class="kpi-label">v10_oof p030 平均送检</div><div class="kpi-value">1.64 路</div><div class="kpi-note">Val 覆盖 90.32%，漏帧 1/20</div></div>
-        <div class="kpi-card"><div class="kpi-label">v10_oof Test Win Rate</div><div class="kpi-value">96.15%</div><div class="kpi-note">5 折 OOF + 65 轮 EMA</div></div>
-      </div>
+<h2 id="problem">数据物理与系统约束</h2>
+<figure class="figure-wide"><img src="assets/charts/fig01_dataset_physics.svg" alt="Tunnel B 数据物理：阳性切块裂纹像素量分布与极细裂缝比例、每帧 0–6 路阳性相机分布及固定 top-k 风险、A/B/C/D 到 I/L/M/N 的 3×4 相机布局"><figcaption>数据物理。面板 (a) 给出阳性切块裂纹像素量与 300 px 以下极细样本；面板 (b) 统计每帧 0–6 路阳性相机的分布；面板 (c) 显示 3×4 相机布局、裂纹与 160/200 干扰物的空间关系。</figcaption></figure>
+<h3>数据现象</h3>
+<p>Tunnel B 含 1,536 张 512×512 图像，组成 128 组 2,048×1,536 完整画面。训练集裂纹像素占比约 0.0884%，阳性切块裂纹像素范围为 2–19,238 px，中位数 731 px。完整画面阳性路数从 0 到 6：39 组仅 1 路阳性，33 组 2 路，21 组 3 路，17 组 4 路，少量 5–6 路。</p>
+<h3>机理归因</h3>
+<p>裂纹前景极稀疏，低分辨率整图预览或末端全局池化会把 1–2 px 宽的证据平均到背景。固定 3×4 布局提供了相机间位置约束，同一裂纹可跨相邻相机。混凝土拼缝、金属管线、螺栓、160 水渍与 200 析出物在局部纹理上与裂纹相近，单相机独立分类容易把结构性直线判为裂纹。</p>
+<h3>失败模式与边界</h3>
+<p>固定 top-6 在 39 组单路阳性画面上送入 5 路空图；固定 top-3 在 4 路阳性画面上至少漏 1 路。单总框与低分辨率粗掩膜在 512×384 预览中丢失极细裂缝，测试框 IoU 为 0，粗掩膜测试像素 Dice 约 0.30%。这些失败把输入分辨率与候选构造约束锁定为 512×512 原图、12 路同帧联合处理。</p>
+<h3>工程决策</h3>
+<p>Stage 1 保留原分辨率输入，使用 12 路共享主干与跨相机关系层。候选数量由概率门与排序断崖共同决定，最大 6 路；Stage 2 只处理选中相机。数据契约、标签映射与困难样本队列见 <a href="project_status.html">项目状态与证据</a>。</p>
 
-      <h2 id="problem">问题与系统约束</h2>
-      <p>Tunnel B 共 1,536 张 512×512 RGB 图像，形成 128 组同步画面，拼接尺寸 2,048×1,536。数据划分为训练 90 组、验证 25 组、测试开发 13 组。训练集整帧阳性/阴性为 82/8，验证集 20/5，测试开发集 13/0。级联需求来自两个实测现象：直接处理全部 12 路会把计算集中在约 17%–18% 的阳性相机路上，并在纯背景块产生误报；固定 top-6 虽然覆盖较高，但每帧始终送入 6 路二级模型。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>约束</th><th>数据</th><th>设计影响</th></tr></thead>
-          <tbody>
-            <tr><td>裂缝极细</td><td>训练裂缝像素占比 0.0884%，阳性块最少 2 px</td><td>输入保持 512×512 原分辨率；避免低分辨率全局池化</td></tr>
-            <tr><td>同帧阳性路数不定</td><td>每帧阳性相机 1–6 路；Train 中 139 帧仅 1 路阳性</td><td>使用动态路数与 gap 截断，替代固定 top-k</td></tr>
-            <tr><td>背景纹理相似</td><td>水渍 160、析出物 200 与裂缝局部纹理相近</td><td>Stage 1 使用全 12 路联合上下文，Stage 2 使用困难负样本监督</td></tr>
-            <tr><td>整帧阴性存在</td><td>Val 5 个纯阴性帧，Test 0 个</td><td>概率门控能够为全阴性帧返回 0 路；验收需要独立阴性补充</td></tr>
-          </tbody>
-        </table>
-      </div>
+<h2 id="architecture">双头结构与级联接口</h2>
+<figure class="figure-wide"><img src="assets/images/cross_camera_ranker_v10_architecture.png" alt="CrossCameraEvidenceRanker v10 的共享单相机 LocalCrackEncoder、StripContext、Dense Evidence Head、Rank Head、独立概率分支与 Distractor Head 结构"><figcaption>CrossCameraEvidenceRanker v10 结构。12 路同步原图由共享单相机编码器独立编码，MobileNetV3-Large 多尺度 FPN 与扩张/条带上下文形成 StripContext；Dense Crack Evidence Head 输出 Presence/Density，Rank Head 构造同帧排序分数，独立概率分支经 Platt 校准后进入门控；Distractor Head 只在训练期提供水渍与析出物监督。</figcaption></figure>
+<h3>数据现象</h3>
+<p>v10_oof 总参数 1,062,122，Val/Test Pairwise Win Rate 为 89.92% / 96.15%。Val top-4 覆盖 91.61%，top-6 覆盖 97.97%；Test top-4 覆盖 96.64%，top-6 覆盖 100%。<code>prob_03_gap</code> 以 1.64/2.15 路取得 90.32%/94.25% 覆盖。</p>
+<h3>机理归因</h3>
+<p>共享单相机编码器把每路 512×512 图像映射为 1/4、1/8、1/16 特征，条带上下文在 1/16 层捕捉贯穿画面的纵横向结构。排序头使用同帧 12 路特征差与自注意力，概率头只读单路特征，替换同帧其他 11 路不会改变该路概率。Dense Evidence Head 在 128×128 格点提供局部监督，推理时输出存在性与像素密度线索。Distractor Head 用 160/200 区域训练干扰抑制，推理阶段不增加前向分支。</p>
+<h3>失败模式与边界</h3>
+<p>排序头与概率头共享输入特征，主干容量不足时两者会同时受影响。v11_shufflenet 在 row-2 干扰帧上把 L/I 排到真裂纹之前，说明跨相机关系层无法完全补偿局部语义区分。Stage 1 输出是候选相机集合，最终分割 Recall 由候选覆盖率与 Stage 2 在已覆盖区域的分割 Recall 共同决定。</p>
+<h3>工程决策</h3>
+<p>部署固定双头结构、共享编码器与 OOF 校准流程。概率头负责“是否送”，排序头负责“先送谁”，gap 截断负责“在哪里停”。结构细节与门控实现见 <a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a>，v11 的主干差异见 <a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a>。</p>
 
-      <h2 id="architecture">排序结构与级联接口</h2>
-      <figure>
-        <img src="assets/images/cross_camera_ranker_v10_architecture.png" alt="CrossCameraEvidenceRanker v10 的共享单相机 LocalCrackEncoder、StripContext、Rank Head 与 Distractor Head（干扰抑制头）结构">
-        <figcaption>CrossCameraEvidenceRanker v10 结构。12 路同步原图由共享单相机 LocalCrackEncoder（Shared Per-Camera LocalCrackEncoder）独立编码，MobileNetV3-Large 多尺度 FPN 与 dilated + H/V strip 构成 StripContext 条带上下文；Dense Crack Evidence Head 输出 Presence/Density，Rank Head 给出跨相机排序分数，训练期 Distractor Head（干扰抑制头）抑制背景干扰，独立概率分支经 Platt 校准后与排序分数共同进入级联门控。图中未展开 Stage 2 分割网络。</figcaption>
-      </figure>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Stage 1 选路</h3>
-          <p>LocalCrackEncoder 对 12 路图共享 MobileNetV3-Large[:13] 主干，保留 1/4、1/8、1/16 多尺度特征，dilated + H/V strip 与粗上下文组成 StripContext。Presence/Density 证据、14 维状态与空间池化形成相机 token；Rank Head 输出排序分数，训练期 Distractor Head 抑制背景干扰，独立概率分支经 Platt 校准。门控按 <code>p≥0.30, gap=5.0</code> 或 <code>p≥0.03, gap=5.0</code> 得到选中集合。</p>
-        </div>
-        <div class="card">
-          <h3>Stage 2 分割</h3>
-          <p>当前主档 CrackHybridUNet 参数量 2,032,956，输入 512×512 原图。复合损失包含前景 OHEM、Focal-Tversky、Soft-clDice、水渍/析出物加权与多尺度辅助监督。v4_oof 在 v10_oof 门控下的验证级联 Dice 为 62.74%。</p>
-        </div>
-      </div>
+<h2 id="evolution">v1–v10_oof 演进</h2>
+<figure class="figure-wide"><img src="assets/charts/fig02_stage1_evolution_and_stability.svg" alt="Stage 1 从 grid 到 v10_oof 的排序胜率与 k=4 覆盖轨迹，以及 v8 单帧训练和 v10_oof batch_frames=4 加 EMA 的末段波动对比"><figcaption>Stage 1 演进与稳定性。左面板给出 v1–v10_oof 的 Val/Test 胜率与 k=4 覆盖；右面板对比 v8 单帧训练和 v10_oof 的 <code>batch_frames=4</code> 加 EMA 的末段波动。</figcaption></figure>
+<h3>数据现象</h3>
+<p>v1 的 Val/Test 胜率为 82.43% / 83.33%，v2 为 82.17% / 72.65%，v3 为 83.72% / 70.51%，v4 为 72.61% / 73.93%，v5 为 80.88% / 79.91%，v6 为 76.49% / 72.65%。v7 为 91.47% / 93.59%，v8 为 91.47% / 94.02%，v9_oof 为 83.20% / 88.46%，v10_oof 为 89.92% / 96.15%。</p>
+<h3>机理归因</h3>
+<p>v1–v6 的局部池化、pairwise、mass、utility 与 context 分支没有形成稳定的跨相机证据。v7–v8 改为单帧 12 路空间排序，使用 <code>Large[:13] + Dilated/StripContext + 160/200</code> 干扰物监督，Test 胜率提升到 93.59%/94.02%；路线不含动态窗口或多帧时序。v9 引入双头与 OOF，但概率门控过强，Val/Test 覆盖降到 86.44%/75.64%。v10 保留双头，完成 90 帧全量训练、<code>batch_frames=4</code> 与 EMA，Test 胜率升到 96.15%。</p>
+<h3>失败模式与边界</h3>
+<p>v7–v8 只使用 70 个训练帧，排序头与存在性判断共用一个输出，纯阴性帧的触发数和阈值稳定性不足。v9_oof 的概率头在 OOF 校准前过度收缩，Val 只有 2.40 路，覆盖降到 86.44%，Test 覆盖 75.64%。单帧训练造成 BatchNorm 统计漂移，末段排序分数波动；多帧批量与 EMA 将末段 Val 胜率标准差降至 0.0027。</p>
+<h3>工程决策</h3>
+<p>停止 v1–v6 的局部池化组合与 v9 的未校准双头配置，保留 v7–v8 作为单帧空间排序基线。v10_oof 采用 5 折 OOF、90 帧全量训练、双头解耦、<code>batch_frames=4</code>、65 轮 EMA 与 Platt 校准。历史路线与停止原因见 <a href="experiment_log.html">实验迭代记录</a>。</p>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>结构</th><th class="num">Val/Test Win Rate</th><th>决策</th></tr></thead><tbody>
+<tr><td>v1–v6</td><td>局部池化、pairwise/mass/utility/context</td><td class="num">72.61%–83.72% / 70.51%–83.33%</td><td>收益不稳定，退出主线</td></tr>
+<tr><td>v7–v8</td><td>单帧 12 路空间排序，Large[:13] + StripContext</td><td class="num">91.47% / 93.59%–94.02%</td><td>保留为单帧排序基线</td></tr>
+<tr><td>v9_oof</td><td>双头排序，prob_gap</td><td class="num">83.20% / 88.46%</td><td>概率覆盖不足，停止</td></tr>
+<tr><td>v10_oof</td><td>双头证据 + 5 折 OOF + 多帧 EMA</td><td class="num">89.92% / 96.15%</td><td>当前主档</td></tr>
+</tbody></table></div>
 
-      <h2 id="evolution">从早期排序到 v10_oof</h2>
-      <figure>
-        <img src="assets/charts/stage1_v1_v11_evolution.svg" alt="Stage 1 v1 至 v11 的验证与测试胜率和 k=4 覆盖率演进">
-        <figcaption>Stage 1 演进。早期单块分类与 grid 排序在 v7/v8 被动态上下文与单头关系排序超过；v9 切换双头排序后，v10_oof 在 Test Win Rate 与门控质量上达到当前主档。</figcaption>
-      </figure>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>阶段</th><th>方案</th><th>主要结果</th><th>决策</th></tr></thead>
-          <tbody>
-            <tr><td>v1–v3</td><td>单块分类与早期关系特征</td><td>Test Win Rate 83.33% → 70.51%</td><td>保留结果，关系特征需要重构</td></tr>
-            <tr><td>v4–v6</td><td>动态上下文、pairwise / mass / utility 分支</td><td>Test Win Rate 73.93% → 72.65%</td><td>局部池化与损失组合未形成稳定收益，路线停止</td></tr>
-            <tr><td>v7–v8</td><td>动态窗口与单头关系排序</td><td>Test Win Rate 93.59% / 94.02%</td><td>证明多帧上下文有效，固定窗口保留为对照</td></tr>
-            <tr><td>v9_oof</td><td>双头排序，<code>prob_gap</code></td><td>Val/Test Win Rate 83.20% / 88.46%</td><td>排序能力成立，概率门控伤害覆盖</td></tr>
-            <tr><td>v10_oof</td><td>双头证据 + 5 折 OOF，<code>p≥0.03</code> 与 <code>p≥0.30</code> 两档</td><td>Val/Test Win Rate 89.92% / 96.15%</td><td>推荐主档 <code>p≥0.30, gap=5.0</code>，零漏帧档 <code>p≥0.03</code></td></tr>
-          </tbody>
-        </table>
-      </div>
+<h2 id="gating">OOF 校准与断崖门控</h2>
+<figure class="figure-wide"><img src="assets/charts/fig03_oof_calibration_and_gating_mechanism.svg" alt="v10_oof 的 Platt 校准前后误差、背景概率与阳性概率分布、150 组 OOF 门控帕累托前沿，以及多裂纹帧和纯阴性帧的排序断崖"><figcaption>v10_oof 的校准与门控。面板 (a) 显示 Platt 校准前后 NLL、Brier、ECE 与概率分布；面板 (b) 给出 150 组 OOF 门控的候选覆盖—平均路数前沿；面板 (c) 对比多裂纹帧与纯阴性帧的排序断崖。</figcaption></figure>
+<h3>数据现象</h3>
+<p>Platt 校准把 OOF ECE 从 10.98% 降到 1.37%，NLL 从 1.0004 降到 0.3320。Val 的 5 个纯阴性帧中 4 帧最大概率落在 0.08–0.10，剩余 1 帧为 0.7741。<code>prob_gap</code> 在 Val 平均 3.04 路、覆盖 91.28%、漏帧 0/20、阴性触发 5/5；<code>prob_03_gap</code> 平均 1.64 路、覆盖 90.32%、漏帧 1/20、阴性触发 1/5。</p>
+<h3>机理归因</h3>
+<p>概率头输出单路存在性，Platt 校准把 logit 映射到跨帧可比较的概率尺度。<code>p=0.03</code> 低于纯背景上界，覆盖率较高，纯阴性帧无法被概率门排除；<code>p=0.30</code> 越过背景基线，减少空图进入 Stage 2。gap=5.0 在排序分数上寻找首个断崖，max_cameras=6 控制上限。四个条件共同决定选中集合，任何一项缺失都不能由其余项替代。</p>
+<h3>失败模式与边界</h3>
+<p>Val 剩余 1 个纯阴性帧最大概率 0.7741，<code>p=0.30</code> 无法拦截，最终送入 3 路。强结构干扰仍可进入概率分布的高尾。Val 的 39/128 单路阳性结构解释了 top-6 的浪费，也解释了 gap 截断为何比固定预算更适合当前布局。</p>
+<h3>工程决策</h3>
+<p>默认门控固定 <code>prob_03_gap</code>，自动保守档使用 <code>prob_gap</code>。门控实现与阈值拟合见 <a href="camera_cascade_results.html">12 路相机级联</a>；逐帧断崖案例与实景图见 <a href="cross_camera_v10_technical_report.html">跨相机 v10 技术报告</a>。</p>
 
-      <h2 id="gating">门控策略</h2>
-      <p>概率阈值决定哪些相机具备候选资格，gap 截断去掉与头部分数相差过大的尾部相机。推荐日常主档 <code>p≥0.30, gap=5.0</code>：Val 平均 1.64 路、覆盖率 90.32%、漏帧 1/20，纯阴性帧跳过 4/5；Test 平均 2.15 路、覆盖率 94.25%、漏帧 1/13，Dice 47.63%。极端保守档 <code>p≥0.03, gap=5.0</code>：Val 平均 3.04 路、覆盖率 91.28%、漏帧 0/20，Test 平均 2.15 路、覆盖率 94.25%、漏帧 1/13。</p>
-      <div class="callout">
-        <p><strong>口径说明</strong>：v11 的 <code>prob_03_gap</code> 是概率阈值 0.03 与 gap=5.0 的联合策略；<code>prob_gap</code> 只应用 gap=5.0。两个字段在 comparison.json 中分别记录，正文引用时必须带策略名。</p>
-      </div>
+<h2 id="v11">v10_oof 与 v11 取舍</h2>
+<h3>数据现象</h3>
+<p>v11_large_p9 参数 396,826，Val/Test Win Rate 86.56% / 92.74%，Stage 1 均值 16.66 ms，Test 覆盖 87.05%。v11_small_p9 参数 458,042，Val/Test Win Rate 79.33% / 86.75%，Stage 1 均值 7.99 ms，Test 覆盖 69.17%。v11_shufflenet_x1_0 参数 549,406，Val/Test Win Rate 86.30% / 93.16%，Stage 1 均值 12.45 ms，Test 覆盖 88.85%。</p>
+<h3>机理归因</h3>
+<p>v10_oof 的 Large[:13] 保留 80→112 通道与 SE 重标定，在同帧强结构干扰下有更充足的语义区分。large_p9 缩短主干后半段，减少了存储参数，但前段高分辨率 5×5 与 SE 仍占主要时延。small_p9 的通道宽度降低，细裂纹证据衰减最快。shufflenet 通过通道切分与重排降低计算密度，Test 排序接近 v10_oof，Val 在 row-2 困难帧上仍明显退化。</p>
+<h3>失败模式与边界</h3>
+<p><code>TB_Camera4_000662</code> 上，v10_oof 选择 C/D/B，覆盖 91.34%；shufflenet 选择 L/I，覆盖 0；large_p9 选择 L/D/B/M，覆盖 60.66%；small_p9 选择 D/G，覆盖 19.00%。轻量主干的 Test 平均胜率不能替代逐帧覆盖验收。</p>
+<h3>工程决策</h3>
+<p>质量主档保留 v10_oof。时延受限场景使用 v11_shufflenet_x1_0_oof，部署前以 row-2 干扰帧、纯阴性帧与目标场景覆盖复验。v11_large_p9 保留为参数消融，v11_small_p9 退出默认路径。完整消融见 <a href="cross_camera_v11_technical_report.html">跨相机 v11 技术报告</a>。</p>
 
-      <h2 id="v11-tradeoff">v10_oof 与 v11 轻量主干取舍</h2>
-      <figure>
-        <img src="assets/charts/v10_v11_pareto_tradeoff.svg" alt="v10 与 v11 三主干的 Stage 1 时延、胜率、参数和 Dice 权衡">
-        <figcaption>v11 的主干消融。large_p9 参数量最低，shufflenet 在较低时延下保持较高 Test Win Rate，small_p9 时延最低但覆盖率降到 69.17%。</figcaption>
-      </figure>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>模型</th><th class="num">参数</th><th class="num">Stage 1 均值/P95</th><th class="num">Val/Test Win Rate</th><th class="num">Test 覆盖率</th><th class="num">Test Dice</th></tr></thead>
-          <tbody>
-            <tr><td>v10_oof</td><td class="num">1,062,122</td><td class="num">19.78 / 24.32 ms</td><td class="num">89.92% / 96.15%</td><td class="num">94.25%</td><td class="num">47.63%</td></tr>
-            <tr><td>v11_large_p9</td><td class="num">396,826</td><td class="num">16.66 / 19.49 ms</td><td class="num">86.56% / 92.74%</td><td class="num">87.05%</td><td class="num">49.11%</td></tr>
-            <tr><td>v11_small_p9</td><td class="num">458,042</td><td class="num">7.99 / 9.39 ms</td><td class="num">79.33% / 86.75%</td><td class="num">69.17%</td><td class="num">40.78%</td></tr>
-            <tr><td>v11_shufflenet_x1_0</td><td class="num">549,406</td><td class="num">12.45 / 13.51 ms</td><td class="num">86.30% / 93.16%</td><td class="num">88.85%</td><td class="num">48.53%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>主模型继续使用 v10_oof。v11_shufflenet 的参数较 v10 减少 48%，Stage 1 均值时延减少 37%，Test 覆盖率保持 88.85%，适合计算资源受限的部署档。v11_small 的平均送检路数最少，Test 漏帧 5/13，暂不进入默认业务路径。v11_large 参数量最低，但 Stage 1 时延仅比 v10 低 3.16 ms，Test 覆盖率 87.05%。</p>
+<h2 id="boundary">失败边界与工程结论</h2>
+<p>Val 的纯阴性帧只有 5 个，其中 4 个在 <code>prob_03_gap</code> 下被跳过，剩余 1 个送入 3 路。测试开发集（13 组全阳性）已参与多轮迭代，候选侧的阴性评价依赖新增独立画面。当前 Stage 1 质量结论以 Val 覆盖率、阳性整帧漏选、Test 开发集回归与逐帧实景病例共同读表。</p>
+<p>部署固定 v10_oof、<code>prob_03_gap</code>、<code>gap_mode=first</code>、<code>max_cameras=6</code> 与 v4_oof 二级模型。Stage 1 横向表使用旧 RefineUNet 冻结二级模型；实际级联质量使用 <code>v10_oof + CrackHybridUNet v4_oof</code> 的 Val/Test Dice 62.74% / 47.56%。</p>
 
-      <h2 id="stage2-link">Stage 2 联动</h2>
-      <p>Stage 2 v4_oof 独立 Val Dice 59.54%、Test Dice 46.33%。挂接 v10_oof 后，验证级联 Dice 62.74%、Recall 58.46%；Test 级联 Dice 47.56%、Recall 50.89%。预加载端到端 Val 均值 89.63 ms、Test 94.43 ms。一级与二级的最优指标分别对应选路覆盖和已覆盖区域分割质量，级联指标用于业务验收。</p>
-
-      <h2 id="files">关键文件</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>用途</th><th>路径</th></tr></thead>
-          <tbody>
-            <tr><td>排序器</td><td><code>src/camera_ranker.py</code></td></tr>
-            <tr><td>路由与门控</td><td><code>src/camera_cascade.py</code></td></tr>
-            <tr><td>Stage 1 训练</td><td><code>scripts/train_cross_camera_ranker.py</code></td></tr>
-            <tr><td>级联评测</td><td><code>scripts/benchmark_camera_cascade.py</code></td></tr>
-            <tr><td>v10 报告</td><td><code>outputs/runs/cross_camera_ranker_v10_oof/comparison.json</code></td></tr>
-            <tr><td>v11 对比</td><td><code>outputs/runs/cross_camera_ranker_v11_shufflenet_x1_0_oof/comparison.json</code></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </main>
-  </div>
+<h2 id="files">关键文件</h2>
+<div class="table-wrap"><table><thead><tr><th>用途</th><th>路径</th></tr></thead><tbody>
+<tr><td>排序器实现</td><td><code>src/stage1/camera_ranker.py</code></td></tr>
+<tr><td>路由与门控</td><td><code>src/cascade/camera_cascade.py</code></td></tr>
+<tr><td>训练入口</td><td><code>scripts/stage1/train_cross_camera_ranker.py</code></td></tr>
+<tr><td>级联评测</td><td><code>scripts/cascade/benchmark_camera_cascade.py</code></td></tr>
+<tr><td>v10 选路指标</td><td><code>outputs/runs/stage1/cross_camera_ranker_v10_oof/comparison.json</code></td></tr>
+<tr><td>v10 OOF 校准</td><td><code>outputs/runs/stage1/cross_camera_ranker_v10_oof/oof_calibration.json</code></td></tr>
+<tr><td>v10 + v4_oof</td><td><code>outputs/reports/cascade/camera_cascade_v10_crack_hybrid_v4_oof.json</code></td></tr>
+<tr><td>v11 对比</td><td><code>outputs/runs/stage1/cross_camera_ranker_v11_shufflenet_x1_0_oof/comparison.json</code></td></tr>
+<tr><td>数据物理</td><td><code>outputs/reports/data_audit/camera_label_audit/geometry.json</code></td></tr>
+<tr><td>完整画面清单</td><td><code>data/processed/TACK_Tunnel_B/full_frames/manifest.json</code></td></tr>
+</tbody></table></div>
+</main></div>
 </body>
 </html>
