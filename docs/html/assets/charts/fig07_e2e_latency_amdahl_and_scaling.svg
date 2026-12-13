@@ -1130,26 +1130,26 @@ z
     <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #b83a3a" transform="translate(846.544278 186.789478)">k≈8.17</text>
    </g>
    <g id="patch_43">
-    <path d="M 580.800177 243.661033 
-Q 575.013625 246.010567 569.227074 248.360101 
+    <path d="M 585.093771 260.055167 
+Q 577.085612 255.109238 569.077453 250.163308 
 " style="fill: none; stroke: #1f7a6e; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="text_52">
     <g id="patch_44">
-     <path d="M 583.437026 242.725504 
-L 629.700308 242.725504 
-Q 631.050308 242.725504 631.050308 241.375504 
-L 631.050308 225.020816 
-Q 631.050308 223.670816 629.700308 223.670816 
-L 583.437026 223.670816 
-Q 582.087026 223.670816 582.087026 225.020816 
-L 582.087026 241.375504 
-Q 582.087026 242.725504 583.437026 242.725504 
+     <path d="M 579.612793 280.48376 
+L 625.876074 280.48376 
+Q 627.226074 280.48376 627.226074 279.13376 
+L 627.226074 262.779073 
+Q 627.226074 261.429073 625.876074 261.429073 
+L 579.612793 261.429073 
+Q 578.262793 261.429073 578.262793 262.779073 
+L 578.262793 279.13376 
+Q 578.262793 280.48376 579.612793 280.48376 
 z
 " style="fill: #ffffff; opacity: 0.94; stroke: #1f7a6e; stroke-width: 0.65; stroke-linejoin: miter"/>
     </g>
-    <text style="font-size: 7.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1f7a6e" transform="translate(583.437026 231.251749)">k=0 阴性跳过</text>
-    <text style="font-size: 7.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1f7a6e" transform="translate(583.437026 239.458389)">中位 79.4 ms</text>
+    <text style="font-size: 7.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1f7a6e" transform="translate(579.612793 269.010005)">k=0 阴性跳过</text>
+    <text style="font-size: 7.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1f7a6e" transform="translate(579.612793 277.216646)">中位 79.4 ms</text>
    </g>
    <g id="text_53">
     <g id="patch_45">
@@ -1340,7 +1340,7 @@ z
    </g>
   </g>
   <g id="text_60">
-   <text style="font-weight: 700; font-size: 12.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111827" x="43.940828" y="15.052" transform="rotate(-0 43.940828 15.052)">级联将 Val/Test 端到端耗时降低 21.1%/19.0%，约 58 ms 解码固定墙升至 63%</text>
+   <text style="font-weight: 700; font-size: 12.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #111827" x="43.940828" y="15.052" transform="rotate(-0 43.940828 15.052)">级联将 Val/Test 端到端耗时降低 24.09%/21.07%，约 58 ms 解码固定墙升至 63%</text>
   </g>
   <g id="text_61">
    <text style="font-size: 8.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="43.940828" y="32.432625" transform="rotate(-0 43.940828 32.432625)">同帧配对计时，CUDA 同步；预加载解码字节，不计磁盘读取、模型加载、评分与进程启动</text>

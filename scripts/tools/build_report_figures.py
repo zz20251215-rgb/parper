@@ -11,9 +11,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-
-
-
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
@@ -993,6 +990,19 @@ FIG_REGISTRY = {
 }
 
 
+def load_composed_registry() -> dict[str, FigureSpec]:
+    import sys
+
+    sys.path.insert(0, str(ROOT))
+    from scripts.tools.report_figures_part1 import FIG_SPECS_PART1
+    from scripts.tools.report_figures_part2 import FIG_SPECS_PART2
+
+    registry = {**FIG_SPECS_PART1, **FIG_SPECS_PART2, **FIG_REGISTRY}
+    require(len(registry) == 9, "统一注册表必须包含 9 张图")
+    require(set(registry) == {f"fig{index:02d}" for index in range(1, 10)}, "统一注册表图表键不完整")
+    return registry
+
+
 def save_figure(spec: FigureSpec, fig: plt.Figure) -> tuple[Path, Path]:
     svg_path = CHART_DIR / spec.filename
     png_path = PREVIEW_DIR / spec.filename.replace(".svg", ".png")
@@ -1032,12 +1042,12 @@ def copy_case_images() -> list[Path]:
     return destinations
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(registry: dict[str, FigureSpec]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="构建 HTML 深度报告科研插图")
     parser.add_argument(
         "--figures",
         nargs="+",
-        choices=sorted(FIG_REGISTRY),
+        choices=sorted(registry),
         help="选择需要生成的图；省略时生成全部注册图",
     )
     return parser.parse_args()
@@ -1046,13 +1056,14 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
 
     setup_theme()
-    args = parse_args()
-    keys = args.figures or list(FIG_REGISTRY)
+    registry = load_composed_registry()
+    args = parse_args(registry)
+    keys = args.figures or list(registry)
     copied = copy_case_images()
     for path in copied:
         print(f"[copy] {path.relative_to(ROOT)}")
     for key in keys:
-        spec = FIG_REGISTRY[key]
+        spec = registry[key]
         fig, summary = spec.renderer()
         svg_path, png_path = save_figure(spec, fig)
         width, height, dpi = validate_output(svg_path, png_path)
@@ -1067,5 +1078,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-

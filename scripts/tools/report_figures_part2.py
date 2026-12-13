@@ -59,7 +59,7 @@ DIFFICULTY_SHORT_LABELS = [
     "低像素量\nlow_mass",
     "排序分歧\nranker_diff",
     "一级漏选\nranker_miss",
-    "二级低召回\nseg_low_recall",
+    "已选低召回\nseg_low_recall*",
 ]
 LATENCY_SEGMENTS = [
     ("解码固定项", "decode", C["slate"]),
@@ -139,8 +139,9 @@ def load_figure8_data() -> Figure8Data:
     )
     require(all(matrix[i, i] == data["category_counts"][label] for i, label in enumerate(DIFFICULTY_LABELS)), "Fig 8 矩阵对角线与类别计数不一致")
     triple = sum(all(label in row["labels"] for label in ("cross_tile_proxy", "edge_touch_proxy", "low_pixel_mass")) for row in rows)
+    low_recall = sum(row["recall"] < 0.30 for row in rows)
     joint_blind = sum(not row["selected_grid"] and row["recall"] < 0.30 for row in rows)
-    require(triple == 27 and joint_blind == 4, "Fig 8 复合难例或联合盲区计数不匹配")
+    require(triple == 27 and low_recall == 23 and joint_blind == 4, "Fig 8 复合难例、全量低召回或联合盲区计数不匹配")
     return Figure8Data(rows=rows, matrix=matrix)
 
 
@@ -294,7 +295,7 @@ def _render_fig07_panel_b(data: Figure7Data, ax: plt.Axes) -> tuple[float, float
     ax.annotate(
         f"k=0 阴性跳过\n中位 {medians[0]:.1f} ms",
         xy=(0.0, medians[0]),
-        xytext=(0.42, 83.0),
+        xytext=(0.32, 68.8),
         fontsize=7.5,
         color=C["pine_green"],
         arrowprops={"arrowstyle": "-", "color": C["pine_green"], "lw": 0.8},
@@ -333,9 +334,11 @@ def render_fig07() -> tuple[plt.Figure, dict[str, str]]:
     test_rows = _latency_rows(data.splits["test"])
     handles = [Patch(color=color, label=label) for label, _, color in LATENCY_SEGMENTS]
     ax_a.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.52, -0.29), ncol=3, frameon=False, fontsize=6.8, columnspacing=1.0, handlelength=1.0)
+    val_saving = data.splits["val"]["comparison"]["mean_saving_pct"]["total"]
+    test_saving = data.splits["test"]["comparison"]["mean_saving_pct"]["total"]
     figure_header(
         fig,
-        "级联将 Val/Test 端到端耗时降低 21.1%/19.0%，约 58 ms 解码固定墙升至 63%",
+        f"级联将 Val/Test 端到端耗时降低 {val_saving:.2f}%/{test_saving:.2f}%，约 58 ms 解码固定墙升至 63%",
         "同帧配对计时，CUDA 同步；预加载解码字节，不计磁盘读取、模型加载、评分与进程启动",
     )
     figure_footer(
@@ -349,6 +352,8 @@ def render_fig07() -> tuple[plt.Figure, dict[str, str]]:
         "test_full_ms": f"{test_rows[0]['total']:.3f}",
         "test_cascade_ms": f"{test_rows[1]['total']:.3f}",
         "test_decode_share": pct(test_rows[1]["decode_share"]),
+        "val_mean_saving_pct": f"{val_saving:.2f}%",
+        "test_mean_saving_pct": f"{test_saving:.2f}%",
         "samples": str(len(data.cascade_runs)),
         "break_even_k": f"{break_even:.4f}",
         "ols_slope_ms_per_k": f"{slope:.4f}",
@@ -380,7 +385,7 @@ def _render_fig08_panel_a(fig: plt.Figure, data: Figure8Data, ax: plt.Axes) -> N
     colorbar.set_ticks([0, 20, 40, 60])
     colorbar.ax.tick_params(labelsize=6.8, length=2)
     colorbar.set_label("行数", fontsize=7.1, color=C["muted"], labelpad=3)
-    subaxis_label(ax, "6 类标签两两共现行数；格内第二行为占 60 行百分比")
+    subaxis_label(ax, "6 类标签两两共现行数，格内第二行为占 60 行百分比\n*seg_low_recall 仅对一级已选切块打标（n=19），不含一级漏选的 4 块联合盲区")
     panel_title(ax, "(a) edge_touch × cross_tile × low_mass 三标签共现 27 行（45.0%）", y=1.12)
 
 
@@ -413,14 +418,17 @@ def _render_fig08_panel_b(fig: Figure8Data, ax: plt.Axes) -> None:
         )
     ax.set_xscale("log")
     ax.set_xlim(45, 23000)
-    ax.set_ylim(-0.03, 1.15)
+    ax.set_ylim(-0.07, 1.15)
     ax.add_patch(Rectangle((45, -0.03), 23000 - 45, 0.33, facecolor=C["brick_red"], alpha=0.075, edgecolor="none", zorder=0))
     blind = groups["一级漏选 / 二级召回<0.30"]
-    ax.text(0.045, 0.94, f"一级漏选且二级召回<0.30\n联合盲区 {len(blind)}/60 块\n像素 {min(row['pixels'] for row in blind)}–{max(row['pixels'] for row in blind)} px", transform=ax.transAxes, ha="left", va="top", fontsize=7.6, color=C["brick_red"], linespacing=1.25, bbox={"fc": "white", "ec": C["brick_red"], "lw": 0.65, "pad": 3.0, "alpha": 0.94})
+    ax.text(0.97, 0.94, f"一级漏选且二级召回<0.30\n联合盲区 {len(blind)}/60 块\n像素 {min(row['pixels'] for row in blind)}–{max(row['pixels'] for row in blind)} px", transform=ax.transAxes, ha="right", va="top", fontsize=7.6, color=C["brick_red"], linespacing=1.25, bbox={"fc": "white", "ec": C["brick_red"], "lw": 0.65, "pad": 3.0, "alpha": 0.94})
     ax.axvline(1000, color=C["slate"], lw=0.9, ls=(0, (3, 3)), zorder=1)
     ax.text(1040, 1.09, "低像素量阈值 1,000 px", fontsize=7.0, color=C["slate"], va="top", bbox={"fc": "white", "ec": "none", "alpha": 0.86, "pad": 0.7})
-    for row in sorted(blind, key=lambda item: -item["pixels"]):
-        ax.annotate(row["tile"], xy=(row["pixels"], row["recall"]), xytext=(5, -7), textcoords="offset points", fontsize=6.7, color=C["brick_red"])
+    blind_label_offsets = {"M": (-7, -12), "N": (2, -19), "I": (-7, -26), "D": (9, -12)}
+    for row in sorted(blind, key=lambda item: item["pixels"]):
+        offset = blind_label_offsets[row["tile"]]
+        arrow = {"arrowstyle": "-", "color": C["brick_red"], "lw": 0.55} if abs(offset[1]) > 12 else None
+        ax.annotate(row["tile"], xy=(row["pixels"], row["recall"]), xytext=offset, textcoords="offset points", ha="center", va="center", fontsize=6.7, color=C["brick_red"], arrowprops=arrow, annotation_clip=False)
     ax.set_xlabel("逐块裂缝像素数（对数轴）", fontsize=9.1)
     ax.set_ylabel("二级分割召回率", fontsize=9.1)
     ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
@@ -447,6 +455,7 @@ def render_fig08() -> tuple[plt.Figure, dict[str, str]]:
     missed = sum(not row["selected_grid"] for row in data.rows)
     missed_edge = sum(not row["selected_grid"] and row["edge_touch"] for row in data.rows)
     blind = sum(not row["selected_grid"] and row["recall"] < 0.30 for row in data.rows)
+    low_recall = sum(row["recall"] < 0.30 for row in data.rows)
     figure_header(
         fig,
         "困难集的结构性难点集中在贴边、跨块与低像素量，4 块同时失守一级选路和二级召回",
@@ -454,7 +463,7 @@ def render_fig08() -> tuple[plt.Figure, dict[str, str]]:
     )
     figure_footer(
         fig,
-        f"数据来源：{DIFFICULTY_PATH}。60 行中低像素量 37（61.7%）、贴边 56（93.3%）、跨块 46（76.7%）；三标签共现 {triple}（{pct(triple / 60, 1)}），一级漏选 {missed} 块、其中贴边 {missed_edge} 块，双阶段联合盲区 {blind} 块。",
+        f"数据来源：{DIFFICULTY_PATH}。60 行中低像素量 37（61.7%）、贴边 56（93.3%）、跨块 46（76.7%）；三标签共现 {triple}（{pct(triple / 60, 1)}），一级漏选 {missed} 块、其中贴边 {missed_edge} 块，双阶段联合盲区 {blind} 块。面板 (b) 按全部 60 行 recall<0.30 计 23 块，其中联合盲区 4 块；该统计与面板 (a) 的 n=19 已选切块口径分开。",
     )
     return fig, {
         "rows": "60",
@@ -464,6 +473,7 @@ def render_fig08() -> tuple[plt.Figure, dict[str, str]]:
         "cooccur_triple": str(triple),
         "grid_missed": str(missed),
         "joint_blind": str(blind),
+        "all_low_recall": str(low_recall),
     }
 
 
@@ -478,8 +488,15 @@ def _render_fig09_panel_a(data: Figure9Data, ax: plt.Axes) -> None:
     for metric, style in metric_styles.items():
         values = np.array([data.datasets[name]["variants"]["dynamic"][metric] for name in names], dtype=float)
         ax.plot(x, values, color=style["color"], marker=style["marker"], ms=4.4, lw=1.7, ls=style["ls"], label=style["label"], zorder=3)
-        for idx, value in enumerate(values):
-            ax.text(idx, value + 0.009, f"{100*value:.2f}", ha="center", va="bottom", fontsize=6.7, color=style["color"], bbox={"fc": "white", "ec": "none", "alpha": 0.86, "pad": 0.5})
+    val_values = np.array([data.datasets[names[0]]["variants"]["dynamic"][metric] for metric in metric_styles])
+    val_label = f"Val: Recall {100*val_values[1]:.2f}% / Dice {100*val_values[0]:.2f}% / Precision {100*val_values[2]:.2f}%"
+    ax.annotate(val_label, xy=(0.0, val_values.mean()), xytext=(-0.275, 0.407), textcoords="data", ha="left", va="center", fontsize=6.2, color=C["ink"], arrowprops={"arrowstyle": "-", "color": C["slate"], "lw": 0.65}, bbox={"fc": "white", "ec": C["light_slate"], "lw": 0.55, "alpha": 0.96, "pad": 2.0}, zorder=6)
+    test_offsets = {"dice": (13, 9), "recall": (5, 11), "precision": (0, -12)}
+    for metric, style in metric_styles.items():
+        value = data.datasets[names[1]]["variants"]["dynamic"][metric]
+        offset = test_offsets[metric]
+        arrow = {"arrowstyle": "-", "color": style["color"], "lw": 0.65} if metric == "dice" else None
+        ax.annotate(f"{style['label']} {100*value:.2f}%", xy=(1.0, value), xytext=offset, textcoords="offset points", ha="left" if metric == "dice" else "center", va="center", fontsize=6.7, color=style["color"], arrowprops=arrow, zorder=6)
     endpoint_values = [data.datasets[names[-1]]["variants"]["dynamic"][metric] for metric in metric_styles]
     placed = spread_endpoint_labels(endpoint_values, 0.028, 0.18, 0.67)
     for metric, value, label_y in zip(metric_styles, endpoint_values, placed):
