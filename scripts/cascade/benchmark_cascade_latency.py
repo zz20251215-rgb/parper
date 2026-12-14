@@ -1,11 +1,11 @@
-"""Measure paired end-to-end and per-stage latency for Stage-1+2 versus direct Stage-2."""
+"""Measure frozen cascade latency in GPU-only, serial-decode, and threaded-prefetch scopes."""
 
 import argparse
+import concurrent.futures
 import json
 import platform
 import sys
 import time
-from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -15,46 +15,30 @@ import torch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from scripts.cascade.benchmark_camera_cascade import MANIFEST, SOURCE, _build_ranker_from_checkpoint
-from scripts.stage2.benchmark_stage2 import load_segmenter
+from scripts.cascade.benchmark_camera_cascade import (
+    EXTERNAL_MANIFEST, EXTERNAL_SOURCE, MANIFEST, SOURCE, V4_CHECKPOINT, V10_CHECKPOINT,
+    load_manifest, load_ranker, load_segmenter_checkpoint,
+)
 from src.cascade.camera_cascade import select_cameras
 from src.core.experiment import configure_training, write_json
 from src.core.tile_geometry import ORDER
 
-
-STAGES = ('decode', 'h2d_preprocess', 'stage1', 'route', 'stage2', 'mask_to_cpu')
-STAGE_LABELS = {
-    'decode': 'Local PNG read/decode and CPU tensor construction',
-    'h2d_preprocess': 'CPU to GPU transfer, float conversion, and normalization',
-    'stage1': '12-camera Stage-1 inference',
-    'route': 'Ranking/probability transfer to CPU and camera selection',
-    'stage2': 'Selected-camera Stage-2 inference',
-    'mask_to_cpu': 'Predicted mask transfer to CPU',
-    'other': 'Remaining Python orchestration overhead',
+SPLITS = {
+    'B-val': ('val', MANIFEST, SOURCE),
+    'B-test': ('test', MANIFEST, SOURCE),
+    'A': ('tunnel_a', EXTERNAL_MANIFEST, EXTERNAL_SOURCE),
+    'C': ('tunnel_c', EXTERNAL_MANIFEST, EXTERNAL_SOURCE),
 }
-
-
-def image_paths(record):
-    return [SOURCE / '3_img' / f"{record['tiles'][camera]['key']}.png" for camera in ORDER]
-
-
-def decode_tiles(payloads):
-    images = []
-    for payload, camera in zip(payloads, ORDER, strict=True):
-        with Image.open(BytesIO(payload)) as image:
-            if image.size != (512, 512):
-                raise ValueError(f'Unexpected camera image size for {camera}: {image.size}')
-            images.append(np.asarray(image.convert('RGB')))
-    return torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2)
-
-
-@torch.inference_mode()
-def warmup_segmenter_batches(segmenter, payloads, max_batch, device):
-    cpu_images = decode_tiles(payloads)
-    images = cpu_images.to(device).float().div_(255)
-    for size in range(1, max_batch + 1):
-        _ = segmenter.predict_masks(images[:size]).cpu()
-    torch.cuda.synchronize(device)
+SCOPES = ('gpu_only', 'serial_decode', 'threaded_prefetch')
+SHARED_STAGE2 = Path(r'D:\Desktop\Tunnel\writeparper\outputs\runs\stage2')
+STAGE2_MODELS = {
+    'crack_hybrid_v1': SHARED_STAGE2 / 'stage2_crack_hybrid_v1/last_ema.pt',
+    'crack_hybrid_v2': SHARED_STAGE2 / 'stage2_crack_hybrid_v2/last_ema.pt',
+    'crack_hybrid_v3': SHARED_STAGE2 / 'stage2_crack_hybrid_v3_oof/last_ema.pt',
+    'crack_hybrid_v4': V4_CHECKPOINT,
+    'refine_unet': SHARED_STAGE2 / 'tack_mobilenetv3_large_refine_v1/best.pt',
+    'resnet34_unet': SHARED_STAGE2 / 'tack_resnet34_20261115_222833/best.pt',
+}
 
 
 def distribution(values):
@@ -68,238 +52,248 @@ def distribution(values):
     }
 
 
-def summarize_samples(samples, repeats):
-    stages = {stage: distribution([sample['stages'][stage] for sample in samples]) for stage in STAGES}
-    stages['other'] = distribution([sample['stages']['other'] for sample in samples])
-    stages['total'] = distribution([sample['total_ms'] for sample in samples])
+def image_paths(record, source):
+    return [source / '3_img' / f"{record['tiles'][camera]['key']}.png" for camera in ORDER]
+
+
+def decode(paths):
+    arrays = []
+    for path in paths:
+        with Image.open(path) as image:
+            arrays.append(np.asarray(image.convert('RGB'), dtype=np.uint8))
+    return torch.from_numpy(np.stack(arrays)).permute(0, 3, 1, 2)
+
+
+def select(ranker, images, operating_point):
+    ranks, probs = ranker.rank_and_prob(images.unsqueeze(0))
+    return select_cameras(
+        ranks[0].cpu(),
+        probs=probs[0].cpu(),
+        prob_threshold=operating_point['prob_threshold'],
+        gap_threshold=operating_point['gap_threshold'],
+        gap_mode=operating_point['gap_mode'],
+        max_cameras=operating_point['max_cameras'],
+    )
+
+
+@torch.inference_mode()
+def segment(segmenter, images, selected, batch_size):
+    for start in range(0, len(selected), batch_size):
+        indices = selected[start:start + batch_size]
+        if indices:
+            masks = segmenter.predict_masks(images[indices])
+            _ = masks.cpu()
+
+
+@torch.inference_mode()
+def warmup(ranker, segmenter, records, source, device, *, repeats, batch_size, operating_point):
+    ranker_frames = [decode(image_paths(record, source)).to(device).float().div_(255) for record in records]
+    frame_batches = sorted({1, len(ranker_frames)})
+    for batch in frame_batches:
+        ranker.rank_and_prob(torch.stack(ranker_frames[:batch]))
+    segmenter_batches = sorted({1, 2, 4, 6, batch_size})
+    warm_images = ranker_frames[0]
+    for batch in segmenter_batches:
+        selected = select(ranker, warm_images, operating_point)
+        cameras = selected[:min(batch, len(selected))]
+        if cameras:
+            segment(segmenter, warm_images, cameras, batch)
+    torch.cuda.synchronize(device)
+    for _ in range(repeats):
+        selected = select(ranker, warm_images, operating_point)
+        segment(segmenter, warm_images, selected, batch_size)
+        torch.cuda.synchronize(device)
+
+
+@torch.inference_mode()
+def measure(ranker, segmenter, records, source, device, scope, *, repeats, workers, batch_size, operating_point):
+    totals, stage1, stage2, cameras = [], [], [], []
+    for _ in range(repeats):
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=workers) if scope == 'threaded_prefetch' else None
+        cached = {}
+        if scope == 'gpu_only':
+            cached = {
+                record['group']: decode(image_paths(record, source)).to(device).float().div_(255)
+                for record in records
+            }
+        future = executor.submit(decode, image_paths(records[0], source)) if executor else None
+        try:
+            for index, record in enumerate(records):
+                torch.cuda.synchronize(device)
+                started = time.perf_counter()
+                if scope == 'gpu_only':
+                    images = cached[record['group']]
+                elif scope == 'serial_decode':
+                    images = decode(image_paths(record, source)).to(device).float().div_(255)
+                else:
+                    cpu_images = future.result()
+                    if index + 1 < len(records):
+                        future = executor.submit(decode, image_paths(records[index + 1], source))
+                    images = cpu_images.to(device).float().div_(255)
+                point = time.perf_counter()
+                selected = select(ranker, images, operating_point)
+                torch.cuda.synchronize(device)
+                stage1.append((time.perf_counter() - point) * 1000)
+                point = time.perf_counter()
+                segment(segmenter, images, selected, batch_size)
+                torch.cuda.synchronize(device)
+                stage2.append((time.perf_counter() - point) * 1000)
+                cameras.append(len(selected))
+                totals.append((time.perf_counter() - started) * 1000)
+        finally:
+            if executor:
+                executor.shutdown(wait=True)
     return {
-        'detections': len(samples),
-        'mean_selected_cameras': float(np.mean([len(sample['selected_cameras']) for sample in samples])),
-        'stages': stages,
-        'mean_total_fps': 1000.0 / stages['total']['mean_ms'],
-        'per_repeat_mean_total_ms': [
-            float(np.mean([sample['total_ms'] for sample in samples if sample['repeat'] == repeat]))
-            for repeat in range(1, repeats + 1)
-        ],
-        'timing_samples': samples,
+        'frames': len(records),
+        'samples': len(totals),
+        'mean_selected_cameras': float(np.mean(cameras)),
+        'total': distribution(totals),
+        'stage1': distribution(stage1),
+        'stage2': distribution(stage2),
     }
 
 
 @torch.inference_mode()
-def measure_detection(rank_and_prob, segmenter, payloads, device, mode, *,
-                      batch_size, operating_point, repeat, record):
-    stages = {}
-    torch.cuda.synchronize(device)
-    started = time.perf_counter()
+def flops_report(ranker, device):
+    from torch.utils.flop_counter import FlopCounterMode
 
-    point = time.perf_counter()
-    cpu_images = decode_tiles(payloads)
-    stages['decode'] = time.perf_counter() - point
-
-    point = time.perf_counter()
-    images = cpu_images.to(device).float().div_(255)
-    torch.cuda.synchronize(device)
-    stages['h2d_preprocess'] = time.perf_counter() - point
-
-    if mode == 'cascade':
-        point = time.perf_counter()
-        rank_scores, probs = rank_and_prob(images.unsqueeze(0))
+    stage1_input = torch.rand(1, 12, 3, 256, 256, device=device)
+    with FlopCounterMode(display=False) as counter:
+        ranker.rank_and_prob(stage1_input)
+    result = {
+        'v10_12cam_256': int(counter.get_total_flops()),
+        'v11_shufflenet': {
+            'status': 'unavailable',
+            'reason': 'current camera_ranker.py lacks shufflenet_x1_0 branch',
+        },
+        'stage2_models': {},
+    }
+    sample = decode(image_paths(load_manifest(MANIFEST)[0], SOURCE)).to(device).float().div_(255)
+    for name, path in STAGE2_MODELS.items():
+        model, arch, state = load_segmenter_checkpoint(path, device)
+        with FlopCounterMode(display=False) as counter:
+            model.predict_probs(sample[:1]) if hasattr(model, 'predict_probs') else model(sample[:1])
+        for _ in range(3):
+            model.predict_probs(sample[:1]) if hasattr(model, 'predict_probs') else model(sample[:1])
         torch.cuda.synchronize(device)
-        stages['stage1'] = time.perf_counter() - point
-
-        point = time.perf_counter()
-        scores = rank_scores[0].cpu()
-        camera_probs = probs[0].cpu()
-        selected = select_cameras(
-            scores,
-            probs=camera_probs,
-            prob_threshold=operating_point['prob_threshold'],
-            gap_threshold=operating_point['gap_threshold'],
-            gap_mode=operating_point.get('gap_mode', 'first'),
-            max_cameras=operating_point.get('max_cameras', 6),
-        )
-        stages['route'] = time.perf_counter() - point
-    else:
-        selected = list(range(len(ORDER)))
-        stages['stage1'] = 0.0
-        stages['route'] = 0.0
-
-    point = time.perf_counter()
-    mask_to_cpu = 0.0
-    for start in range(0, len(selected), batch_size):
-        indices = selected[start:start + batch_size]
-        predictions = segmenter.predict_masks(images[indices])
-        torch.cuda.synchronize(device)
-        copy_started = time.perf_counter()
-        _ = predictions.cpu()
-        mask_to_cpu += time.perf_counter() - copy_started
-    stages['stage2'] = max(0.0, time.perf_counter() - point - mask_to_cpu)
-    stages['mask_to_cpu'] = mask_to_cpu
-
-    total_ms = (time.perf_counter() - started) * 1000.0
-    stages = {stage: stages[stage] * 1000.0 for stage in STAGES}
-    stages['other'] = max(0.0, total_ms - sum(stages.values()))
-    return {
-        'group': record['group'],
-        'repeat': repeat,
-        'mode': mode,
-        'selected_cameras': selected,
-        'stages': stages,
-        'total_ms': total_ms,
+        times = []
+        for _ in range(20):
+            started = time.perf_counter()
+            model.predict_probs(sample[:1]) if hasattr(model, 'predict_probs') else model(sample[:1])
+            torch.cuda.synchronize(device)
+            times.append((time.perf_counter() - started) * 1000)
+        operating_point = state.get('oof_operating_point', {})
+        result['stage2_models'][name] = {
+            'architecture': arch,
+            'params': sum(parameter.numel() for parameter in model.parameters()),
+            'flops_single_512': int(counter.get_total_flops()),
+            't2_single_512': distribution(times),
+            'pixel_threshold': operating_point.get('pixel_threshold', 0.5),
+            'tile_threshold': operating_point.get('tile_threshold', 0.0),
+        }
+        del model
+        torch.cuda.empty_cache()
+    result['stage2_full_frame_expected_flops'] = {
+        name: int(12 * model['flops_single_512']) for name, model in result['stage2_models'].items()
     }
+    return result
 
 
-def compare_modes(mode_results):
-    cascade = mode_results['cascade']['stages']
-    full = mode_results['full']['stages']
-    delta = {
-        stage: cascade[stage]['mean_ms'] - full[stage]['mean_ms']
-        for stage in (*STAGES, 'other', 'total')
-    }
-    saving_pct = {
-        stage: 100.0 * (full[stage]['mean_ms'] - cascade[stage]['mean_ms']) / full[stage]['mean_ms']
-        if full[stage]['mean_ms'] > 0.0 else None
-        for stage in (*STAGES, 'other', 'total')
-    }
-    return {
-        'mean_delta_ms_cascade_minus_full': delta,
-        'mean_saving_pct': saving_pct,
-        'total_speedup_full_over_cascade': full['total']['mean_ms'] / cascade['total']['mean_ms'],
-        'stage2_speedup_full_over_cascade': full['stage2']['mean_ms'] / cascade['stage2']['mean_ms'],
-        'selected_camera_reduction': (
-            mode_results['full']['mean_selected_cameras']
-            - mode_results['cascade']['mean_selected_cameras']
-        ),
-    }
-
-
+@torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--ranker-checkpoint', type=Path, required=True)
-    parser.add_argument('--segmenter-checkpoint', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--splits', nargs='+', choices=['val', 'test'], default=['val', 'test'])
+    parser.add_argument('--splits', nargs='+', choices=tuple(SPLITS), default=tuple(SPLITS))
+    parser.add_argument('--scopes', nargs='+', choices=SCOPES, default=SCOPES)
     parser.add_argument('--prob-threshold', type=float, default=0.30)
     parser.add_argument('--gap-threshold', type=float, default=5.0)
     parser.add_argument('--gap-mode', choices=['first', 'largest'], default='first')
     parser.add_argument('--max-cameras', type=int, default=6)
+    parser.add_argument('--decode-workers', type=int, default=12)
     parser.add_argument('--batch-size', type=int, default=6)
-    parser.add_argument('--warmup', type=int, default=3)
-    parser.add_argument('--repeats', type=int, default=5)
+    parser.add_argument('--repeats', type=int, default=2)
+    parser.add_argument('--skip-flops', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(f'Refusing to overwrite {args.output}')
-    if min(args.batch_size, args.warmup, args.repeats) < 1:
-        parser.error('batch-size, warmup and repeats must be positive')
-    if not 0 <= args.prob_threshold <= 1:
-        parser.error('prob-threshold must be in [0, 1]')
-    if args.gap_threshold < 0:
-        parser.error('gap-threshold must be non-negative')
-    if not 1 <= args.max_cameras <= len(ORDER):
-        parser.error(f'max-cameras must be in [1, {len(ORDER)}]')
+    if min(args.decode_workers, args.batch_size, args.repeats) < 1:
+        parser.error('decode-workers, batch-size, and repeats must be positive')
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA is required')
 
     configure_training(42)
     torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
     device = torch.device('cuda')
-    ranker_state = torch.load(args.ranker_checkpoint, map_location='cpu', weights_only=True)
-    ranker = _build_ranker_from_checkpoint(ranker_state, device)
-    ranker.load_state_dict(ranker_state['model'])
-    segmenter, segmenter_arch, _ = load_segmenter(None, args.segmenter_checkpoint, device)
-
-    records = json.loads(MANIFEST.read_text(encoding='utf-8'))['records']
+    ranker, _ = load_ranker(V10_CHECKPOINT, device)
+    segmenter, arch, _ = load_segmenter_checkpoint(V4_CHECKPOINT, device)
     operating_point = {
         'prob_threshold': args.prob_threshold,
         'gap_threshold': args.gap_threshold,
         'gap_mode': args.gap_mode,
         'max_cameras': args.max_cameras,
     }
+    warmup_records = [row for row in load_manifest(MANIFEST) if row['split'] == 'val'][:2]
+    warmup(ranker, segmenter, warmup_records, SOURCE, device, repeats=max(args.repeats, 2),
+           batch_size=args.batch_size, operating_point=operating_point)
+    torch.cuda.empty_cache()
     output = {
-        'protocol': 'paired-cascade-latency-v1',
-        'timing_scope': (
-            'PNG decode from preloaded bytes, CPU tensor construction, H2D/preprocess, Stage-1, routing, '
-            'selected Stage-2, mask transfer to CPU, and Python orchestration'
-        ),
-        'excluded': 'Local file read and disk-cache effects, network acquisition, annotation I/O, scoring, model loading, and process startup',
-        'timing_method': 'CUDA-synchronized wall clock with alternating mode order per frame and repeat',
-        'ranker_checkpoint': str(args.ranker_checkpoint),
-        'segmenter_checkpoint': str(args.segmenter_checkpoint),
-        'segmenter_arch': segmenter_arch,
-        'operating_point': operating_point,
-        'batch_size': args.batch_size,
-        'warmup': args.warmup,
-        'repeats': args.repeats,
-        'stage_labels': STAGE_LABELS,
+        'protocol': 'P0-5 latency and FLOPs',
+        'warmup': {'ranker_frame_batch_sizes': sorted({1, len(warmup_records)}),
+                   'segmenter_batch_sizes': sorted({1, 2, 4, 6, args.batch_size}),
+                   'full_route_iterations': max(args.repeats, 2), 'cuda_synchronized': True},
         'environment': {
             'python': platform.python_version(),
+            'gpu': torch.cuda.get_device_name(device),
             'torch': torch.__version__,
             'cuda': torch.version.cuda,
-            'gpu': torch.cuda.get_device_name(device),
-            'cpu_threads': torch.get_num_threads(),
+            'precision': 'eager FP32',
             'cudnn_benchmark': torch.backends.cudnn.benchmark,
             'tf32_matmul': torch.backends.cuda.matmul.allow_tf32,
             'tf32_cudnn': torch.backends.cudnn.allow_tf32,
         },
-        'splits': {},
+        'operating_point': operating_point,
+        'stage2_architecture': arch,
+        'timing_method': 'CUDA-synchronized wall clock; GPU-only excludes PNG decode and transfer; serial decode and threaded prefetch include them; t2 is a single 512x512 tile',
+        'decode_workers': args.decode_workers,
+        'batch_size': args.batch_size,
+        'repeats': args.repeats,
+        'scopes': {},
+        'flops': {},
     }
-
-    modes = ('cascade', 'full')
-    for split in args.splits:
-        split_records = [record for record in records if record['split'] == split]
-        if not split_records:
-            raise ValueError(f'No frames in split: {split}')
-        image_paths_by_group = {record['group']: image_paths(record) for record in split_records}
-        payloads = {
-            group: [path.read_bytes() for path in paths]
-            for group, paths in image_paths_by_group.items()
-        }
-        warmup_segmenter_batches(
-            segmenter, payloads[split_records[0]['group']], args.batch_size, device,
-        )
-        for _ in range(args.warmup):
-            for mode in modes:
-                measure_detection(
-                    ranker.rank_and_prob, segmenter, payloads[split_records[0]['group']], device,
-                    mode, batch_size=args.batch_size, operating_point=operating_point,
-                    repeat=0, record=split_records[0],
-                )
-
-        samples = {mode: [] for mode in modes}
-        for repeat in range(1, args.repeats + 1):
-            for frame_index, record in enumerate(split_records):
-                order = modes if (frame_index + repeat) % 2 == 0 else tuple(reversed(modes))
-                for mode in order:
-                    samples[mode].append(measure_detection(
-                        ranker.rank_and_prob, segmenter, payloads[record['group']], device,
-                        mode, batch_size=args.batch_size, operating_point=operating_point,
-                        repeat=repeat, record=record,
-                    ))
-            print(f'{split}: completed repeat {repeat}/{args.repeats}', flush=True)
-
-        mode_results = {mode: summarize_samples(samples[mode], args.repeats) for mode in modes}
-        output['splits'][split] = {
-            'frames': len(split_records),
-            'modes': mode_results,
-            'comparison': compare_modes(mode_results),
-        }
-
+    for label in args.splits:
+        split, manifest, source = SPLITS[label]
+        records = [record for record in load_manifest(manifest) if record['split'] == split]
+        output['scopes'][label] = {}
+        for scope in args.scopes:
+            print(label, scope, flush=True)
+            output['scopes'][label][scope] = measure(
+                ranker, segmenter, records, source, device, scope,
+                repeats=args.repeats, workers=args.decode_workers,
+                batch_size=args.batch_size, operating_point=operating_point,
+            )
+            torch.cuda.empty_cache()
+    if not args.skip_flops:
+        output['flops'] = flops_report(ranker, device)
+        t1 = output['scopes']['B-val']['gpu_only']['stage1']['p50_ms']
+        t2 = output['flops']['stage2_models']['crack_hybrid_v4']['t2_single_512']['p50_ms']
+        output['compute_condition'] = {'formula': 't1 < (12 - k_bar) * t2', 't1_ms': t1,
+                                     't1_mean_ms': output['scopes']['B-val']['gpu_only']['stage1']['mean_ms'],
+                                     't2_ms': t2,
+                                     't2_mean_ms': output['flops']['stage2_models']['crack_hybrid_v4']['t2_single_512']['mean_ms'],
+                                     'domains': {}}
+        for label in args.splits:
+            k_bar = output['scopes'][label]['gpu_only']['mean_selected_cameras']
+            output['compute_condition']['domains'][label] = {
+                'k_bar': k_bar,
+                'right_hand_ms': (12 - k_bar) * t2,
+                'met': t1 < (12 - k_bar) * t2,
+                'marginal_ratio': (12 - k_bar) * t2 / t1,
+            }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     write_json(args.output, output)
-    for split, result in output['splits'].items():
-        print(f'=== {split} ===')
-        for mode in modes:
-            total = result['modes'][mode]['stages']['total']
-            print(
-                f"{mode}: mean={total['mean_ms']:.2f} ms, p50={total['p50_ms']:.2f} ms, "
-                f"p95={total['p95_ms']:.2f} ms, cameras={result['modes'][mode]['mean_selected_cameras']:.2f}"
-            )
-        comparison = result['comparison']
-        print(
-            f"total saving={comparison['mean_saving_pct']['total']:.1f}%, "
-            f"speedup={comparison['total_speedup_full_over_cascade']:.2f}x, "
-            f"stage2 saving={comparison['mean_saving_pct']['stage2']:.1f}%"
-        )
+    print(args.output)
 
 
 if __name__ == '__main__':
