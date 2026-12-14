@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.cascade.benchmark_camera_cascade import fit_platt_scaling
 from src.stage2.crack_segmenter import CrackHybridUNet
 from src.core.dataset import CrackDataset
-from src.core.experiment import ModelEMA, configure_training, save_checkpoint, write_json
+from src.core.experiment import ModelEMA, configure_training, resolve_amp_config, save_checkpoint, write_json
 from src.core.losses import (
     focal_tversky_loss,
     ohem_distractor_bce_loss,
@@ -224,6 +224,8 @@ def calibrate_oof_thresholds(pix_probs, targets, tile_logits, *,
 def train_single_run(train_ds, train_indices, val_loader, device, args, *,
                      collect_oof_loader=None, log_prefix='full'):
     configure_training(args.seed)
+    amp_enabled, amp_dtype, use_scaler = resolve_amp_config(args.amp, torch.cuda.is_bf16_supported())
+    scaler = torch.amp.GradScaler('cuda', enabled=use_scaler)
     model = build_stage2_model(args.model, pretrained=True).to(device)
     enc_params = list(model.encoder.parameters())
     other_params = [p for n, p in model.named_parameters() if not n.startswith('encoder.')]
@@ -273,13 +275,15 @@ def train_single_run(train_ds, train_indices, val_loader, device, args, *,
             y = y.to(device, non_blocking=True)
             dist = dist.to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
-            with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=args.bf16):
+            with torch.amp.autocast('cuda', dtype=amp_dtype or torch.float16, enabled=amp_enabled):
                 loss, _ = compute_loss(model, x, y, dist, args)
             if not torch.isfinite(loss):
                 raise RuntimeError(f'Nonfinite training loss at epoch {epoch}')
-            loss.backward()
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
-            optimizer.step()
+            scaler.step(optimizer)
+            scaler.update()
             ema.update(model)
             loss_sum += float(loss.item())
             steps += 1
@@ -358,6 +362,7 @@ def parse_args():
     parser.add_argument('--rotation-augment', action='store_true', default=False)
     parser.add_argument('--no-photometric-augment', action='store_true', default=False)
     parser.add_argument('--oof-folds', type=int, default=5)
+    parser.add_argument('--amp', choices=['auto', 'bf16', 'fp16', 'off'], default='auto')
     parser.add_argument('--no-bf16', action='store_true', default=False)
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--smoke', action='store_true')
@@ -366,15 +371,21 @@ def parse_args():
 
 def main():
     args = parse_args()
-    args.bf16 = not args.no_bf16
+    if args.no_bf16:
+        args.amp = 'off'
     if args.output.exists():
         raise FileExistsError(args.output)
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA is required')
+    amp_enabled, amp_dtype, _ = resolve_amp_config(args.amp, torch.cuda.is_bf16_supported())
     args.output.mkdir(parents=True, exist_ok=False)
     LOGGER.setLevel(logging.INFO)
     LOGGER.addHandler(logging.StreamHandler(sys.stdout))
     LOGGER.addHandler(logging.FileHandler(args.output / 'train.log', encoding='utf-8'))
+    LOGGER.info(
+        'Device=%s amp=%s (enabled=%s, dtype=%s)',
+        torch.cuda.get_device_name(0), args.amp, amp_enabled, amp_dtype,
+    )
 
     root = ROOT / 'data/TACK_Tunnel_Data'
     split_root = ROOT / 'data/processed/TACK_Tunnel_B'

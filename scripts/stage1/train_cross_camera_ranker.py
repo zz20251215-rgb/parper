@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import random
 import sys
@@ -30,7 +31,7 @@ from scripts.legacy.train_dynamic_windows import persist
 from src.legacy.camera_evidence import CameraEvidenceRanker
 from src.stage1.camera_ranker import CrossCameraEvidenceRanker
 from src.legacy.dynamic_roi import MobileNetV3SmallGridRanker
-from src.core.experiment import ModelEMA, configure_training, save_checkpoint, write_json
+from src.core.experiment import ModelEMA, configure_training, resolve_amp_config, save_checkpoint, write_json
 from src.stage2.mobilenet_unet import MobileNetV3LargeRefineUNet
 from src.core.tile_geometry import ORDER
 
@@ -278,6 +279,8 @@ def train_one_run(fit_records, samples_by_group, args, device, *,
     ]
 
     model = build_ranker(args, device, pretrained=True)
+    amp_enabled, amp_dtype, use_scaler = resolve_amp_config(args.amp, torch.cuda.is_bf16_supported())
+    scaler = torch.amp.GradScaler('cuda', enabled=use_scaler)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-3)
     scheduler = torch.optim.lr_scheduler.LambdaLR(
         optimizer, _cosine_warmup_lambda(args.epochs, args.warmup_epochs, min_ratio=0.1)
@@ -325,7 +328,7 @@ def train_one_run(fit_records, samples_by_group, args, device, *,
                 )
                 batch_counts = torch.stack(aug_cnts).to(device).float()
                 batch_distractors = torch.stack(aug_dists).to(device).float()
-                with torch.autocast('cuda', dtype=torch.bfloat16):
+                with torch.amp.autocast('cuda', dtype=amp_dtype or torch.float16, enabled=amp_enabled):
                     if args.dual_head:
                         out = model.evidence_scores_and_probs(batch_images)
                         dense, rank_scores, prob_logits = out[:3]
@@ -353,10 +356,12 @@ def train_one_run(fit_records, samples_by_group, args, device, *,
                     rank_l2_weight=args.rank_l2_weight,
                 )
                 weight = float(b_size) / step_denom
-                (loss * weight).backward()
+                scaler.scale(loss * weight).backward()
                 step_loss += float(loss.detach()) * weight
+            scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
-            optimizer.step()
+            scaler.step(optimizer)
+            scaler.update()
             if ema is not None:
                 ema.update(model)
             losses.append(step_loss)
@@ -528,6 +533,7 @@ def main():
     parser.add_argument('--neg-frame-target', type=float, default=-1.0)
     parser.add_argument('--synthetic-neg-frames', type=int, default=0)
     parser.add_argument('--reverse-size-weight', action='store_true')
+    parser.add_argument('--amp', choices=['auto', 'bf16', 'fp16', 'off'], default='auto')
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error('--epochs must be positive')
@@ -535,12 +541,20 @@ def main():
         parser.error('--batch-frames must be positive')
     if args.grad_accum < 1:
         parser.error('--grad-accum must be positive')
+    if not torch.cuda.is_available():
+        raise RuntimeError('CUDA is required')
+    amp_enabled, amp_dtype, _ = resolve_amp_config(args.amp, torch.cuda.is_bf16_supported())
     args.output.mkdir(parents=True, exist_ok=False)
 
     configure_training(42)
     torch.backends.cudnn.benchmark = False
-    torch.set_num_threads(4)
+    torch.set_num_threads(min(4, os.cpu_count() or 4))
     device = torch.device('cuda')
+    print(
+        f"[Device] {torch.cuda.get_device_name(0)} | amp={args.amp} "
+        f"(enabled={amp_enabled}, dtype={amp_dtype})",
+        flush=True,
+    )
 
     records = json.loads(MANIFEST.read_text())['records']
     train = [r for r in records if r['split'] == 'train']

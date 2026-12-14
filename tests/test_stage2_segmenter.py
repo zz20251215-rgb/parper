@@ -7,6 +7,7 @@ from scripts.stage2.train_stage2 import calibrate_oof_thresholds, make_frame_fol
 from src.cascade.camera_cascade import segment_cameras
 from src.stage2.crack_segmenter import CrackHybridUNet, IlluminationDetailStem
 from src.core.dataset import CrackDataset
+from src.core.experiment import resolve_amp_config
 from src.core.losses import ohem_distractor_bce_loss, soft_cldice_loss, stage2_composite_loss
 from src.core.tile_geometry import ORDER
 
@@ -98,6 +99,17 @@ class Stage2SegmenterTests(unittest.TestCase):
         self.assertEqual(y.shape, (1, 512, 512))
         self.assertEqual(dist.shape, (2, 512, 512))
         self.assertIsInstance(key, str)
+
+    def test_resolve_amp_config_selects_cloud_gpu_precision(self):
+        self.assertEqual(resolve_amp_config('auto', True), (True, torch.bfloat16, False))
+        self.assertEqual(resolve_amp_config('auto', False), (True, torch.float16, True))
+        self.assertEqual(resolve_amp_config('bf16', True), (True, torch.bfloat16, False))
+        self.assertEqual(resolve_amp_config('fp16', False), (True, torch.float16, True))
+        self.assertEqual(resolve_amp_config('off', True), (False, None, False))
+        with self.assertRaises(RuntimeError):
+            resolve_amp_config('bf16', False)
+        with self.assertRaises(ValueError):
+            resolve_amp_config('invalid', True)
 
 
 if __name__ == '__main__':

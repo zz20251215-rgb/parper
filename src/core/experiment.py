@@ -32,6 +32,22 @@ class ModelEMA:
                 ema_val.copy_(model_val)
 
 
+def resolve_amp_config(mode, bf16_supported):
+    if mode == 'off':
+        return False, None, False
+    if mode == 'bf16':
+        if not bf16_supported:
+            raise RuntimeError('CUDA bfloat16 is not supported on this GPU; use --amp auto, fp16, or off')
+        return True, torch.bfloat16, False
+    if mode == 'fp16':
+        return True, torch.float16, True
+    if mode == 'auto':
+        if bf16_supported:
+            return True, torch.bfloat16, False
+        return True, torch.float16, True
+    raise ValueError(f'Unsupported AMP mode: {mode}')
+
+
 def configure_training(seed=42):
     random.seed(seed)
     np.random.seed(seed)
