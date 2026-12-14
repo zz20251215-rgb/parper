@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import random
 import torch
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, Subset, WeightedRandomSampler
@@ -25,16 +26,29 @@ from src.core.losses import (
     soft_cldice_loss,
     stage2_composite_loss,
 )
+from src.stage2.baselines import build_external_baseline
 from src.stage2.mobilenet_unet import MobileNetV3LargeRefineUNet
+from PIL import Image, ImageOps
 
 LOGGER = logging.getLogger('train_stage2')
 
 
-def build_stage2_model(model_name, pretrained=True):
+def build_stage2_model(model_name, pretrained=True, model_config=None):
+    config = dict(model_config or {})
     if model_name == 'crack_hybrid':
-        return CrackHybridUNet(pretrained=pretrained)
+        options = {
+            key: config[key] for key in ('detail_stem', 'global_attention', 'strip_decoder')
+            if key in config
+        }
+        return CrackHybridUNet(pretrained=pretrained, **options)
     if model_name == 'refine_unet':
         return MobileNetV3LargeRefineUNet(pretrained=pretrained)
+    if model_name == 'deepcrack':
+        return build_external_baseline('deepcrack', pretrained=pretrained)
+    if model_name == 'deeplabv3plus':
+        return build_external_baseline('deeplabv3plus', pretrained=pretrained)
+    if model_name == 'segformer_b0':
+        return build_external_baseline('segformer_b0', pretrained=pretrained)
     raise ValueError(f'Unsupported Stage-2 model: {model_name}')
 
 
@@ -81,20 +95,21 @@ def build_sampler(dataset, indices, *, neg_to_pos=1.5, distractor_tile_boost=2.5
 
 
 def compute_loss(model, x, y, distractor, args):
-    if hasattr(model, 'forward_with_aux'):
+    if hasattr(model, 'forward_with_aux') and hasattr(model, '_forward_trunk'):
+        use_hybrid_loss = args.loss_preset == 'crack_hybrid'
         outputs = model.forward_with_aux(x)
         return stage2_composite_loss(
             outputs, y, distractor=distractor,
-            distractor_boost=args.distractor_boost,
+            distractor_boost=args.distractor_boost if use_hybrid_loss else 0.0,
             ohem_k=args.ohem_k,
-            ohem_weight=args.ohem_weight,
+            ohem_weight=args.ohem_weight if use_hybrid_loss else 0.0,
             pos_bce_weight=args.pos_bce_weight,
             tversky_alpha=args.tversky_alpha,
             tversky_beta=args.tversky_beta,
             tversky_gamma=args.tversky_gamma,
             cldice_weight=args.cldice_weight,
             aux_weight=args.aux_weight,
-            distractor_aux_weight=args.distractor_aux_weight,
+            distractor_aux_weight=args.distractor_aux_weight if use_hybrid_loss else 0.0,
             tile_loss_weight=args.tile_loss_weight,
         )
     logits = model(x)
@@ -226,13 +241,11 @@ def train_single_run(train_ds, train_indices, val_loader, device, args, *,
     configure_training(args.seed)
     amp_enabled, amp_dtype, use_scaler = resolve_amp_config(args.amp, torch.cuda.is_bf16_supported())
     scaler = torch.amp.GradScaler('cuda', enabled=use_scaler)
-    model = build_stage2_model(args.model, pretrained=True).to(device)
-    enc_params = list(model.encoder.parameters())
-    other_params = [p for n, p in model.named_parameters() if not n.startswith('encoder.')]
-    optimizer = torch.optim.AdamW([
-        {'params': other_params, 'lr': args.lr, 'weight_decay': args.weight_decay},
-        {'params': enc_params, 'lr': args.encoder_lr, 'weight_decay': args.weight_decay},
-    ])
+    model_config = build_model_config(args)
+    model = build_stage2_model(args.model, pretrained=True, model_config=model_config).to(device)
+    if args.init_checkpoint is not None:
+        load_init_checkpoint(args.init_checkpoint, model)
+    optimizer = torch.optim.AdamW(build_parameter_groups(model, args))
     total_epochs = 2 if args.smoke else args.epochs
     warmup_epochs = min(args.warmup_epochs, total_epochs)
 
@@ -264,7 +277,8 @@ def train_single_run(train_ds, train_indices, val_loader, device, args, *,
     best_val_dice = -1.0
     best_val_state = None
     for epoch in range(1, total_epochs + 1):
-        model.set_encoder_trainable(epoch > min(args.encoder_freeze_epochs, total_epochs - 1))
+        if hasattr(model, 'set_encoder_trainable'):
+            model.set_encoder_trainable(epoch > min(args.encoder_freeze_epochs, total_epochs - 1))
         model.train()
         loss_sum = 0.0
         steps = 0
@@ -314,7 +328,7 @@ def train_single_run(train_ds, train_indices, val_loader, device, args, *,
                 if args.smoke and step >= 2:
                     break
                 x = x.to(device, non_blocking=True)
-                if hasattr(ema.ema, 'predict_probs'):
+                if hasattr(ema.ema, 'predict_probs') and hasattr(ema.ema, '_forward_trunk'):
                     pix_p, tile_l = None, None
                     logits, d4, ctx_32 = ema.ema._forward_trunk(x)
                     aux_c = ema.ema.aux_crack_head(d4)
@@ -334,9 +348,191 @@ def train_single_run(train_ds, train_indices, val_loader, device, args, *,
     return ema.ema, best_val_state, history, oof_preds
 
 
+
+class ManifestTileDataset(torch.utils.data.Dataset):
+    """Map selected frame groups from a full-frame manifest to 512x512 tiles."""
+
+    def __init__(self, root, manifest, splits, *, groups=None, augment=False,
+                 return_aux_masks=True, rotation_augment=True,
+                 photometric_augment=False, preload=False, tile_size=512):
+        super().__init__()
+        self.root = Path(root)
+        self.manifest = Path(manifest)
+        self.tile_size = int(tile_size)
+        self.augment = augment
+        self.return_aux_masks = return_aux_masks
+        self.rotation_augment = rotation_augment
+        self.photometric_augment = photometric_augment
+        data = json.loads(self.manifest.read_text(encoding='utf-8'))
+        allowed = set(splits)
+        selected = [record for record in data['records'] if record['split'] in allowed]
+        if groups is not None:
+            selected_groups = set(groups)
+            selected = [record for record in selected if record['group'] in selected_groups]
+        self.records = sorted(selected, key=lambda record: record['group'])
+        self._frames = {}
+        self._samples = []
+        self.groups = []
+        self.ids = []
+        self.positive = []
+        for record in self.records:
+            for tile in record['tile_order']:
+                tile_record = record['tiles'][tile]
+                self._samples.append((record, tile_record))
+                self.groups.append(record['group'])
+                self.ids.append(tile_record['key'])
+                self.positive.append(bool(tile_record['has_crack']))
+        self._cache = [self._read_sample(index) for index in range(len(self._samples))] if preload else None
+
+    def __len__(self):
+        return len(self._samples)
+
+    def _load_frame(self, record):
+        path = self.root / record['image']
+        if path not in self._frames:
+            with Image.open(path) as image:
+                self._frames[path] = image.convert('RGB').copy()
+        return self._frames[path]
+
+    def _read_sample(self, index):
+        record, tile_record = self._samples[index]
+        x0, y0 = tile_record['xy']
+        frame = self._load_frame(record)
+        image = frame.crop((x0, y0, x0 + self.tile_size, y0 + self.tile_size))
+        with Image.open(self.root / record['mask']) as mask:
+            mask = mask.copy().crop((x0, y0, x0 + self.tile_size, y0 + self.tile_size))
+        if self.augment and random.random() < 0.5:
+            image = ImageOps.mirror(image)
+            mask = ImageOps.mirror(mask)
+        if self.augment and self.rotation_augment:
+            rotation = random.choice([None, Image.Transpose.ROTATE_90, Image.Transpose.ROTATE_180, Image.Transpose.ROTATE_270])
+            if rotation is not None:
+                image = image.transpose(rotation)
+                mask = mask.transpose(rotation)
+        x = torch.from_numpy(np.array(image, copy=True)).permute(2, 0, 1).float() / 255
+        mask_arr = np.array(mask, copy=True)
+        y = torch.from_numpy((mask_arr == 40).astype(np.float32))[None]
+        if self.return_aux_masks:
+            water = (mask_arr == 160).astype(np.float32)
+            leach = (mask_arr == 200).astype(np.float32)
+            distractor = torch.from_numpy(np.stack([water, leach], axis=0))
+            return x, y, distractor, self.ids[index]
+        return x, y, self.ids[index]
+
+    def __getitem__(self, index):
+        if self._cache is not None:
+            return self._cache[index]
+        return self._read_sample(index)
+
+    def scan_distractors(self):
+        rows = []
+        for index in range(len(self.ids)):
+            _, _, distractor, _ = self._cache[index] if self._cache is not None else self._read_sample(index)
+            rows.append((int((distractor[0] > 0.5).sum()), int((distractor[1] > 0.5).sum())))
+        return rows
+
+
+class ConcatTileDataset(torch.utils.data.Dataset):
+    """Concatenate tile datasets while preserving frame groups and source indices."""
+
+    def __init__(self, datasets):
+        self.datasets = list(datasets)
+        self._starts = []
+        total = 0
+        for dataset in self.datasets:
+            self._starts.append(total)
+            total += len(dataset)
+        self._length = total
+        self.groups = [group for dataset in self.datasets for group in dataset.groups]
+        self.positive = [positive for dataset in self.datasets for positive in dataset.positive]
+        self.ids = [key for dataset in self.datasets for key in dataset.ids]
+
+    def __len__(self):
+        return self._length
+
+    def _locate(self, index):
+        if index < 0:
+            index += self._length
+        if not 0 <= index < self._length:
+            raise IndexError(index)
+        for start, dataset in zip(reversed(self._starts), reversed(self.datasets), strict=True):
+            if index >= start:
+                return dataset, index - start
+        raise RuntimeError('Dataset index mapping is invalid')
+
+    def __getitem__(self, index):
+        dataset, local_index = self._locate(index)
+        return dataset[local_index]
+
+    def scan_distractors(self):
+        return [row for dataset in self.datasets for row in dataset.scan_distractors()]
+
+
+def select_fewshot_frames(records, fewshot_k, *, seed=42, heldout_count=23):
+    tunnel_c = [record for record in records if record['split'] == 'tunnel_c']
+    if len(tunnel_c) <= heldout_count:
+        raise ValueError('Tunnel-C manifest has too few frames')
+    heldout = [record['group'] for record in tunnel_c[-heldout_count:]]
+    candidates = [record['group'] for record in tunnel_c[:-heldout_count]]
+    order = list(candidates)
+    random.Random(seed).shuffle(order)
+    if not 0 <= fewshot_k <= len(order):
+        raise ValueError(f'--fewshot-k must be in [0, {len(order)}]')
+    return {'train': order[:fewshot_k], 'heldout': heldout, 'order': order}
+
+
+def build_split_record(records, *, seed, fewshot_k=None, heldout_count=23, extra_splits=()):
+    result = {'seed': seed, 'extra_splits': list(extra_splits), 'fewshot_k': fewshot_k}
+    if fewshot_k is not None:
+        selection = select_fewshot_frames(records, fewshot_k, seed=seed, heldout_count=heldout_count)
+        result.update({
+            'train_frames': selection['train'],
+            'heldout_test_frames': selection['heldout'],
+            'candidate_frames': selection['order'],
+        })
+    return result
+
+
+def build_model_config(args):
+    return {
+        'model_name': args.model,
+        'detail_stem': not args.no_detail_stem,
+        'global_attention': not args.no_global_attention,
+        'strip_decoder': not args.no_strip_decoder,
+        'loss_preset': args.loss_preset,
+        'fewshot_k': args.fewshot_k,
+        'extra_source': str(args.extra_source) if args.extra_source else None,
+        'extra_manifest': str(args.extra_manifest) if args.extra_manifest else None,
+        'extra_splits': list(args.extra_splits),
+        'init_checkpoint': str(args.init_checkpoint) if args.init_checkpoint else None,
+    }
+
+
+def build_parameter_groups(model, args):
+    if hasattr(model, 'parameter_groups'):
+        groups = model.parameter_groups()
+    else:
+        enc_params = list(model.encoder.parameters())
+        enc_ids = {id(parameter) for parameter in enc_params}
+        groups = {
+            'encoder': enc_params,
+            'decoder': [parameter for parameter in model.parameters() if id(parameter) not in enc_ids],
+        }
+    return [
+        {'params': groups['decoder'], 'lr': args.lr, 'weight_decay': args.weight_decay},
+        {'params': groups['encoder'], 'lr': args.encoder_lr, 'weight_decay': args.weight_decay},
+    ]
+
+
+def load_init_checkpoint(path, model):
+    checkpoint = torch.load(path, map_location='cpu', weights_only=False)
+    state = checkpoint.get('model', checkpoint)
+    model.load_state_dict(state, strict=True)
+    return checkpoint
+
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', choices=['crack_hybrid', 'refine_unet'], default='crack_hybrid')
+    parser.add_argument('--model', choices=['crack_hybrid', 'refine_unet', 'deepcrack', 'deeplabv3plus', 'segformer_b0'], default='crack_hybrid')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--epochs', type=int, default=70)
     parser.add_argument('--warmup-epochs', type=int, default=3)
@@ -366,6 +562,15 @@ def parse_args():
     parser.add_argument('--no-bf16', action='store_true', default=False)
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--smoke', action='store_true')
+    parser.add_argument('--no-detail-stem', action='store_true')
+    parser.add_argument('--no-global-attention', action='store_true')
+    parser.add_argument('--no-strip-decoder', action='store_true')
+    parser.add_argument('--loss-preset', choices=['crack_hybrid', 'standard'], default='crack_hybrid')
+    parser.add_argument('--extra-source', type=Path)
+    parser.add_argument('--extra-manifest', type=Path)
+    parser.add_argument('--extra-splits', nargs='+', default=[])
+    parser.add_argument('--fewshot-k', type=int, default=None)
+    parser.add_argument('--init-checkpoint', type=Path)
     return parser.parse_args()
 
 
@@ -373,6 +578,11 @@ def main():
     args = parse_args()
     if args.no_bf16:
         args.amp = 'off'
+    if args.loss_preset == 'standard':
+        args.distractor_boost = 0.0
+        args.distractor_tile_boost = 1.0
+        args.distractor_aux_weight = 0.0
+        args.ohem_weight = 0.0
     if args.output.exists():
         raise FileExistsError(args.output)
     if not torch.cuda.is_available():
@@ -411,8 +621,55 @@ def main():
         root, split_root, 'test', augment=False,
         return_aux_masks=True, preload=True,
     )
+    fewshot_test_ds = None
+    if args.extra_source is not None:
+        if not args.extra_manifest or not args.extra_splits:
+            raise ValueError('--extra-source requires --extra-manifest and --extra-splits')
+        manifest_records = json.loads(args.extra_manifest.read_text(encoding='utf-8'))['records']
+        if args.fewshot_k is not None:
+            if args.extra_splits != ['tunnel_c']:
+                raise ValueError('--fewshot-k requires --extra-splits tunnel_c')
+            selection = select_fewshot_frames(manifest_records, args.fewshot_k, seed=args.seed)
+            train_groups = set(selection['train'])
+            heldout_groups = set(selection['heldout'])
+            split_record = build_split_record(
+                manifest_records, seed=args.seed, fewshot_k=args.fewshot_k,
+                extra_splits=args.extra_splits,
+            )
+            write_json(args.output / 'split_record.json', split_record)
+            extra_train = ManifestTileDataset(
+                args.extra_source, args.extra_manifest, args.extra_splits,
+                groups=train_groups, augment=True, return_aux_masks=True,
+                rotation_augment=args.rotation_augment,
+                photometric_augment=not args.no_photometric_augment, preload=True,
+            )
+            extra_eval = ManifestTileDataset(
+                args.extra_source, args.extra_manifest, args.extra_splits,
+                groups=train_groups, augment=False, return_aux_masks=True, preload=True,
+            )
+            fewshot_test_ds = ManifestTileDataset(
+                args.extra_source, args.extra_manifest, args.extra_splits,
+                groups=heldout_groups, augment=False, return_aux_masks=True, preload=True,
+            )
+        else:
+            extra_train = ManifestTileDataset(
+                args.extra_source, args.extra_manifest, args.extra_splits,
+                augment=True, return_aux_masks=True,
+                rotation_augment=args.rotation_augment,
+                photometric_augment=not args.no_photometric_augment, preload=True,
+            )
+            extra_eval = ManifestTileDataset(
+                args.extra_source, args.extra_manifest, args.extra_splits,
+                augment=False, return_aux_masks=True, preload=True,
+            )
+        train_aug_ds = ConcatTileDataset([train_aug_ds, extra_train])
+        train_eval_ds = ConcatTileDataset([train_eval_ds, extra_eval])
+    if args.fewshot_k is not None and fewshot_test_ds is None:
+        raise ValueError('--fewshot-k requires --extra-source and --extra-manifest')
     val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True)
     test_loader = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True)
+    fewshot_test_loader = (DataLoader(fewshot_test_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True)
+                           if fewshot_test_ds is not None else None)
 
     calibration = None
     if args.oof_folds > 1:
@@ -457,6 +714,7 @@ def main():
         'model': ema_model.state_dict(),
         'model_name': args.model,
         'architecture': args.model,
+        'model_config': model_config,
         'oof_operating_point': best_op,
         'platt': platt,
         'args': {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
@@ -466,6 +724,7 @@ def main():
             'model': best_val_state,
             'model_name': args.model,
             'architecture': args.model,
+            'model_config': model_config,
             'oof_operating_point': best_op,
             'platt': platt,
         })
@@ -482,6 +741,7 @@ def main():
     )
     report = {
         'model': args.model,
+        'model_config': model_config,
         'params': sum(p.numel() for p in ema_model.parameters()),
         'oof_operating_point': best_op,
         'platt': platt,
@@ -489,6 +749,10 @@ def main():
         'val_oof_calibrated': val_oof,
         'test_plain_05': test_plain,
         'test_oof_calibrated': test_oof,
+        'fewshot_test_plain_05': (
+            evaluate_split(ema_model, fewshot_test_loader, device, pixel_threshold=0.5, tile_threshold=0.0)
+            if fewshot_test_loader is not None else None
+        ),
         'history': history,
     }
     write_json(args.output / 'metrics.json', report)

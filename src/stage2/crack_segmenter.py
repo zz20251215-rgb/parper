@@ -32,6 +32,24 @@ class SCSEBlock(nn.Module):
         return x * self.channel_gate(x) + x * self.spatial_gate(x)
 
 
+class StandardDecoderBlock(nn.Module):
+    """Symmetric 3x3 decoder block for the strip-context ablation."""
+
+    def __init__(self, in_channels, out_channels):
+        super().__init__()
+        self.block = nn.Sequential(
+            nn.Conv2d(in_channels, out_channels, 3, padding=1, bias=False),
+            nn.BatchNorm2d(out_channels),
+            nn.GELU(),
+            nn.Conv2d(out_channels, out_channels, 3, padding=1, bias=False),
+            nn.BatchNorm2d(out_channels),
+            nn.GELU(),
+        )
+
+    def forward(self, x):
+        return self.block(x)
+
+
 class StripSCSEBlock(nn.Module):
     """Crack-aware decoder block combining 3x3 fusion, anisotropic 1x5/5x1 strips, and scSE."""
 
@@ -103,6 +121,27 @@ class IlluminationDetailStem(nn.Module):
         return feat_1x, feat_2x
 
 
+class RGBDetailStem(nn.Module):
+    """RGB-only replacement for the illumination prior stem in the detail-stem ablation."""
+
+    def __init__(self, out_1x=16, out_2x=24):
+        super().__init__()
+        self.stem_1x = nn.Sequential(
+            nn.Conv2d(3, out_1x, 3, padding=1, bias=False),
+            nn.BatchNorm2d(out_1x),
+            nn.GELU(),
+        )
+        self.stem_2x = nn.Sequential(
+            nn.Conv2d(out_1x, out_2x, 3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(out_2x),
+            nn.GELU(),
+        )
+
+    def forward(self, images):
+        feat_1x = self.stem_1x(images)
+        return feat_1x, self.stem_2x(feat_1x)
+
+
 class FastRefineBlock(nn.Module):
     """Hardware-friendly 1x1 projection + 3x3 fusion for high-resolution 1/2 and 1/1 stages."""
 
@@ -171,8 +210,18 @@ class GlobalSelfAttention2D(nn.Module):
 class CrackHybridUNet(nn.Module):
     """Hybrid 512x512 crack segmenter with 1/1 detail stem, 1/32 global attention, and strip context."""
 
-    def __init__(self, pretrained=True, encoder_weights=None):
+    def __init__(self, pretrained=True, encoder_weights=None, *, detail_stem=True,
+                 global_attention=True, strip_decoder=True):
         super().__init__()
+        self.detail_stem_enabled = bool(detail_stem)
+        self.global_attention_enabled = bool(global_attention)
+        self.strip_decoder_enabled = bool(strip_decoder)
+        self.model_config = {
+            'model_name': 'crack_hybrid',
+            'detail_stem': self.detail_stem_enabled,
+            'global_attention': self.global_attention_enabled,
+            'strip_decoder': self.strip_decoder_enabled,
+        }
         weights = (
             encoder_weights
             if encoder_weights is not None
@@ -186,17 +235,21 @@ class CrackHybridUNet(nn.Module):
             backbone.features[5:8],   # 1/16: 80ch
             backbone.features[8:14],  # 1/32: 160ch
         ])
-        self.detail_stem = IlluminationDetailStem(out_1x=16, out_2x=24)
+        self.detail_stem = (IlluminationDetailStem(out_1x=16, out_2x=24) if detail_stem
+                            else RGBDetailStem(out_1x=16, out_2x=24))
 
         self.proj_32 = nn.Sequential(
             nn.Conv2d(160, 128, 1, bias=False),
             nn.BatchNorm2d(128),
             nn.GELU(),
         )
-        self.global_attn = nn.Sequential(
-            GlobalSelfAttention2D(dim=128, num_heads=4, ffn_ratio=2),
-            GlobalSelfAttention2D(dim=128, num_heads=4, ffn_ratio=2),
-            LiteDilatedContext(128, strip_context=True),
+        self.global_attn = (
+            nn.Sequential(
+                GlobalSelfAttention2D(dim=128, num_heads=4, ffn_ratio=2),
+                GlobalSelfAttention2D(dim=128, num_heads=4, ffn_ratio=2),
+                LiteDilatedContext(128, strip_context=True),
+            )
+            if global_attention else nn.Identity()
         )
 
         self.proj_16 = nn.Sequential(
@@ -206,9 +259,10 @@ class CrackHybridUNet(nn.Module):
             LiteDilatedContext(96, strip_context=True),
         )
 
-        self.dec_16 = StripSCSEBlock(128 + 96, 96)
-        self.dec_8 = StripSCSEBlock(96 + 40, 64)
-        self.dec_4 = StripSCSEBlock(64 + 24, 48)
+        decoder_block = StripSCSEBlock if strip_decoder else StandardDecoderBlock
+        self.dec_16 = decoder_block(128 + 96, 96)
+        self.dec_8 = decoder_block(96 + 40, 64)
+        self.dec_4 = decoder_block(64 + 24, 48)
         self.dec_2 = FastRefineBlock(48 + 16 + 24, 24)
         self.dec_1 = FastRefineBlock(24 + 16, 16)
         self.head = nn.Conv2d(16, 1, 1)
@@ -271,7 +325,9 @@ class CrackHybridUNet(nn.Module):
             features.append(x)
         f2, f4, f8, f16, f32 = features
 
-        ctx_32 = self.global_attn(self.proj_32(f32))
+        ctx_32 = self.proj_32(f32)
+        if self.global_attention_enabled:
+            ctx_32 = self.global_attn(ctx_32)
         ctx_16 = self.proj_16(f16)
 
         d16 = self.dec_16(torch.cat([

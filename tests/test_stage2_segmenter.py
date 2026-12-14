@@ -1,10 +1,14 @@
+import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import torch
 
-from scripts.stage2.train_stage2 import calibrate_oof_thresholds, make_frame_folds
+from scripts.stage2.train_stage2 import build_split_record, calibrate_oof_thresholds, make_frame_folds, select_fewshot_frames
 from src.cascade.camera_cascade import segment_cameras
+from src.stage2.baselines import DeepCrackNet, require_segmentation_models_pytorch
 from src.stage2.crack_segmenter import CrackHybridUNet, IlluminationDetailStem
 from src.core.dataset import CrackDataset
 from src.core.experiment import resolve_amp_config
@@ -110,6 +114,79 @@ class Stage2SegmenterTests(unittest.TestCase):
             resolve_amp_config('bf16', False)
         with self.assertRaises(ValueError):
             resolve_amp_config('invalid', True)
+
+    def test_crack_hybrid_ablation_switches_forward_and_backward(self):
+        cases = (
+            {'detail_stem': False},
+            {'global_attention': False},
+            {'strip_decoder': False},
+        )
+        for options in cases:
+            with self.subTest(**options):
+                model = CrackHybridUNet(pretrained=False, **options).train()
+                x = torch.rand(1, 3, 64, 64)
+                target = torch.zeros(1, 1, 64, 64)
+                target[0, 0, 16:48, 32] = 1.0
+                distractor = torch.zeros(1, 2, 64, 64)
+                loss, _ = stage2_composite_loss(model.forward_with_aux(x), target, distractor=distractor)
+                self.assertEqual(model(x).shape, (1, 1, 64, 64))
+                loss.backward()
+                self.assertTrue(all(p.grad is not None for p in model.parameters()))
+                for key, value in options.items():
+                    self.assertEqual(model.model_config[key], value)
+        expected = {'detail_stem': True, 'global_attention': True, 'strip_decoder': True}
+        for key, value in expected.items():
+            self.assertEqual(CrackHybridUNet(pretrained=False).model_config[key], value)
+
+    def test_deepcrack_forward_backward_and_parameter_groups(self):
+        model = DeepCrackNet().train()
+        x = torch.rand(2, 3, 512, 512)
+        sides, fused = model.forward_features(x)
+        self.assertEqual(fused.shape, (2, 1, 512, 512))
+        self.assertEqual(len(sides), 5)
+        self.assertTrue(all(side.shape == (2, 1, 512, 512) for side in sides))
+        fused.square().mean().backward()
+        self.assertTrue(all(p.grad is not None for p in model.parameters()))
+        groups = model.parameter_groups()
+        self.assertGreater(len(groups['encoder']), 0)
+        self.assertGreater(len(groups['decoder']), 0)
+        self.assertEqual(model.predict_masks(x[:1]).shape, (1, 512, 512))
+        params = sum(p.numel() for p in model.parameters())
+        self.assertGreater(params, 500_000)
+        self.assertLess(params, 1_500_000)
+
+    def test_smp_dependency_error_is_actionable(self):
+        with mock.patch('src.stage2.baselines.importlib.import_module', side_effect=ModuleNotFoundError('missing smp')):
+            with self.assertRaisesRegex(ModuleNotFoundError, 'pip install -r requirements-cloud.txt'):
+                require_segmentation_models_pytorch()
+
+    def test_fewshot_nested_split_and_fixed_tunnel_c_holdout(self):
+        path = Path(r'D:\Desktop\Tunnel\writeparper\data\external\TACK_Tunnel_AC\manifest.json')
+        records = json.loads(path.read_text(encoding='utf-8'))['records']
+        sets = {}
+        heldouts = {}
+        for k in (5, 10, 20):
+            selection = select_fewshot_frames(records, k, seed=42, heldout_count=23)
+            self.assertEqual(len(selection['train']), k)
+            self.assertEqual(len(selection['heldout']), 23)
+            self.assertFalse(set(selection['train']) & set(selection['heldout']))
+            sets[k] = set(selection['train'])
+            heldouts[k] = selection['heldout']
+        self.assertTrue(sets[5] < sets[10] < sets[20])
+        self.assertEqual(heldouts[5], heldouts[20])
+        tunnel_c = [record['group'] for record in records if record['split'] == 'tunnel_c']
+        self.assertEqual(heldouts[20], tunnel_c[-23:])
+
+    def test_split_record_contains_train_and_heldout_lists(self):
+        path = Path(r'D:\Desktop\Tunnel\writeparper\data\external\TACK_Tunnel_AC\manifest.json')
+        records = json.loads(path.read_text(encoding='utf-8'))['records']
+        record = build_split_record(records, seed=42, fewshot_k=5, extra_splits=['tunnel_c'])
+        self.assertEqual(len(record['train_frames']), 5)
+        self.assertEqual(len(record['heldout_test_frames']), 23)
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'split_record.json'
+            output.write_text(json.dumps(record), encoding='utf-8')
+            self.assertEqual(json.loads(output.read_text(encoding='utf-8'))['fewshot_k'], 5)
 
 
 if __name__ == '__main__':
