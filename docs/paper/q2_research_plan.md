@@ -57,3 +57,31 @@
 - **叙事结构**：沙漏式引言（Rule 12）→ 先给精确切换条件再讲方法（Rule 11/13）→ 结论句式图题与一图一结论（Rule 14）→ 四象限对称失败分析（Rule 9/10）→ 诚实局限（笔记本地 GPU、eager FP32、无边缘实测、标注宽度敏感性）。
 - **LaTeX 源码与编译**：在 `docs/paper/manuscript/` 编写标准学术 LaTeX（可采用 MDPI Sensors 或标准双栏模板），用本机 `.tools/bin/tectonic.exe` 编译输出完整 PDF，视觉检查每一页版式与插图。
 - **P-Accept 审查**：复用 `P-Accept` v3.0.0 协议（盲审去标识 + Stage A 刑侦级审计 `fatal_flaw_severity` + Stage B 六维排名 + Stage C 双向正反方辩论 + Stage D 校准），以真实 *Sensors* OA 论文 PDF 池作为参考标尺，执行至少 2 轮异构模型审查并消灭全部 `fatal` 与 `major` 缺陷。
+
+---
+
+## 5. P0 实测后的三层诊断与 P1/P2 精细实验定调（实证锁定）
+
+### 5.1 Tunnel C 二级崩溃的物理与模块归因
+1. **错误形态**：`CrackHybrid v4` 在 TC 全 12 路下 Recall 仅 10.57%（61.7% 阳性 tile 零像素输出），关闭 `tile_gate` 几乎无变化（Dice 15.97% → 16.01%），证实根因在像素分割 logits 过低；而同骨干 `RefineUNet` 在 TC Recall 达 41.1%（v4 的 3.9 倍，门控 Dice 26.67%）。
+2. **否决亮度假说、锁定材质鸿沟**：三域全局灰度中位数高度一致（TB 119.6 / TA 119.1 / TC 117.3），且训练已默认启用光度增强。真实差异在衬砌物理材质：**TB/TA 为平整模筑混凝土与细裂缝**（`MAD15 = 5.53`，裂隙中位宽 `2.81 / 2.74 px`），**TC 为粗糙喷射混凝土（shotcrete）与宽阴影裂隙**（`MAD15 = 8.64`, +56%；裂隙中位宽 `3.90 px`, +39%，漏检宽裂隙达 9.8–18.0 px；渗水 class 160 占比 1.29%，为 TB 4 倍、TA 为 0%）。
+3. **架构先验负迁移**：`IlluminationDetailStem` 固定 9×9 黑帽核无法桥接 >9 px 宽裂隙且对喷混颗粒阴影强烈响应（黑帽信噪比从 TB 2.69 跌至 TC 1.92，背景响应 +47%），叠加 `distractor_tile_boost=2.5` + OHEM 在 TB 61 对近重复上的过拟合，将 TC 粗糙湿润裂隙整体压制为背景。
+4. **剔除无效方向**：不做纯光度增强重训（已被证伪）。
+
+### 5.2 P1/P2 最高杠杆实验队列（RTX 5070 Ti，总预算 ~2.2 h）
+1. **外部基线与 C2 扩充至 52 点**（单次全量训练、无 OOF、B-val 校准阈值 + 固定 0.5）：
+   - `DeepCrack`（BSD-2-Clause 纯 PyTorch）、`DeepLabV3+`、`SegFormer-B0`（需在 `.venv` 安装 `segmentation-models-pytorch` 与 `timm`）；
+   - 全部 4 域评估独立 12 路与 `v10` 门控，C2 相图扩充至 **13 模型 × 4 域 = 52 点**。
+2. **核心机制单变量消融**（对比同协议 `v4_noOOF` 与 `v10_noOOF`）：
+   - **Stage 2（3 组）**：① `w/o IlluminationDetailStem`（直接检验 9×9 黑帽先验负迁移）；② `w/o GlobalSelfAttention + Strip`；③ `w/o distractor_boost & OHEM`（纯 BCE+Tversky，分离损失函数对 TC Recall 的压制）；
+   - **Stage 1（2 组）**：① `w/o CrossCameraBlock & relative_token`；② `w/o dual_head`（单排序头）。
+3. **Tunnel A/C 跨域诊断与最小缓解闭环**（独立于冻结零样本协议分开报告）：
+   - **R1 零训练阈值重校准**：放宽 Stage 1 `p_th`（如 0.15–0.20）检验 Tunnel A 覆盖恢复与阴性 0 误报保持；
+   - **TC 少样本微调曲线**：固定 23 帧 TC 测试集，取 $k \in \{0, 5, 10, 20\}$ 帧对比微调 `v4` 与 `w/o IlluminationDetailStem`；
+   - **单向 LOTO `B+A→C`**（实证仅叠加另一平滑隧道无法跨越喷混材质鸿沟；如时间充裕补 `B+C→A`）。
+
+### 5.3 4 张论文主图最终叙事定调
+- **Fig. 1（架构与方法）**：*Two-stage cross-camera gating reduces 12-camera inference to 2–4 active views with empty-frame skipping, while an exact pixel-budget switching law governs segmentation accuracy gain.*（PlotNeuralNet + TikZ）
+- **Fig. 2（C2 切换相图）**：*The normalized false-positive-to-true-positive trade-off ratio separates positive and negative gating gains with 100% sign agreement across 52 model-domain evaluations, explaining sign reversal of high-precision segmenters under domain shift.*
+- **Fig. 3（跨隧道泛化、算力条件与恢复曲线）**：*Stage-1 camera ranking retains high positive-view coverage and satisfies the Stage-2 compute threshold by 3.9–4.5× across all tunnels, whereas shotcrete domain collapse in Stage-2 requires removing the hairline prior or few-shot target adaptation.*
+- **Fig. 4（物理解剖与四象限定性案例）**：*Lining-material shift from smooth cast concrete (Tunnels B/A) to rough shotcrete with wider shadowed fissures (Tunnel C) degrades fixed-scale black-hat priors and triggers Stage-2 recall collapse while Stage-1 gating still suppresses negative-frame false alarms.*

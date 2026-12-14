@@ -51,3 +51,12 @@ Compare `v10_gate + v4` against `full_12_cam + v4 (with v4 calibrated tile_head 
 3. **Branch C (Stage 2 Self-Gating Superior)**: If `full_tile_gate` significantly outperforms `v10_gate` (95% CI strictly below `0`), position Stage 1 strictly as an optional compute-saving pre-filter bounded by the C2 switching threshold, and center the manuscript on **C2 + C3**.
 
 No post-hoc modification of these rules is permitted after P0-3 results are observed.
+
+---
+
+## Addendum (Transparent Pre-Evaluation Checkpoint Typo Disclosure)
+
+- **Observed Issue During Independent Audit**: Section 1 originally listed `best.pt` for both `cross_camera_ranker_v10_oof` and `stage2_crack_hybrid_v4_oof`. Inspection of the training code and artifacts (`scripts/stage1/train_cross_camera_ranker.py`, `oof_calibration.json`, and `camera_cascade_v10_p030_stage2_v4_oof_20261208.json`) shows that:
+  1. `stage2_crack_hybrid_v4_oof` has no `best.pt` file; its official frozen checkpoint is `last_ema.pt`.
+  2. `cross_camera_ranker_v10_oof/best.pt` is an unconverged early checkpoint from `epoch = 9`, whereas the 5-fold OOF Platt calibration (`scale=0.20236529`, `bias=-0.20949344`, OOF ECE `0.0137`) and all official Tunnel B reports were produced exclusively with `last_ema.pt` (`epoch = 65`).
+- **Resolution**: For full transparency, the initial literal-text `best.pt` run is preserved as `outputs/reports/paper_p0/p0_3_external_zeroshot_bestpt_audit.json`. All formal P0-3, P0-4, and P0-5 evaluations use the matched frozen `last_ema.pt` weights for both Stage 1 (`v10_oof`) and Stage 2 (`v4_oof`), keeping all operating thresholds (`p >= 0.30, gap = 5.0, gap_mode = first, max_cameras = 6`; pixel `0.40`, tile `0.10`) and switching rules strictly unchanged.
