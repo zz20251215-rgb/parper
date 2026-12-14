@@ -4,6 +4,7 @@ import argparse
 import json
 import logging
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -95,6 +96,14 @@ def build_sampler(dataset, indices, *, neg_to_pos=1.5, distractor_tile_boost=2.5
 
 
 def compute_loss(model, x, y, distractor, args):
+    if args.loss_preset == 'standard':
+        logits = model(x)
+        bce = F.binary_cross_entropy_with_logits(logits.float(), y.float())
+        tv = focal_tversky_loss(
+            logits, y, alpha=args.tversky_alpha, beta=args.tversky_beta,
+            gamma=1.0,
+        )
+        return bce + tv, {'bce': float(bce.item()), 'tversky': float(tv.item())}
     if hasattr(model, 'forward_with_aux') and hasattr(model, '_forward_trunk'):
         use_hybrid_loss = args.loss_preset == 'crack_hybrid'
         outputs = model.forward_with_aux(x)
@@ -350,7 +359,7 @@ def train_single_run(train_ds, train_indices, val_loader, device, args, *,
 
 
 class ManifestTileDataset(torch.utils.data.Dataset):
-    """Map selected frame groups from a full-frame manifest to 512x512 tiles."""
+    """Load camera tiles selected by manifest frame groups."""
 
     def __init__(self, root, manifest, splits, *, groups=None, augment=False,
                  return_aux_masks=True, rotation_augment=True,
@@ -370,7 +379,6 @@ class ManifestTileDataset(torch.utils.data.Dataset):
             selected_groups = set(groups)
             selected = [record for record in selected if record['group'] in selected_groups]
         self.records = sorted(selected, key=lambda record: record['group'])
-        self._frames = {}
         self._samples = []
         self.groups = []
         self.ids = []
@@ -387,20 +395,19 @@ class ManifestTileDataset(torch.utils.data.Dataset):
     def __len__(self):
         return len(self._samples)
 
-    def _load_frame(self, record):
-        path = self.root / record['image']
-        if path not in self._frames:
-            with Image.open(path) as image:
-                self._frames[path] = image.convert('RGB').copy()
-        return self._frames[path]
-
     def _read_sample(self, index):
-        record, tile_record = self._samples[index]
-        x0, y0 = tile_record['xy']
-        frame = self._load_frame(record)
-        image = frame.crop((x0, y0, x0 + self.tile_size, y0 + self.tile_size))
-        with Image.open(self.root / record['mask']) as mask:
-            mask = mask.copy().crop((x0, y0, x0 + self.tile_size, y0 + self.tile_size))
+        _, tile_record = self._samples[index]
+        key = tile_record['key']
+        group, camera = key.rsplit('_', 1)
+        with Image.open(self.root / '3_img' / f'{key}.png') as source:
+            image = source.convert('RGB')
+        with Image.open(self.root / '3_mask' / f'{group}_fuse_{camera}_1band.png') as source:
+            mask = source.copy()
+        if image.size != (self.tile_size, self.tile_size) or mask.size != image.size:
+            raise ValueError(f'Unexpected tile size for {key}: {image.size}, {mask.size}')
+        raw = np.asarray(mask)
+        if raw.ndim != 2 or not np.isin(raw, (0, 40, 160, 200)).all():
+            raise ValueError(f'Unexpected mask labels for {key}: mode={mask.mode}')
         if self.augment and random.random() < 0.5:
             image = ImageOps.mirror(image)
             mask = ImageOps.mirror(mask)
@@ -530,7 +537,7 @@ def load_init_checkpoint(path, model):
     model.load_state_dict(state, strict=True)
     return checkpoint
 
-def parse_args():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', choices=['crack_hybrid', 'refine_unet', 'deepcrack', 'deeplabv3plus', 'segformer_b0'], default='crack_hybrid')
     parser.add_argument('--output', type=Path, required=True)
@@ -571,18 +578,22 @@ def parse_args():
     parser.add_argument('--extra-splits', nargs='+', default=[])
     parser.add_argument('--fewshot-k', type=int, default=None)
     parser.add_argument('--init-checkpoint', type=Path)
-    return parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.loss_preset == 'standard':
+        for name in ('cldice_weight', 'aux_weight', 'tile_loss_weight',
+                     'distractor_aux_weight', 'ohem_weight'):
+            setattr(args, name, 0.0)
+        args.distractor_boost = 1.0
+        args.distractor_tile_boost = 1.0
+        args.tversky_gamma = 1.0
+    return args
 
 
 def main():
     args = parse_args()
     if args.no_bf16:
         args.amp = 'off'
-    if args.loss_preset == 'standard':
-        args.distractor_boost = 0.0
-        args.distractor_tile_boost = 1.0
-        args.distractor_aux_weight = 0.0
-        args.ohem_weight = 0.0
+    model_config = build_model_config(args)
     if args.output.exists():
         raise FileExistsError(args.output)
     if not torch.cuda.is_available():
@@ -597,8 +608,9 @@ def main():
         torch.cuda.get_device_name(0), args.amp, amp_enabled, amp_dtype,
     )
 
-    root = ROOT / 'data/TACK_Tunnel_Data'
-    split_root = ROOT / 'data/processed/TACK_Tunnel_B'
+    data_root = Path(os.environ.get('TACK_DATA_ROOT', ROOT))
+    root = data_root / 'data/TACK_Tunnel_Data'
+    split_root = data_root / 'data/processed/TACK_Tunnel_B'
     device = torch.device('cuda')
 
     train_aug_ds = CrackDataset(

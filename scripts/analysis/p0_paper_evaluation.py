@@ -4,6 +4,7 @@ import argparse
 import gc
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -12,7 +13,7 @@ import numpy as np
 from PIL import Image
 import torch
 
-ROOT = Path(r'C:\Users\zz\.paseo\worktrees\0ov2msru\feat-q2-paper-experiments')
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.cascade.benchmark_camera_cascade import (
     EXTERNAL_MANIFEST, EXTERNAL_SOURCE, GRID_CHECKPOINT, MANIFEST, SOURCE, V10_CHECKPOINT,
@@ -24,7 +25,9 @@ from src.core.experiment import configure_training, write_json
 from src.core.tile_geometry import ORDER
 from src.cascade.camera_cascade import segment_cameras
 
-SHARED_RUNS = Path(r'D:\Desktop\Tunnel\writeparper\outputs\runs')
+DATA_ROOT = Path(os.environ.get('TACK_DATA_ROOT', ROOT)).resolve()
+SHARED_RUNS = DATA_ROOT / 'outputs/runs'
+REGRESSION_REFERENCE = DATA_ROOT / 'outputs/reports/cascade/camera_cascade_v10_p030_stage2_v4_oof_20261208.json'
 REGRESSION_V10_CHECKPOINT = SHARED_RUNS / 'stage1/cross_camera_ranker_v10_oof/last_ema.pt'
 REGRESSION_V4_CHECKPOINT = SHARED_RUNS / 'stage2/stage2_crack_hybrid_v4_oof/last_ema.pt'
 STAGE2 = SHARED_RUNS / 'stage2'
@@ -185,9 +188,9 @@ def _normalize_old_frames(frames):
 def regression_check(device):
     ranker, _ = load_ranker(REGRESSION_V10_CHECKPOINT, device)
     segmenter, _, _ = load_segmenter_checkpoint(REGRESSION_V4_CHECKPOINT, device)
-    old = json.loads(Path(r'D:\Desktop\Tunnel\writeparper\outputs\reports\cascade\camera_cascade_v10_p030_stage2_v4_oof_20261208.json').read_text(encoding='utf-8'))
+    old = json.loads(REGRESSION_REFERENCE.read_text(encoding='utf-8'))
     records = load_manifest(MANIFEST)
-    report = {'reference': r'D:\Desktop\Tunnel\writeparper\outputs\reports\cascade\camera_cascade_v10_p030_stage2_v4_oof_20261208.json',
+    report = {'reference': str(REGRESSION_REFERENCE),
               'checkpoint_ranker': str(REGRESSION_V10_CHECKPOINT),
               'checkpoint_segmenter': str(REGRESSION_V4_CHECKPOINT),
               'splits': {}, 'passed': True}
@@ -346,6 +349,14 @@ def zero_shot_report(ranker, segmenter, grid, device):
                                              for domain in SPLITS}}
 
 
+def c2_improves(full, gate):
+    delta_f = full['fp'] - gate['fp']
+    delta_t = full['tp'] - gate['tp']
+    if delta_t < 0 or delta_f < 0 or gate['fn'] - full['fn'] != delta_t:
+        raise ValueError('C2 count identity failed')
+    return delta_f * full['tp'] > delta_t * (full['tp'] + full['fp'] + full['fn'])
+
+
 @torch.inference_mode()
 def switching_report(segmenter_entries, records_by_split, sources, ranker, device):
     points = []
@@ -369,13 +380,9 @@ def switching_report(segmenter_entries, records_by_split, sources, ranker, devic
             threshold = 2 / dice_full - 1 if dice_full > 0 else None
             ratio = df / dt if dt else (math.inf if df > 0 else None)
             log_norm = math.log10(ratio / threshold) if ratio is not None and math.isfinite(ratio) and ratio > 0 and threshold is not None else (math.inf if ratio == math.inf and threshold is not None else None)
-            if full['tp'] == 0:
-                predicted = False
-            elif dt == 0:
-                predicted = df > 0
-            else:
-                predicted = df * full['tp'] > dt * (full['fp'] + full['fn'])
-            observed = dice_gate > dice_full
+            predicted = c2_improves(full, gate)
+            observed = (2 * gate['tp'] * (2 * full['tp'] + full['fp'] + full['fn'])
+                        > 2 * full['tp'] * (2 * gate['tp'] + gate['fp'] + gate['fn']))
             points.append({'model': model_name, 'architecture': arch, 'domain': domain, 'checkpoint': str(path),
                            'pixel_threshold': pixel, 'tile_threshold': tile,
                            'T_full': full['tp'], 'F_full': full['fp'], 'N_full': full['fn'],
@@ -499,6 +506,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--regression-output', type=Path, default=None)
+    parser.add_argument('--skip-regression', action='store_true')
+    parser.add_argument('--skip-latency', action='store_true')
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     configure_training(42)
@@ -507,10 +516,11 @@ def main():
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     device = torch.device('cuda')
-    regression = regression_check(device)
+    regression = ({'passed': None, 'status': 'skipped'} if args.skip_regression
+                  else regression_check(device))
     regression_path = args.regression_output or args.output_dir / 'p0_3_regression.json'
     write_json(regression_path, regression)
-    if not regression['passed']:
+    if regression['passed'] is False:
         print(f'Regression warning: {regression_path}', flush=True)
     ranker, _ = load_ranker(V10_CHECKPOINT, device)
     grid, _ = load_ranker(GRID_CHECKPOINT, device)
@@ -530,12 +540,13 @@ def main():
         sources[label] = source
     switching = switching_report({**REGISTRY, **EXTRAS}, records_by_split, sources, ranker, device)
     write_json(args.output_dir / 'p0_4_switching_condition.json', switching)
-    v4_latency, _, _ = load_segmenter_checkpoint(V4_CHECKPOINT, device)
-    latency = flops_and_latency(ranker, v4_latency, None, device, records_by_split['B-val'], SOURCE)
-    del v4_latency
-    gc.collect()
-    torch.cuda.empty_cache()
-    write_json(args.output_dir / 'p0_5_latency_and_flops.json', latency)
+    if not args.skip_latency:
+        v4_latency, _, _ = load_segmenter_checkpoint(V4_CHECKPOINT, device)
+        latency = flops_and_latency(ranker, v4_latency, None, device, records_by_split['B-val'], SOURCE)
+        del v4_latency
+        gc.collect()
+        torch.cuda.empty_cache()
+        write_json(args.output_dir / 'p0_5_latency_and_flops.json', latency)
     print(json.dumps({'regression': regression['passed'], 'status': zero['robustness_status'], 'branch': zero['branch'],
                       'switching_points': switching['main_points'], 'sign_ok': switching['all_sign_ok']}, indent=2))
 

@@ -172,8 +172,9 @@ class CrossCameraEvidenceRanker(nn.Module):
 
     def __init__(self, pretrained=False, embed_dim=96, num_layers=2, num_heads=4,
                  deep=False, context_block=False, backbone='small', freeze_shallow=False,
-                 strip_context=False, distractor_head=False, dual_head=False):
+                 strip_context=False, distractor_head=False, dual_head=False, use_cross_camera: bool = True):
         super().__init__()
+        self.use_cross_camera = use_cross_camera
         self.dual_head = dual_head
         self.encoder = LocalCrackEncoder(
             pretrained=pretrained,
@@ -274,10 +275,12 @@ class CrossCameraEvidenceRanker(nn.Module):
 
     def _rank_from_tokens(self, tokens_abs, stats):
         batch, cameras = tokens_abs.shape[:2]
-        frame_mean = tokens_abs.mean(dim=1, keepdim=True)
-        tokens = self.rel_proj(torch.cat([tokens_abs, tokens_abs - frame_mean], dim=-1))
-        for block in self.blocks:
-            tokens = block(tokens)
+        tokens = tokens_abs
+        if self.use_cross_camera:
+            frame_mean = tokens_abs.mean(dim=1, keepdim=True)
+            tokens = self.rel_proj(torch.cat([tokens_abs, tokens_abs - frame_mean], dim=-1))
+            for block in self.blocks:
+                tokens = block(tokens)
         logits = self.head(self.norm(tokens)).squeeze(-1)
         skip = self.evidence_skip(stats).reshape(batch, cameras)
         return (logits + 0.25 * skip).float()

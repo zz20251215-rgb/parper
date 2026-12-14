@@ -241,6 +241,7 @@ def architecture_config(args):
         strip_context=args.strip_context,
         distractor_head=args.distractor_weight > 0,
         dual_head=args.dual_head,
+        use_cross_camera=not args.no_cross_camera,
     )
 
 
@@ -518,6 +519,8 @@ def main():
     parser.add_argument('--oof-folds', type=int, default=0)
     parser.add_argument('--oof-report', type=Path, default=None)
     parser.add_argument('--dual-head', action='store_true')
+    parser.add_argument('--no-cross-camera', action='store_true')
+    parser.add_argument('--smoke', action='store_true')
     parser.add_argument('--prob-loss-weight', type=float, default=2.0)
     parser.add_argument('--rank-bce-weight', type=float, default=0.25)
     parser.add_argument('--rank-l2-weight', type=float, default=1e-3)
@@ -535,6 +538,11 @@ def main():
     parser.add_argument('--reverse-size-weight', action='store_true')
     parser.add_argument('--amp', choices=['auto', 'bf16', 'fp16', 'off'], default='auto')
     args = parser.parse_args()
+    if args.smoke:
+        args.epochs = 1
+        args.oof_folds = 0
+    if args.oof_folds < 0 or args.oof_folds == 1:
+        parser.error('--oof-folds must be 0 or >=2')
     if args.epochs < 1:
         parser.error('--epochs must be positive')
     if args.batch_frames < 1:
@@ -568,7 +576,9 @@ def main():
 
     use_full_90 = args.full_train or args.oof_folds >= 2 or args.oof_report is not None
     fit = train if use_full_90 else [r for r in shuffled_train if r not in legacy_calibration]
-    samples_by_group = {row['group']: training_sample_with_distractors(row) for row in train}
+    if args.smoke:
+        fit, val, test = fit[:2], val[:1], test[:1]
+    samples_by_group = {row['group']: training_sample_with_distractors(row) for row in fit}
 
     oof_report = None
     if args.oof_report is not None:
@@ -606,6 +616,10 @@ def main():
         operating_point = oof_report['operating_points']['best']
         gap_operating_point = oof_report['operating_points'].get('gap_best')
     elif args.dual_head:
+        calibration_model = run_res['final_model'].eval()
+        _, logits = score_records_dual(calibration_model, val, device)
+        targets = torch.tensor([[r['tiles'][c]['crack_pixels'] > 0 for c in ORDER] for r in val], dtype=torch.float32)
+        platt = fit_platt_scaling(torch.stack(logits), targets)
         operating_point = {'prob_threshold': 0.1, 'gap_threshold': 2.0, 'gap_mode': 'first', 'max_cameras': 6}
         gap_operating_point = operating_point
 
@@ -622,7 +636,8 @@ def main():
             epoch=ep,
             architecture=arch,
             fit_groups=[r['group'] for r in fit],
-            calibration_groups=[] if use_full_90 else [r['group'] for r in legacy_calibration],
+            calibration_groups=[r['group'] for r in val] if platt is not None and oof_report is None else ([] if use_full_90 else [r['group'] for r in legacy_calibration]),
+            calibration_source='oof' if oof_report is not None else ('B-val' if platt is not None else 'ranking'),
         )
         if operating_point is not None:
             payload['oof_operating_point'] = operating_point
@@ -631,8 +646,14 @@ def main():
         persist(save_checkpoint, args.output / ckpt_name, payload)
 
     # Align primary evaluation checkpoint with OOF (last-epoch EMA weights).
-    primary_ckpt = args.output / ('last_ema.pt' if args.oof_folds >= 2 or args.oof_report is not None else 'best.pt')
+    primary_ckpt = args.output / ('last_ema.pt' if use_full_90 else 'best.pt')
     model = load_model(build_ranker(args, device, pretrained=False), primary_ckpt, device)
+    if args.full_train and args.oof_folds == 0 and args.oof_report is None:
+        report = dict(architecture=arch, calibration_source='B-val' if args.dual_head else 'ranking',
+                      val=rank_metrics(val, score_records(model, val, device)),
+                      test=rank_metrics(test, score_records(model, test, device)))
+        persist(write_json, args.output / 'comparison.json', report)
+        return
     grid = load_model(MobileNetV3SmallGridRanker(False), ROOT / 'outputs/runs/legacy/dynamic_roi_grid_v1/best.pt', device)
     segmenter = load_model(
         MobileNetV3LargeRefineUNet(False),

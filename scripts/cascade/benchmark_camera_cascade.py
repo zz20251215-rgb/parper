@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -25,17 +26,18 @@ from src.stage2.unet import UNet
 from src.core.tile_geometry import ORDER
 
 
-SOURCE = ROOT / 'data/TACK_Tunnel_Data'
+DATA_ROOT = Path(os.environ.get('TACK_DATA_ROOT', ROOT)).resolve()
+SOURCE = DATA_ROOT / 'data/TACK_Tunnel_Data'
 def distribution(values):
     array = np.asarray(values, dtype=np.float64)
     return {'mean_ms': float(array.mean()), 'p50_ms': float(np.percentile(array, 50)),
             'p95_ms': float(np.percentile(array, 95)), 'min_ms': float(array.min()),
             'max_ms': float(array.max())}
 
-MANIFEST = ROOT / 'data/processed/TACK_Tunnel_B/full_frames/manifest.json'
-EXTERNAL_SOURCE = Path(r'D:\Desktop\Tunnel\writeparper\data\external\TACK_Tunnel_AC')
+MANIFEST = DATA_ROOT / 'data/processed/TACK_Tunnel_B/full_frames/manifest.json'
+EXTERNAL_SOURCE = DATA_ROOT / 'data/external/TACK_Tunnel_AC'
 EXTERNAL_MANIFEST = EXTERNAL_SOURCE / 'manifest.json'
-SHARED_RUNS = Path(r'D:\Desktop\Tunnel\writeparper\outputs\runs')
+SHARED_RUNS = DATA_ROOT / 'outputs/runs'
 V10_CHECKPOINT = SHARED_RUNS / 'stage1/cross_camera_ranker_v10_oof/last_ema.pt'
 V4_CHECKPOINT = SHARED_RUNS / 'stage2/stage2_crack_hybrid_v4_oof/last_ema.pt'
 GRID_CHECKPOINT = SHARED_RUNS / 'legacy/dynamic_roi_grid_v1/best.pt'
@@ -445,6 +447,7 @@ def _build_ranker_from_checkpoint(state, device):
         strip_context=arch.get('strip_context', False),
         distractor_head=arch.get('distractor_head', False),
         dual_head=arch.get('dual_head', False),
+        use_cross_camera=arch.get('use_cross_camera', True),
     ).to(device).eval()
 
 
