@@ -1,0 +1,53 @@
+name: Repository CI
+
+on:
+  push:
+    branches:
+      - main
+      - "dev/**"
+      - "feat/**"
+  pull_request:
+    branches:
+      - main
+      - "dev/**"
+
+jobs:
+  syntax-and-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install lightweight test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pillow matplotlib
+
+      - name: Compile Python modules and scripts
+        run: |
+          python -m py_compile \
+            src/core/experiment.py \
+            src/core/metrics.py \
+            src/stage2/crack_segmenter.py \
+            src/stage2/baselines.py \
+            scripts/data/prepare_tack_external.py \
+            scripts/data/audit_near_duplicates.py \
+            scripts/stage1/train_cross_camera_ranker.py \
+            scripts/stage2/train_stage2.py \
+            scripts/cascade/benchmark_camera_cascade.py \
+            scripts/cascade/benchmark_cascade_latency.py \
+            scripts/analysis/p0_paper_evaluation.py
+
+      - name: Validate Colab notebook JSON schema
+        run: |
+          python -c "import json; nb=json.load(open('notebooks/colab_train.ipynb', encoding='utf-8')); assert nb['metadata']['colab']['gpuType']=='L4' and nb['metadata']['colab']['machine_shape']=='hm' and len(nb['cells'])>=6"
+
+      - name: Run HTML & scientific figure regression suite
+        run: |
+          python -m unittest tests/test_html_docs.py -v

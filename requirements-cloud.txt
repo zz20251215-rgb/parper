@@ -1,0 +1,5 @@
+# Cloud extension packages for Google Colab Pro (NVIDIA L4 + High-RAM)
+# Install without replacing Colab's preinstalled CUDA PyTorch:
+#   pip install -q --no-deps timm && pip install -q segmentation-models-pytorch
+timm>=1.0.0
+segmentation-models-pytorch>=0.4.0
