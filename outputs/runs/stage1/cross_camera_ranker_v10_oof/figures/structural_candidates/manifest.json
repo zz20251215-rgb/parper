@@ -1,0 +1,22 @@
+[
+  {
+    "id": "overview",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\structural_candidates\\overview.png"
+  },
+  {
+    "id": "single_overlay",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\structural_candidates\\single_overlay.png"
+  },
+  {
+    "id": "milestone",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\structural_candidates\\milestone.png"
+  },
+  {
+    "id": "compact_double",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\structural_candidates\\compact_double.png"
+  },
+  {
+    "id": "annotated",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\structural_candidates\\annotated.png"
+  }
+]

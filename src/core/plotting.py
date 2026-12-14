@@ -45,11 +45,13 @@ def save_training_curves(run_dir):
         return [float('nan') if row[key] is None else row[key] * (100 if percent else 1)
                 for row in rows]
 
-    style = {'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.titlesize': 10,
-             'axes.labelsize': 9, 'legend.fontsize': 8, 'xtick.labelsize': 8,
-             'ytick.labelsize': 8, 'axes.spines.top': False, 'axes.spines.right': False,
-             'axes.edgecolor': '#64748B', 'axes.linewidth': 0.7,
-             'grid.color': '#E2E8F0', 'grid.linewidth': 0.6,
+    style = {'font.family': 'DejaVu Sans', 'font.size': 9.5, 'axes.titlesize': 10.5,
+             'axes.titleweight': 'semibold', 'axes.labelsize': 9.5, 'legend.fontsize': 8.5,
+             'xtick.labelsize': 8.5, 'ytick.labelsize': 8.5,
+             'axes.spines.top': False, 'axes.spines.right': False,
+             'axes.edgecolor': '#475569', 'axes.linewidth': 0.8,
+             'grid.color': '#CBD5E1', 'grid.linewidth': 0.55, 'grid.alpha': 0.72,
+             'lines.linewidth': 1.8, 'lines.markersize': 4.0,
              'pdf.fonttype': 42, 'svg.fonttype': 'none'}
     with plt.rc_context(style):
         figure, axes = plt.subplots(3, 2, figsize=(10.5, 9), layout='constrained')
@@ -77,11 +79,15 @@ def save_training_curves(run_dir):
                               ('encoder_learning_rate', 'Encoder', 'orange', '--', 'o')]
                 for key, label, color, linestyle, marker in series:
                     axis.plot(epochs, values(key, percent), label=label, color=COLORS[color],
-                              linestyle=linestyle, marker=marker, markersize=3,
-                              markerfacecolor='white', markeredgewidth=0.8, linewidth=1.5,
+                              linestyle=linestyle, marker=marker, markersize=4,
+                              markerfacecolor=COLORS[color], markeredgecolor='white',
+                              markeredgewidth=0.6, linewidth=1.8,
                               markevery=max(1, len(rows) // 20),
                               drawstyle='steps-post' if key in ['learning_rate', 'encoder_learning_rate'] else 'default')
-                axis.set(title=title, xlabel='Epoch', ylabel=ylabel)
+                axis.set_title(title, fontweight='semibold')
+                axis.set_xlabel('Epoch')
+                axis.set_ylabel(ylabel)
+                axis.set_xlim(epochs[0] - 1, epochs[-1] + 1)
                 if len(epochs) == 1:
                     axis.set_xticks(epochs)
                 else:
@@ -96,9 +102,15 @@ def save_training_curves(run_dir):
                     peak = max((row[key] * (100 if percent else 1)
                                 for row in rows for key, *_ in series if row[key] is not None), default=0)
                     axis.set_ylim(0, peak * 1.1 if peak > 0 else 1)
-                axis.grid(axis='y', linestyle='--')
+                axis.grid(True, axis='both', linestyle='--')
+                axis.tick_params(direction='out', length=3, width=0.8)
                 axis.set_axisbelow(True)
-                axis.legend(loc='best', frameon=False)
+                legend_options = dict(frameon=True, fancybox=False, facecolor='white',
+                                      edgecolor='#CBD5E1', framealpha=0.92)
+                if index in [1, 2, 4, 5]:
+                    axis.legend(loc='lower right', **legend_options)
+                else:
+                    axis.legend(loc='upper right', **legend_options)
             directory = run_dir / 'figures'
             directory.mkdir(exist_ok=True)
             paths = {'csv': csv_path}

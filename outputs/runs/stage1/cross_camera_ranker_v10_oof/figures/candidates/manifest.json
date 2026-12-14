@@ -1,0 +1,27 @@
+[
+  {
+    "id": "editorial",
+    "label": "Editorial minimal",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\candidates\\editorial.png"
+  },
+  {
+    "id": "compact",
+    "label": "Compact double-column",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\candidates\\compact.png"
+  },
+  {
+    "id": "boxed",
+    "label": "Boxed conference",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\candidates\\boxed.png"
+  },
+  {
+    "id": "soft",
+    "label": "Soft pastel",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\candidates\\soft.png"
+  },
+  {
+    "id": "high_contrast",
+    "label": "High-contrast accessible",
+    "path": "D:\\Desktop\\Tunnel\\writeparper\\outputs\\runs\\stage1\\cross_camera_ranker_v10_oof\\figures\\candidates\\high_contrast.png"
+  }
+]
