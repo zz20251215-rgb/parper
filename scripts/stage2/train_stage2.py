@@ -280,6 +280,7 @@ def train_single_run(train_ds, train_indices, val_loader, device, args, *,
         sampler=sampler,
         shuffle=sampler is None,
         pin_memory=True,
+        **loader_worker_options(args.num_workers),
     )
 
     history = []
@@ -390,12 +391,12 @@ class ManifestTileDataset(torch.utils.data.Dataset):
                 self.groups.append(record['group'])
                 self.ids.append(tile_record['key'])
                 self.positive.append(bool(tile_record['has_crack']))
-        self._cache = [self._read_sample(index) for index in range(len(self._samples))] if preload else None
+        self._cache = [self._read_raw(index) for index in range(len(self._samples))] if preload else None
 
     def __len__(self):
         return len(self._samples)
 
-    def _read_sample(self, index):
+    def _read_raw(self, index):
         _, tile_record = self._samples[index]
         key = tile_record['key']
         group, camera = key.rsplit('_', 1)
@@ -408,6 +409,11 @@ class ManifestTileDataset(torch.utils.data.Dataset):
         raw = np.asarray(mask)
         if raw.ndim != 2 or not np.isin(raw, (0, 40, 160, 200)).all():
             raise ValueError(f'Unexpected mask labels for {key}: mode={mask.mode}')
+        return np.array(image, copy=True), np.array(mask, copy=True)
+
+    def _read_sample(self, index):
+        img_arr, mask_arr = self._cache[index] if self._cache is not None else self._read_raw(index)
+        image, mask = Image.fromarray(img_arr), Image.fromarray(mask_arr)
         if self.augment and random.random() < 0.5:
             image = ImageOps.mirror(image)
             mask = ImageOps.mirror(mask)
@@ -427,15 +433,13 @@ class ManifestTileDataset(torch.utils.data.Dataset):
         return x, y, self.ids[index]
 
     def __getitem__(self, index):
-        if self._cache is not None:
-            return self._cache[index]
         return self._read_sample(index)
 
     def scan_distractors(self):
         rows = []
         for index in range(len(self.ids)):
-            _, _, distractor, _ = self._cache[index] if self._cache is not None else self._read_sample(index)
-            rows.append((int((distractor[0] > 0.5).sum()), int((distractor[1] > 0.5).sum())))
+            _, mask = self._cache[index] if self._cache is not None else self._read_raw(index)
+            rows.append((int((mask == 160).sum()), int((mask == 200).sum())))
         return rows
 
 
@@ -537,6 +541,13 @@ def load_init_checkpoint(path, model):
     model.load_state_dict(state, strict=True)
     return checkpoint
 
+def loader_worker_options(num_workers):
+    options = {'num_workers': num_workers}
+    if num_workers > 0:
+        options.update(persistent_workers=True, prefetch_factor=2)
+    return options
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', choices=['crack_hybrid', 'refine_unet', 'deepcrack', 'deeplabv3plus', 'segformer_b0'], default='crack_hybrid')
@@ -545,6 +556,8 @@ def parse_args(argv=None):
     parser.add_argument('--warmup-epochs', type=int, default=3)
     parser.add_argument('--encoder-freeze-epochs', type=int, default=3)
     parser.add_argument('--batch-size', type=int, default=8)
+    parser.add_argument('--num-workers', type=int, default=0)
+    parser.add_argument('--cache-images', action='store_true')
     parser.add_argument('--lr', type=float, default=1e-3)
     parser.add_argument('--encoder-lr', type=float, default=2e-4)
     parser.add_argument('--weight-decay', type=float, default=1e-3)
@@ -579,6 +592,8 @@ def parse_args(argv=None):
     parser.add_argument('--fewshot-k', type=int, default=None)
     parser.add_argument('--init-checkpoint', type=Path)
     args = parser.parse_args(argv)
+    if args.num_workers < 0:
+        parser.error('--num-workers must be non-negative')
     if args.loss_preset == 'standard':
         for name in ('cldice_weight', 'aux_weight', 'tile_loss_weight',
                      'distractor_aux_weight', 'ohem_weight'):
@@ -618,7 +633,7 @@ def main():
         return_aux_masks=True,
         rotation_augment=args.rotation_augment,
         photometric_augment=not args.no_photometric_augment,
-        preload=True,
+        preload=args.cache_images,
     )
     train_eval_ds = CrackDataset(
         root, split_root, 'train', augment=False,
@@ -627,11 +642,11 @@ def main():
     train_eval_ds._cache = train_aug_ds._cache
     val_ds = CrackDataset(
         root, split_root, 'val', augment=False,
-        return_aux_masks=True, preload=True,
+        return_aux_masks=True, preload=args.cache_images,
     )
     test_ds = CrackDataset(
         root, split_root, 'test', augment=False,
-        return_aux_masks=True, preload=True,
+        return_aux_masks=True, preload=args.cache_images,
     )
     fewshot_test_ds = None
     if args.extra_source is not None:
@@ -653,34 +668,35 @@ def main():
                 args.extra_source, args.extra_manifest, args.extra_splits,
                 groups=train_groups, augment=True, return_aux_masks=True,
                 rotation_augment=args.rotation_augment,
-                photometric_augment=not args.no_photometric_augment, preload=True,
+                photometric_augment=not args.no_photometric_augment, preload=args.cache_images,
             )
             extra_eval = ManifestTileDataset(
                 args.extra_source, args.extra_manifest, args.extra_splits,
-                groups=train_groups, augment=False, return_aux_masks=True, preload=True,
+                groups=train_groups, augment=False, return_aux_masks=True, preload=False,
             )
             fewshot_test_ds = ManifestTileDataset(
                 args.extra_source, args.extra_manifest, args.extra_splits,
-                groups=heldout_groups, augment=False, return_aux_masks=True, preload=True,
+                groups=heldout_groups, augment=False, return_aux_masks=True, preload=args.cache_images,
             )
         else:
             extra_train = ManifestTileDataset(
                 args.extra_source, args.extra_manifest, args.extra_splits,
                 augment=True, return_aux_masks=True,
                 rotation_augment=args.rotation_augment,
-                photometric_augment=not args.no_photometric_augment, preload=True,
+                photometric_augment=not args.no_photometric_augment, preload=args.cache_images,
             )
             extra_eval = ManifestTileDataset(
                 args.extra_source, args.extra_manifest, args.extra_splits,
-                augment=False, return_aux_masks=True, preload=True,
+                augment=False, return_aux_masks=True, preload=False,
             )
+        extra_eval._cache = extra_train._cache
         train_aug_ds = ConcatTileDataset([train_aug_ds, extra_train])
         train_eval_ds = ConcatTileDataset([train_eval_ds, extra_eval])
     if args.fewshot_k is not None and fewshot_test_ds is None:
         raise ValueError('--fewshot-k requires --extra-source and --extra-manifest')
-    val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True)
-    test_loader = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True)
-    fewshot_test_loader = (DataLoader(fewshot_test_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True)
+    val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True, **loader_worker_options(args.num_workers))
+    test_loader = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True, **loader_worker_options(args.num_workers))
+    fewshot_test_loader = (DataLoader(fewshot_test_ds, batch_size=args.batch_size, shuffle=False, pin_memory=True, **loader_worker_options(args.num_workers))
                            if fewshot_test_ds is not None else None)
 
     calibration = None
@@ -691,7 +707,7 @@ def main():
             if args.smoke and f_idx >= 2:
                 break
             train_fold = [i for k, f in enumerate(folds) if k != f_idx for i in f]
-            oof_loader = DataLoader(Subset(train_eval_ds, val_fold), batch_size=args.batch_size, shuffle=False)
+            oof_loader = DataLoader(Subset(train_eval_ds, val_fold), batch_size=args.batch_size, shuffle=False, **loader_worker_options(args.num_workers))
             _, _, _, preds = train_single_run(
                 train_aug_ds, train_fold, None, device, args,
                 collect_oof_loader=oof_loader, log_prefix=f'oof-{f_idx + 1}/{args.oof_folds}',

@@ -365,8 +365,8 @@ def evaluate_routes(records, ranker, segmenter, grid, device, *, source, operati
                     modes=None):
     modes = list(modes or _default_modes(operating_point))
     results = {mode: [] for mode in modes}
-    unselected_tolerance_cache = {}
     for record in records:
+        unselected_tolerance_cache = {}
         images = load_frame(record, device, source)
         truth = {camera: read_mask(source, record, camera) for camera in ORDER}
         distractor_present = any(
